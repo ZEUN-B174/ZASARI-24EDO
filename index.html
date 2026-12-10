@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZASARI RECORDS — 24-EDO Discography &amp; Audio Archive</title>
+  <!-- Static SEO/OG tags: crawlers do not execute JS, so update these by hand if metadata changes -->
+  <meta name="description" content="ZASARI (@ZASARI_24EDO) — 24-EDO 미분음 자작곡 오디오 아카이브, 무한루프 WAV, 싱크 가사 및 공식 채널">
+  <meta property="og:title" content="ZASARI RECORDS — 24-EDO Discography">
+  <meta property="og:description" content="추구미 노래를 아무도 안 만들어서 작곡을 시작한 비운의 작곡가 ZASARI의 24-EDO 음원 아카이브와 공식 채널.">
+  <meta property="og:image" content="./profile.png">
+  <link rel="icon" type="image/png" href="./profile.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data.js" defer></script>
+  <script src="./i18n.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body id="top">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Masthead Header -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#top" class="brand" aria-label="ZASARI Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">ZASARI</span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="Primary Navigation">
+        <a href="#player" class="nav-link" data-i18n="nav.player">NOW PLAYING</a>
+        <a href="#discography" class="nav-link" data-i18n="nav.discography">DISCOGRAPHY</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">LINER NOTES</a>
+        <a href="#channels" class="nav-link" data-i18n="nav.channels">CHANNELS</a>
+      </nav>
+
+      <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">
+        <span class="lang-opt is-active" data-lang-badge="ko">KR</span>
+        <span class="lang-slash">/</span>
+        <span class="lang-opt" data-lang-badge="en">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Spread: Vinyl Sleeve + Editorial Masthead -->
+    <section class="hero-spread">
+      <div class="container hero-grid">
+        <!-- Left: Album Jacket & Peeking Vinyl -->
+        <div class="hero-sleeve-col">
+          <div class="vinyl-stage" id="vinyl-stage">
+            <div class="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span class="vinyl-label-top">ZASARI</span>
+                <span class="vinyl-label-hole"></span>
+                <span class="vinyl-label-bot">24EDO</span>
+              </div>
+            </div>
+
+            <div class="album-jacket">
+              <img src="./profile.png" alt="ZASARI 아티스트 아트워크" class="jacket-art" width="320" height="320">
+            </div>
+          </div>
+
+          <div class="sleeve-caption">
+            <span>COVER ART &middot; ZASARI</span>
+            <span>MICROTONAL ARCHIVE</span>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Bio & Actions -->
+        <div class="hero-copy-col">
+          <div class="issue-bar">
+            <span>ZASARI // INDEPENDENT COMPOSER</span>
+          </div>
+
+          <h1 class="hero-title">
+            ZASARI
+            <span class="hero-title-italic" data-i18n="hero.italicTag">24-EDO Composer</span>
+          </h1>
+
+          <blockquote class="hero-quote" data-i18n="hero.quote">
+            &ldquo;추구미 노래를 아무도 안 만들어서 작곡을 시작한 비운의 작곡가.&rdquo;
+          </blockquote>
+
+          <p class="hero-bio" data-i18n="hero.bio">
+            24평균율(24-EDO)의 낯선 선율과 익스텐디드, 데이코어 트랙을 만듭니다. 비슷한 결의 음악 추천은 언제든 환영합니다.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" id="hero-play-btn" class="btn btn-vermilion">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              <span id="hero-play-label"></span>
+            </button>
+
+            <a href="#" id="hero-yt-link" target="_blank" rel="noopener noreferrer" class="btn btn-ink-outline">
+              <span id="hero-yt-label"></span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Listening Stage (Dual-Mode: Hi-Fi Audio Deck + YouTube MV) -->
+    <section class="section listening-section" id="player">
+      <div class="container">
+        <div class="stage-topbar">
+          <div class="stage-topbar-left">
+            <div class="stage-side-label">
+              <span class="side-dot" aria-hidden="true"></span>
+              <span data-i18n="player.kicker">SIDE A // LISTENING ROOM</span>
+            </div>
+
+            <div class="stage-mode-switcher" id="stage-mode-switcher" role="group" aria-label="Playback Mode">
+              <button type="button" class="mode-tab is-active" data-mode="audio" data-i18n="player.modeAudio">AUDIO DECK</button>
+              <button type="button" class="mode-tab" data-mode="video" data-i18n="player.modeVideo">YOUTUBE MV</button>
+            </div>
+          </div>
+
+          <div class="stage-status" id="player-status" aria-live="polite">READY</div>
+        </div>
+
+        <div class="listening-stage">
+          <!-- Mode 1: Hi-Fi Audio Deck (+ Synced Lyrics Panel) -->
+          <div class="audio-stage" id="audio-stage">
+            <div class="audio-deck-layout" id="audio-deck-layout">
+              <div class="audio-deck-main">
+                <div class="deck-header-row">
+                  <div class="deck-cover-wrap">
+                    <img src="./profile.png" alt="Track cover artwork" id="deck-cover-img" class="deck-cover-img" width="128" height="128">
+                  </div>
+
+                  <div class="deck-meta">
+                    <div class="deck-stamps">
+                      <span class="cat-badge" id="now-cat"></span>
+                      <span class="stamp" id="now-tuning"></span>
+                    </div>
+                    <h2 class="deck-title" id="now-title"></h2>
+                    <div class="deck-meta-specs" id="deck-meta-line">
+                      <span class="meta-spec"><strong>ALBUM</strong> <span id="now-album"></span></span>
+                      <span class="meta-spec"><strong>YEAR</strong> <span id="now-year"></span></span>
+                      <span class="meta-spec"><strong>GENRE</strong> <span id="now-genre"></span></span>
+                      <span class="meta-spec"><strong>TRK</strong> <span id="now-track-num"></span></span>
+                    </div>
+                    <p class="deck-note" id="now-note"></p>
+                  </div>
+                </div>
+
+                <!-- Audio Transport & Seek -->
+                <div class="transport-box">
+                  <div class="transport-primary">
+                    <button type="button" id="prev-track-btn" class="deck-btn" aria-label="Previous track">
+                      <span>&larr;</span>
+                      <span data-i18n="player.prev">PREV</span>
+                    </button>
+
+                    <button type="button" id="audio-play-btn" class="audio-play-btn" aria-label="Play or Pause">
+                      <svg class="icon-sm icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="6 3 20 12 6 21 6 3"/>
+                      </svg>
+                      <svg class="icon-sm icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <rect x="6" y="4" width="4" height="16"/>
+                        <rect x="14" y="4" width="4" height="16"/>
+                      </svg>
+                      <span id="audio-play-label" data-i18n="player.play">PLAY</span>
+                    </button>
+
+                    <button type="button" id="next-track-btn" class="deck-btn" aria-label="Next track">
+                      <span data-i18n="player.next">NEXT</span>
+                      <span>&rarr;</span>
+                    </button>
+
+                    <div class="volume-wrap">
+                      <button type="button" id="mute-btn" class="mute-btn" aria-label="Toggle mute" data-i18n-title="a11y.mute">
+                        <svg class="icon-xs icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        </svg>
+                        <svg class="icon-xs icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <line x1="23" y1="9" x2="17" y2="15"/>
+                          <line x1="17" y1="9" x2="23" y2="15"/>
+                        </svg>
+                      </button>
+                      <input type="range" id="volume-slider" class="range-input range-input--vol" min="0" max="1" step="0.01" aria-label="Volume">
+                    </div>
+                  </div>
+
+                  <div class="seek-row">
+                    <span class="time-mono" id="time-current">0:00</span>
+                    <input type="range" id="seek-bar" class="range-input range-input--seek" min="0" max="100" step="0.1" value="0" aria-label="Seek audio">
+                    <span class="time-mono" id="time-total">0:00</span>
+                  </div>
+                </div>
+
+                <!-- Special Modes (Stem / Gapless WAV Loop) & CC BY Downloads -->
+                <div class="deck-tools-row">
+                  <div class="deck-modes-left">
+                    <div class="stem-toggle" id="stem-toggle" role="group" aria-label="Vocal or Instrumental">
+                      <button type="button" class="stem-btn is-active" data-stem="vocal">VOCAL</button>
+                      <button type="button" class="stem-btn" data-stem="inst">INST.</button>
+                    </div>
+
+                    <button type="button" id="loop-toggle-btn" class="loop-btn" aria-pressed="false">
+                      <span class="loop-symbol">&infin;</span>
+                      <span id="loop-btn-label" data-i18n="player.loopRepeat">REPEAT</span>
+                    </button>
+                  </div>
+
+                  <div class="deck-downloads">
+                    <a href="#" download id="dl-mp3-link" class="dl-btn" hidden>DL MP3</a>
+                    <a href="#" download id="dl-inst-link" class="dl-btn" hidden>DL INST</a>
+                    <a href="#" download id="dl-wav-link" class="dl-btn dl-btn--wav" hidden>DL WAV</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Synced 4-Language Lyrics Panel (Shown when track has synced lyrics) -->
+              <aside class="lyrics-panel" id="lyrics-panel" aria-label="Synced Lyrics">
+                <div class="lyrics-header">
+                  <div class="lyrics-title-group">
+                    <span class="lyrics-kicker" id="lyrics-kicker"></span>
+                    <span class="lyrics-hint" data-i18n="lyrics.clickHint">가사를 클릭하면 해당 구간으로 바로 이동합니다</span>
+                  </div>
+
+                  <div class="lyrics-controls">
+                    <div class="lyrics-lang-tabs" id="lyrics-lang-tabs" role="group" aria-label="Lyrics Language">
+                      <!-- Populated dynamically by app.js -->
+                    </div>
+                    <button type="button" id="lyrics-dual-toggle" class="lyric-dual-btn" aria-pressed="true" data-i18n="lyrics.dual">KO 병기</button>
+                  </div>
+                </div>
+
+                <div class="lyrics-scroll" id="lyrics-scroll">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Mode 2: YouTube MV Stage -->
+          <div class="video-stage" id="video-stage" hidden>
+            <div class="player-frame" id="player-frame">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="deck-bar">
+              <div class="deck-meta">
+                <div class="deck-stamps">
+                  <span class="cat-badge" id="video-cat"></span>
+                  <span class="stamp">YOUTUBE MV</span>
+                </div>
+                <h2 class="deck-title" id="video-title"></h2>
+              </div>
+
+              <div class="deck-controls">
+                <button type="button" id="back-to-audio-btn" class="deck-btn" data-i18n="player.backToAudio">&larr; AUDIO DECK</button>
+                <button type="button" id="video-prev-btn" class="deck-btn">
+                  <span>&larr;</span>
+                  <span data-i18n="player.prev">PREV</span>
+                </button>
+                <button type="button" id="video-next-btn" class="deck-btn">
+                  <span data-i18n="player.next">NEXT</span>
+                  <span>&rarr;</span>
+                </button>
+                <a href="#" target="_blank" rel="noopener noreferrer" id="video-yt-link" class="deck-btn deck-btn--yt">
+                  <span>YouTube</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Discography -->
+    <section class="section discography-section" id="discography">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <div class="kicker-mono" id="disco-kicker"></div>
+            <h2 class="section-heading" data-i18n="disco.title">DISCOGRAPHY</h2>
+          </div>
+
+          <div class="disco-toolbar">
+            <div class="filter-tabs" id="filter-tabs" role="group" aria-label="Album Release Filter">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div class="view-switcher" id="view-switcher" role="group" aria-label="View Mode">
+              <button type="button" class="view-btn is-active" data-view="list" data-i18n="disco.viewList">LIST</button>
+              <button type="button" class="view-btn" data-view="sleeves" data-i18n="disco.viewSleeves">SLEEVES</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="track-catalog" class="track-catalog" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Colophon Spread: Liner Notes & Official Channels -->
+    <section class="section colophon-section">
+      <div class="container colophon-grid">
+        <!-- Liner Notes & CC BY -->
+        <article class="colophon-panel" id="about">
+          <div class="kicker-mono">SIDE B // LINER NOTES</div>
+          <h2 class="colophon-heading" data-i18n="about.title">아티스트 노트 &amp; 라이선스</h2>
+
+          <p class="colophon-body" data-i18n="about.body">
+            12평균율의 경계 바깥에 있는 24-EDO(쿼터톤) 음계와 5/4박, 익스텐디드 앰비언스, 데이코어 질감을 오가며 오리지널 트랙을 발표합니다. ZASARI의 음악과 결이 비슷한 곡이나 아티스트를 알고 계시다면 언제든 채널 댓글이나 DM으로 제보해 주세요.
+          </p>
+
+          <div class="cc-box">
+            <div class="cc-stamp">CC BY</div>
+            <div class="cc-copy">
+              <strong data-i18n="about.ccTitle">크리에이티브 커먼즈 저작자표시 (CC BY)</strong>
+              <p data-i18n="about.ccDesc">
+                각 음원에 별도의 제한 안내가 없는 한, 출처(ZASARI)를 표기하면 영상·게임·스트리밍 등 프로젝트에 MP3 및 무한루프 WAV 마스터까지 자유롭게 사용할 수 있습니다.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Official Channels Directory -->
+        <aside class="colophon-panel colophon-panel--channels" id="channels">
+          <div class="kicker-mono">OFFICIAL DIRECTORY // LINKS</div>
+          <h2 class="colophon-heading" data-i18n="channels.title">공식 채널</h2>
+
+          <div class="channel-directory" id="channel-directory">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-colophon">
+        &copy; ZASARI
+      </div>
+      <div class="footer-links">
+        <a href="#top" class="footer-top" data-i18n="footer.top">TOP &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
