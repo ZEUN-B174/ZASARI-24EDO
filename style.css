@@ -830,6 +830,13 @@ button {
   transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
+.dl-icon {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 5px;
+  flex-shrink: 0;
+}
+
 .dl-btn:hover {
   background: var(--stage-ink);
   border-color: var(--stage-ink);
