@@ -823,6 +823,7 @@
         if (state.lyricDual && state.lyricLang !== 'ko') {
           var subText = document.createElement('span');
           subText.className = 'lyric-sub';
+          subText.setAttribute('dir', 'ltr');
           subText.textContent = item.ko;
           bodySpan.appendChild(subText);
         }

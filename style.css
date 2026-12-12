@@ -1027,6 +1027,10 @@ button {
   font-size: 1rem;
 }
 
+.lyric-line[dir='rtl'] .lyric-sub {
+  direction: ltr;
+}
+
 .stamp--feature {
   background: var(--paper-alt);
   color: var(--vermilion-deep);
