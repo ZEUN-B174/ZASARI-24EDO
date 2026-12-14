@@ -16,9 +16,9 @@ window.ZASARI_DATA = {
     fallbackCover: './profile.png',
     lyricLangs: [
       { code: 'ko', label: 'KO' },
-      { code: 'en', label: 'EN', mdHeader: 'English' },
-      { code: 'ja', label: 'JA', mdHeader: '日本語' },
-      { code: 'ar', label: 'AR', mdHeader: 'العربية', rtl: true }
+      { code: 'en', label: 'EN' },
+      { code: 'ja', label: 'JA' },
+      { code: 'ar', label: 'AR', rtl: true }
     ]
   },
 
@@ -97,10 +97,11 @@ window.ZASARI_DATA = {
       instMp3: 'Lullaby of Jannah [Inst.].mp3',
       wav: 'Lullaby of Jannah.wav',
       wavIsLoop: false,
-      youtubeId: null,
       lyrics: {
-        lrc: 'Lullaby of Jannah.lrc',
-        md: '가사 번역 (EN _ JA _ AR) v6.md'
+        ko: 'Lullaby of Jannah.lrc',
+        en: 'Lullaby of Jannah.en.lrc',
+        ja: 'Lullaby of Jannah.ja.lrc',
+        ar: 'Lullaby of Jannah.ar.lrc'
       },
       cover: null,
       note: {
@@ -120,7 +121,6 @@ window.ZASARI_DATA = {
       instMp3: null,
       wav: 'Cipher.wav',
       wavIsLoop: true,
-      youtubeId: 'X8qBK72DAa4',
       lyrics: null,
       cover: null,
       note: {
@@ -140,7 +140,6 @@ window.ZASARI_DATA = {
       instMp3: null,
       wav: 'Cipher_daycore.wav',
       wavIsLoop: true,
-      youtubeId: '7HSY2fQRM4Y',
       lyrics: null,
       cover: null,
       note: {
@@ -161,7 +160,6 @@ window.ZASARI_DATA = {
       instMp3: null,
       wav: 'Shanty of Charon.wav',
       wavIsLoop: true,
-      youtubeId: '7eTq9U7U4wM',
       lyrics: null,
       cover: null,
       note: {
@@ -183,7 +181,6 @@ window.ZASARI_DATA = {
       instMp3: null,
       wav: 'Shanty of Charon_daycore.wav',
       wavIsLoop: true,
-      youtubeId: 'mNW4bAo49_Q',
       lyrics: null,
       cover: null,
       note: {
@@ -203,12 +200,11 @@ window.ZASARI_DATA = {
       instMp3: null,
       wav: 'Genesis.wav',
       wavIsLoop: true,
-      youtubeId: 'OKmWbKDq31E',
       lyrics: null,
       cover: null,
       note: {
         ko: 'AFTERLIFE 수록 앨범 오디오(1:19)',
-        en: 'AFTERLIFE album audio (1:19) & 8:49 YouTube Extended MV'
+        en: 'AFTERLIFE album audio (1:19, supports ∞ WAV seamless loop)'
       }
     },
     {
@@ -223,12 +219,11 @@ window.ZASARI_DATA = {
       instMp3: null,
       wav: 'Inception.wav',
       wavIsLoop: true,
-      youtubeId: '2L6HPjELowU',
       lyrics: null,
       cover: null,
       note: {
         ko: '서서히 고조되는 앨범 오디오(1:19)',
-        en: 'Slow-burn album audio (1:19) & 8:49 YouTube Extended MV'
+        en: 'Slow-burn album audio (1:19, supports ∞ WAV seamless loop)'
       }
     },
     {
@@ -243,12 +238,11 @@ window.ZASARI_DATA = {
       instMp3: null,
       wav: 'BackRoom.wav',
       wavIsLoop: true,
-      youtubeId: 'hVv2sSyf4vc',
       lyrics: null,
       cover: null,
       note: {
         ko: '기묘한 공간감의 앨범 오디오(1:52)',
-        en: 'Liminal album audio (1:52) & 9:27 YouTube Extended MV'
+        en: 'Liminal album audio (1:52, supports ∞ WAV seamless loop)'
       }
     },
     {
@@ -263,32 +257,11 @@ window.ZASARI_DATA = {
       instMp3: null,
       wav: 'Euthanize.wav',
       wavIsLoop: true,
-      youtubeId: 'LCRt4bbmR-E',
       lyrics: null,
       cover: null,
       note: {
         ko: '앨범/심리스 루프 오디오(1:51)',
-        en: 'Album/seamless loop audio (1:51) & 8:02 YouTube Extended MV'
-      }
-    },
-    {
-      id: 'afterlife-full',
-      albumId: 'afterlife',
-      title: 'AFTERLIFE (Full Album)',
-      genre: '24-EDO Album',
-      trackNumber: 'FULL',
-      duration: '5:54',
-      type: 'album',
-      mp3: null,
-      instMp3: null,
-      wav: null,
-      wavIsLoop: false,
-      youtubeId: 'xmPUxbxfeMs',
-      lyrics: null,
-      cover: null,
-      note: {
-        ko: '24-EDO 풀 앨범 스트림 (YouTube 전용)',
-        en: '24-EDO full album listening stream (YouTube MV mode)'
+        en: 'Album & seamless loop audio (1:51, supports ∞ WAV loop)'
       }
     }
   ]
