@@ -68,7 +68,6 @@
     lang: CONFIG.defaultLang,
     currentIndex: FEATURED_INDEX,
     audioPlaying: false,
-    stem: 'vocal', // 'vocal' | 'inst'
     loopActive: false,
     wavLoading: false,
     usingWebAudioLoop: false,
@@ -132,11 +131,9 @@
     seekBar: document.getElementById('seek-bar'),
     timeCurrent: document.getElementById('time-current'),
     timeTotal: document.getElementById('time-total'),
-    stemToggle: document.getElementById('stem-toggle'),
     loopToggleBtn: document.getElementById('loop-toggle-btn'),
     loopBtnLabel: document.getElementById('loop-btn-label'),
     dlMp3Link: document.getElementById('dl-mp3-link'),
-    dlInstLink: document.getElementById('dl-inst-link'),
     dlWavLink: document.getElementById('dl-wav-link'),
     dlLrcLink: document.getElementById('dl-lrc-link'),
     dlLrcLabel: document.getElementById('dl-lrc-label'),
@@ -144,7 +141,6 @@
     lyricsKicker: document.getElementById('lyrics-kicker'),
     lyricsLangTabs: document.getElementById('lyrics-lang-tabs'),
     lyricsDualToggle: document.getElementById('lyrics-dual-toggle'),
-    lyricsDlLink: document.getElementById('lyrics-dl-link'),
     lyricsScroll: document.getElementById('lyrics-scroll'),
     discoKicker: document.getElementById('disco-kicker'),
     filterTabs: document.getElementById('filter-tabs'),
@@ -388,9 +384,6 @@
   }
 
   function getActiveAudioFile(track) {
-    if (track.instMp3 && state.stem === 'inst') {
-      return track.instMp3;
-    }
     return track.mp3;
   }
 
@@ -598,31 +591,6 @@
     }
   }
 
-  function switchStem(newStem) {
-    var track = TRACKS[state.currentIndex];
-    if (!track || !track.instMp3 || state.stem === newStem) return;
-
-    var wasPlaying = state.audioPlaying;
-    var prevTime = audioEl.currentTime || 0;
-
-    state.stem = newStem;
-    updateStemButtons();
-    updateDeckMetadata();
-    syncVinylAndStatus();
-
-    audioEl.src = mediaUrl(getActiveAudioFile(track));
-    audioEl.addEventListener('loadedmetadata', function onMeta() {
-      if (isFinite(audioEl.duration) && prevTime < audioEl.duration) {
-        audioEl.currentTime = prevTime;
-      }
-      if (wasPlaying) {
-        var p = audioEl.play();
-        if (p && p.catch) p.catch(function () {});
-      }
-    }, { once: true });
-    audioEl.load();
-  }
-
   function toggleLoopMode() {
     var track = TRACKS[state.currentIndex];
     if (!track || !track.mp3) return;
@@ -766,7 +734,6 @@
     var active = getActiveLyricFile(track);
     if (!active) {
       if (els.dlLrcLink) els.dlLrcLink.hidden = true;
-      if (els.lyricsDlLink) els.lyricsDlLink.hidden = true;
       return;
     }
 
@@ -781,13 +748,6 @@
       els.dlLrcLink.setAttribute('download', active.file);
       els.dlLrcLink.title = titleText;
       if (els.dlLrcLabel) els.dlLrcLabel.textContent = 'LRC \u00B7 ' + langLabel;
-    }
-
-    if (els.lyricsDlLink) {
-      els.lyricsDlLink.hidden = false;
-      els.lyricsDlLink.href = href;
-      els.lyricsDlLink.setAttribute('download', active.file);
-      els.lyricsDlLink.title = titleText;
     }
   }
 
@@ -1056,14 +1016,13 @@
 
   function displayMeta(track) {
     if (!track) return null;
-    var isInst = state.stem === 'inst' && Boolean(track.instMp3);
     return {
-      title: isInst ? (track.instTitle || trackTitle(track)) : trackTitle(track),
+      title: trackTitle(track),
       album: albumTitle(track),
       artist: trackArtist(track),
       year: trackYear(track),
       genre: track.genre,
-      trackNumber: isInst ? (track.instTrackNumber || track.trackNumber) : track.trackNumber
+      trackNumber: track.trackNumber
     };
   }
 
@@ -1200,14 +1159,6 @@
     }
   }
 
-  function updateStemButtons() {
-    if (!els.stemToggle) return;
-    var btns = els.stemToggle.querySelectorAll('[data-stem]');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('is-active', btns[i].getAttribute('data-stem') === state.stem);
-    }
-  }
-
   function formatTrackBadge(track, disp) {
     var album = (disp && disp.album) || albumTitle(track) || SITE.brand;
     var num = formatTrackNum((disp && disp.trackNumber) || track.trackNumber);
@@ -1235,25 +1186,12 @@
 
     syncMediaSession(track, disp);
 
-    if (els.stemToggle) {
-      els.stemToggle.hidden = !track.instMp3;
-      updateStemButtons();
-    }
-
     // Downloads
     if (els.dlMp3Link) {
       els.dlMp3Link.hidden = !track.mp3;
       if (track.mp3) {
         els.dlMp3Link.href = mediaUrl(track.mp3);
         els.dlMp3Link.setAttribute('download', track.mp3);
-      }
-    }
-
-    if (els.dlInstLink) {
-      els.dlInstLink.hidden = !track.instMp3;
-      if (track.instMp3) {
-        els.dlInstLink.href = mediaUrl(track.instMp3);
-        els.dlInstLink.setAttribute('download', track.instMp3);
       }
     }
 
@@ -1348,7 +1286,6 @@
 
     stopAllAudio();
     state.currentIndex = normalized;
-    state.stem = 'vocal';
 
     renderLyricLangTabs();
     updateDeckMetadata();
@@ -1905,15 +1842,6 @@
       });
       els.seekBar.addEventListener('pointerup', function () {
         state.isSeeking = false;
-      });
-    }
-
-    // Stem Toggle (VOCAL / INST.)
-    if (els.stemToggle) {
-      els.stemToggle.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-stem]');
-        if (!btn) return;
-        switchStem(btn.getAttribute('data-stem'));
       });
     }
 
