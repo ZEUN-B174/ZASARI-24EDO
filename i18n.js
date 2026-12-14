@@ -28,7 +28,6 @@ window.ZASARI_I18N = {
     'lyrics.dual': 'KO 병기',
     'disco.kicker': '{albums} RELEASES // {tracks} TRACKS',
     'disco.title': 'DISCOGRAPHY',
-    'disco.filterAll': 'ALL ({n})',
     'disco.viewList': 'LIST',
     'disco.viewSleeves': 'SLEEVES',
     'disco.playBtn': 'PLAY',
@@ -51,6 +50,7 @@ window.ZASARI_I18N = {
     'a11y.copyHandle': '핸들 복사',
     'a11y.copyHandleAria': '{name} 핸들 복사',
     'a11y.mute': '음소거',
+    'a11y.closeAlbum': '트랙리스트 닫기',
     'tag.lyrics': 'LYRICS',
     'tag.wavLoop': '∞ WAV'
   },
@@ -80,7 +80,6 @@ window.ZASARI_I18N = {
     'lyrics.dual': '+KO SUB',
     'disco.kicker': '{albums} RELEASES // {tracks} TRACKS',
     'disco.title': 'DISCOGRAPHY',
-    'disco.filterAll': 'ALL ({n})',
     'disco.viewList': 'LIST',
     'disco.viewSleeves': 'SLEEVES',
     'disco.playBtn': 'PLAY',
@@ -103,6 +102,7 @@ window.ZASARI_I18N = {
     'a11y.copyHandle': 'Copy handle',
     'a11y.copyHandleAria': 'Copy {name} handle',
     'a11y.mute': 'Mute',
+    'a11y.closeAlbum': 'Close tracklist',
     'tag.lyrics': 'LYRICS',
     'tag.wavLoop': '∞ WAV'
   }

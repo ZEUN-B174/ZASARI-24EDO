@@ -74,7 +74,7 @@
     volume: CONFIG.defaultVolume,
     muted: false,
     isSeeking: false,
-    filter: 'all',
+    expandedAlbumId: null,
     view: 'sleeves',
     lyricLang: (SITE.lyricLangs && SITE.lyricLangs[0] && SITE.lyricLangs[0].code) || CONFIG.defaultLang,
     lyricDual: true,
@@ -143,7 +143,6 @@
     lyricsDualToggle: document.getElementById('lyrics-dual-toggle'),
     lyricsScroll: document.getElementById('lyrics-scroll'),
     discoKicker: document.getElementById('disco-kicker'),
-    filterTabs: document.getElementById('filter-tabs'),
     viewSwitcher: document.getElementById('view-switcher'),
     trackCatalog: document.getElementById('track-catalog'),
     channelDirectory: document.getElementById('channel-directory'),
@@ -327,7 +326,6 @@
     saveLang(lang);
     renderHero();
     renderDiscoKicker();
-    renderFilterTabs();
     renderChannels();
     updateDeckMetadata();
     updateTransportUI();
@@ -1327,35 +1325,11 @@
     });
   }
 
-  function renderFilterTabs() {
-    if (!els.filterTabs) return;
-    els.filterTabs.innerHTML = '';
-
-    var allBtn = document.createElement('button');
-    allBtn.type = 'button';
-    allBtn.className = 'filter-tab' + (state.filter === 'all' ? ' is-active' : '');
-    allBtn.setAttribute('data-filter', 'all');
-    allBtn.textContent = t('disco.filterAll', { n: TRACKS.length });
-    els.filterTabs.appendChild(allBtn);
-
-    var albums = getActiveAlbums();
-    for (var i = 0; i < albums.length; i++) {
-      var album = albums[i];
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'filter-tab' + (state.filter === album.id ? ' is-active' : '');
-      btn.setAttribute('data-filter', album.id);
-      btn.textContent = localized(album.title);
-      els.filterTabs.appendChild(btn);
-    }
-  }
-
-  function getFilteredAlbums() {
+  function getAlbumGroups() {
     var albums = getActiveAlbums();
     var out = [];
     for (var a = 0; a < albums.length; a++) {
       var album = albums[a];
-      if (state.filter !== 'all' && album.id !== state.filter) continue;
       var albumTracks = [];
       for (var i = 0; i < TRACKS.length; i++) {
         if (TRACKS[i].albumId === album.id) {
@@ -1425,9 +1399,82 @@
     return list.slice(0, 2).join(' · ');
   }
 
+  function buildTrackRow(entry, anyPlaying) {
+    var tr = entry.track;
+    var isActive = entry.index === state.currentIndex;
+    var trTitle = trackTitle(tr);
+
+    var row = document.createElement('div');
+    row.className = 'track-row' + (isActive ? ' is-active' : '');
+    row.tabIndex = 0;
+    row.setAttribute('role', 'button');
+    row.setAttribute('aria-label', formatTrackNum(tr.trackNumber) + ' ' + trTitle);
+
+    var catCol = document.createElement('div');
+    catCol.className = 'row-cat';
+    var catText = document.createElement('span');
+    catText.textContent = formatTrackNum(tr.trackNumber);
+    catCol.appendChild(catText);
+    if (isActive && anyPlaying) {
+      catCol.appendChild(createEqBars());
+    }
+
+    var titleCol = document.createElement('div');
+    titleCol.className = 'row-title-col';
+    var titleEl = document.createElement('div');
+    titleEl.className = 'row-title';
+    titleEl.textContent = trTitle;
+    var subEl = document.createElement('div');
+    subEl.className = 'row-sub';
+    subEl.textContent = (tr.genre || '') + (trackNote(tr) ? ' · ' + trackNote(tr) : '');
+    titleCol.appendChild(titleEl);
+    titleCol.appendChild(subEl);
+
+    var tagsCol = buildTrackFeatureTags(tr);
+
+    var durCol = document.createElement('div');
+    durCol.className = 'row-dur';
+    durCol.textContent = tr.duration;
+
+    var actionsCol = document.createElement('div');
+    actionsCol.className = 'row-actions';
+
+    var playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'row-play-btn';
+    playBtn.textContent = isActive && anyPlaying ? t('disco.playingBtn') : t('disco.playBtn');
+    playBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      selectTrack(entry.index, true);
+      scrollToPlayer();
+    });
+    actionsCol.appendChild(playBtn);
+
+    row.appendChild(catCol);
+    row.appendChild(titleCol);
+    row.appendChild(tagsCol);
+    row.appendChild(durCol);
+    row.appendChild(actionsCol);
+
+    row.addEventListener('click', function () {
+      selectTrack(entry.index, true);
+      scrollToPlayer();
+    });
+
+    row.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectTrack(entry.index, true);
+        scrollToPlayer();
+      }
+    });
+
+    return row;
+  }
+
   function renderCatalog() {
     if (!els.trackCatalog) return;
-    var albumEntries = getFilteredAlbums();
+    var albumEntries = getAlbumGroups();
     els.trackCatalog.innerHTML = '';
 
     var anyPlaying = state.audioPlaying;
@@ -1435,6 +1482,7 @@
     if (state.view === 'sleeves') {
       var grid = document.createElement('div');
       grid.className = 'catalog-albums-sleeves';
+      var expandedGroup = null;
 
       for (var i = 0; i < albumEntries.length; i++) {
         (function (group) {
@@ -1444,6 +1492,7 @@
           var albumCover = coverUrl(firstEntry.track);
           var albTitle = localized(album.title);
           var albYear = album.year || '';
+          var isExpanded = state.expandedAlbumId === album.id;
           var albumHasActive = false;
           for (var c = 0; c < tracks.length; c++) {
             if (tracks[c].index === state.currentIndex) {
@@ -1451,17 +1500,17 @@
               break;
             }
           }
+          if (isExpanded) expandedGroup = group;
 
-          var card = document.createElement('article');
-          card.className = 'album-sleeve-card' + (albumHasActive ? ' is-active-album' : '');
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'album-sleeve-card' +
+            (isExpanded ? ' is-expanded' : '') +
+            (albumHasActive ? ' is-active-album' : '');
+          card.setAttribute('aria-expanded', String(isExpanded));
 
-          var head = document.createElement('div');
-          head.className = 'album-sleeve-head';
-
-          var coverBtn = document.createElement('button');
-          coverBtn.type = 'button';
-          coverBtn.className = 'album-sleeve-cover';
-          coverBtn.setAttribute('aria-label', albTitle + ' — ' + t('disco.playAlbum'));
+          var cover = document.createElement('div');
+          cover.className = 'album-sleeve-cover';
 
           var img = document.createElement('img');
           img.src = albumCover;
@@ -1476,96 +1525,145 @@
           countTag.className = 'sleeve-dur-tag';
           countTag.textContent = formatAlbumTrackCount(tracks.length);
 
-          coverBtn.appendChild(img);
-          coverBtn.appendChild(yearTag);
-          coverBtn.appendChild(countTag);
-          coverBtn.addEventListener('click', function () {
-            selectTrack(firstEntry.index, true);
-            scrollToPlayer();
-          });
+          cover.appendChild(img);
+          cover.appendChild(yearTag);
+          cover.appendChild(countTag);
 
-          var info = document.createElement('div');
-          info.className = 'album-sleeve-info';
+          var body = document.createElement('div');
+          body.className = 'album-sleeve-body';
 
-          var titleEl = document.createElement('h3');
+          var titleRow = document.createElement('div');
+          titleRow.className = 'album-sleeve-title-row';
+
+          var titleEl = document.createElement('span');
           titleEl.className = 'album-sleeve-title';
           titleEl.textContent = albTitle;
+          titleRow.appendChild(titleEl);
 
-          var metaEl = document.createElement('p');
-          metaEl.className = 'album-sleeve-meta';
-          var genres = collectAlbumGenres(tracks);
-          metaEl.textContent = albYear + ' · ' + formatAlbumTrackCount(tracks.length) + (genres ? ' · ' + genres : '');
-
-          var playBtn = document.createElement('button');
-          playBtn.type = 'button';
-          playBtn.className = 'row-play-btn album-play-btn';
-          playBtn.textContent = albumHasActive && anyPlaying ? t('disco.playingBtn') : t('disco.playAlbum');
-          playBtn.addEventListener('click', function () {
-            selectTrack(firstEntry.index, true);
-            scrollToPlayer();
-          });
-
-          info.appendChild(titleEl);
-          info.appendChild(metaEl);
-          info.appendChild(playBtn);
-
-          head.appendChild(coverBtn);
-          head.appendChild(info);
-
-          var tracklist = document.createElement('div');
-          tracklist.className = 'album-tracklist';
-
-          for (var k = 0; k < tracks.length; k++) {
-            (function (entry) {
-              var tr = entry.track;
-              var isActive = entry.index === state.currentIndex;
-
-              var btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'album-track-item' + (isActive ? ' is-active' : '');
-
-              var numCol = document.createElement('span');
-              numCol.className = 'album-track-num';
-              var numText = document.createElement('span');
-              numText.textContent = formatTrackNum(tr.trackNumber);
-              numCol.appendChild(numText);
-              if (isActive && anyPlaying) {
-                numCol.appendChild(createEqBars());
-              }
-
-              var nameCol = document.createElement('span');
-              nameCol.className = 'album-track-main';
-              var nameText = document.createElement('span');
-              nameText.className = 'album-track-title';
-              nameText.textContent = trackTitle(tr);
-              nameCol.appendChild(nameText);
-
-              var tags = buildTrackFeatureTags(tr);
-              var durEl = document.createElement('span');
-              durEl.className = 'album-track-dur';
-              durEl.textContent = tr.duration;
-
-              btn.appendChild(numCol);
-              btn.appendChild(nameCol);
-              btn.appendChild(tags);
-              btn.appendChild(durEl);
-
-              btn.addEventListener('click', function () {
-                selectTrack(entry.index, true);
-                scrollToPlayer();
-              });
-
-              tracklist.appendChild(btn);
-            })(tracks[k]);
+          if (albumHasActive && anyPlaying) {
+            titleRow.appendChild(createEqBars());
+          } else {
+            var caret = document.createElement('span');
+            caret.className = 'album-sleeve-caret';
+            caret.setAttribute('aria-hidden', 'true');
+            caret.textContent = isExpanded ? '\u25B4' : '\u25BE';
+            titleRow.appendChild(caret);
           }
 
-          card.appendChild(head);
-          card.appendChild(tracklist);
+          var metaEl = document.createElement('span');
+          metaEl.className = 'album-sleeve-meta';
+          var genres = collectAlbumGenres(tracks);
+          metaEl.textContent = albYear + (genres ? ' · ' + genres : '');
+
+          body.appendChild(titleRow);
+          body.appendChild(metaEl);
+
+          card.appendChild(cover);
+          card.appendChild(body);
+
+          card.addEventListener('click', function () {
+            var willOpen = state.expandedAlbumId !== album.id;
+            state.expandedAlbumId = willOpen ? album.id : null;
+            renderCatalog();
+            if (willOpen) {
+              var panel = document.getElementById('album-detail-panel');
+              if (panel) {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            }
+          });
+
           grid.appendChild(card);
         })(albumEntries[i]);
       }
 
       els.trackCatalog.appendChild(grid);
+
+      if (expandedGroup) {
+        var expAlbum = expandedGroup.album;
+        var expTracks = expandedGroup.tracks;
+        var expFirst = expTracks[0];
+        var expTitle = localized(expAlbum.title);
+        var expActive = false;
+        for (var eIdx = 0; eIdx < expTracks.length; eIdx++) {
+          if (expTracks[eIdx].index === state.currentIndex) {
+            expActive = true;
+            break;
+          }
+        }
+
+        var detailPanel = document.createElement('section');
+        detailPanel.className = 'album-detail-panel';
+        detailPanel.id = 'album-detail-panel';
+        detailPanel.setAttribute('aria-label', expTitle);
+
+        var dHead = document.createElement('div');
+        dHead.className = 'album-group-head';
+
+        var dLeft = document.createElement('div');
+        dLeft.className = 'album-group-left';
+
+        var dThumb = document.createElement('div');
+        dThumb.className = 'album-group-thumb';
+        var dImg = document.createElement('img');
+        dImg.src = coverUrl(expFirst.track);
+        dImg.alt = expTitle;
+        dThumb.appendChild(dImg);
+
+        var dInfo = document.createElement('div');
+        dInfo.className = 'album-group-info';
+        var dTitle = document.createElement('h3');
+        dTitle.className = 'album-group-title';
+        dTitle.textContent = expTitle;
+        var dMeta = document.createElement('div');
+        dMeta.className = 'album-group-meta';
+        dMeta.textContent = (expAlbum.year || '') + ' · ' + formatAlbumTrackCount(expTracks.length);
+        dInfo.appendChild(dTitle);
+        dInfo.appendChild(dMeta);
+
+        dLeft.appendChild(dThumb);
+        dLeft.appendChild(dInfo);
+
+        var dActions = document.createElement('div');
+        dActions.className = 'album-detail-actions';
+
+        var dPlayBtn = document.createElement('button');
+        dPlayBtn.type = 'button';
+        dPlayBtn.className = 'row-play-btn';
+        dPlayBtn.textContent = expActive && anyPlaying ? t('disco.playingBtn') : t('disco.playAlbum');
+        dPlayBtn.addEventListener('click', function () {
+          selectTrack(expFirst.index, true);
+          scrollToPlayer();
+        });
+
+        var dCloseBtn = document.createElement('button');
+        dCloseBtn.type = 'button';
+        dCloseBtn.className = 'album-close-btn';
+        dCloseBtn.setAttribute('aria-label', t('a11y.closeAlbum'));
+        dCloseBtn.setAttribute('title', t('a11y.closeAlbum'));
+        dCloseBtn.textContent = '\u00D7';
+        dCloseBtn.addEventListener('click', function () {
+          state.expandedAlbumId = null;
+          renderCatalog();
+        });
+
+        dActions.appendChild(dPlayBtn);
+        dActions.appendChild(dCloseBtn);
+
+        dHead.appendChild(dLeft);
+        dHead.appendChild(dActions);
+
+        var dTracks = document.createElement('div');
+        dTracks.className = 'album-group-tracks';
+        for (var tIdx = 0; tIdx < expTracks.length; tIdx++) {
+          dTracks.appendChild(buildTrackRow(expTracks[tIdx], anyPlaying));
+        }
+
+        detailPanel.appendChild(dHead);
+        detailPanel.appendChild(dTracks);
+        els.trackCatalog.appendChild(detailPanel);
+      }
+
       return;
     }
 
@@ -1635,78 +1733,7 @@
         trackWrap.className = 'album-group-tracks';
 
         for (var m = 0; m < tracks.length; m++) {
-          (function (entry) {
-            var tr = entry.track;
-            var isActive = entry.index === state.currentIndex;
-            var trTitle = trackTitle(tr);
-
-            var row = document.createElement('div');
-            row.className = 'track-row' + (isActive ? ' is-active' : '');
-            row.tabIndex = 0;
-            row.setAttribute('role', 'button');
-            row.setAttribute('aria-label', formatTrackNum(tr.trackNumber) + ' ' + trTitle);
-
-            var catCol = document.createElement('div');
-            catCol.className = 'row-cat';
-            var catText = document.createElement('span');
-            catText.textContent = formatTrackNum(tr.trackNumber);
-            catCol.appendChild(catText);
-            if (isActive && anyPlaying) {
-              catCol.appendChild(createEqBars());
-            }
-
-            var titleCol = document.createElement('div');
-            titleCol.className = 'row-title-col';
-            var titleEl = document.createElement('div');
-            titleEl.className = 'row-title';
-            titleEl.textContent = trTitle;
-            var subEl = document.createElement('div');
-            subEl.className = 'row-sub';
-            subEl.textContent = (tr.genre || '') + (trackNote(tr) ? ' · ' + trackNote(tr) : '');
-            titleCol.appendChild(titleEl);
-            titleCol.appendChild(subEl);
-
-            var tagsCol = buildTrackFeatureTags(tr);
-
-            var durCol = document.createElement('div');
-            durCol.className = 'row-dur';
-            durCol.textContent = tr.duration;
-
-            var actionsCol = document.createElement('div');
-            actionsCol.className = 'row-actions';
-
-            var playBtn = document.createElement('button');
-            playBtn.type = 'button';
-            playBtn.className = 'row-play-btn';
-            playBtn.textContent = isActive && anyPlaying ? t('disco.playingBtn') : t('disco.playBtn');
-            playBtn.addEventListener('click', function (e) {
-              e.stopPropagation();
-              selectTrack(entry.index, true);
-              scrollToPlayer();
-            });
-            actionsCol.appendChild(playBtn);
-
-            row.appendChild(catCol);
-            row.appendChild(titleCol);
-            row.appendChild(tagsCol);
-            row.appendChild(durCol);
-            row.appendChild(actionsCol);
-
-            row.addEventListener('click', function () {
-              selectTrack(entry.index, true);
-              scrollToPlayer();
-            });
-
-            row.addEventListener('keydown', function (e) {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                selectTrack(entry.index, true);
-                scrollToPlayer();
-              }
-            });
-
-            trackWrap.appendChild(row);
-          })(tracks[m]);
+          trackWrap.appendChild(buildTrackRow(tracks[m], anyPlaying));
         }
 
         section.appendChild(head);
@@ -1930,17 +1957,7 @@
       }
     });
 
-    // Catalog Filter & View Mode
-    if (els.filterTabs) {
-      els.filterTabs.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-filter]');
-        if (!btn) return;
-        state.filter = btn.getAttribute('data-filter') || 'all';
-        renderFilterTabs();
-        renderCatalog();
-      });
-    }
-
+    // Catalog View Mode
     if (els.viewSwitcher) {
       els.viewSwitcher.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-view]');
