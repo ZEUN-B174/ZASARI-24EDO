@@ -370,20 +370,20 @@
 }
 
 .monera-keyboard.is-oct-1 {
-  max-width: 370px;
+  max-width: 440px;
   min-width: 280px;
   margin-inline: auto;
 }
 
 .monera-keyboard.is-oct-2 {
-  max-width: 660px;
-  min-width: 520px;
+  max-width: 800px;
+  min-width: 580px;
   margin-inline: auto;
 }
 
 .monera-keyboard.is-oct-3 {
-  max-width: 960px;
-  min-width: 780px;
+  max-width: 100%;
+  min-width: 940px;
   margin-inline: auto;
 }
 
@@ -394,16 +394,19 @@
 }
 
 .monera-manual-badge {
-  width: 40px;
+  width: 54px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
+  padding: 4px 3px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   border: 1px solid var(--ink);
   text-align: center;
   line-height: 1.15;
@@ -441,7 +444,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 2px 7px;
+  padding: 0 1px 7px;
+  overflow: hidden;
   font-family: var(--font-mono);
   user-select: none;
   transition: transform 60ms ease, background-color 80ms ease;
@@ -474,7 +478,7 @@
   border: 1.5px solid var(--ink);
   color: var(--white);
   z-index: 3;
-  padding: 0 1px 5px;
+  padding: 0 0 5px;
 }
 
 .monera-pk-u-black:hover {
@@ -499,7 +503,7 @@
   border: 1.5px solid var(--stage-void);
   color: var(--paper);
   z-index: 3;
-  padding: 0 1px 5px;
+  padding: 0 0 5px;
 }
 
 .monera-pk-l-black:hover {
@@ -510,29 +514,35 @@
   font-size: 0.76rem;
   font-weight: 700;
   line-height: 1.08;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 
 .monera-pk-u-black .monera-pk-sym,
 .monera-pk-l-black .monera-pk-sym {
-  font-size: 0.62rem;
-  letter-spacing: -0.04em;
+  font-size: 0.6rem;
+  letter-spacing: -0.05em;
 }
 
 .monera-keyboard.is-oct-2 .monera-pk-u-black .monera-pk-sym,
 .monera-keyboard.is-oct-2 .monera-pk-l-black .monera-pk-sym {
-  font-size: 0.54rem;
+  font-size: 0.56rem;
   letter-spacing: -0.06em;
+  transform: scale(0.92);
+  transform-origin: center bottom;
 }
 
 .monera-keyboard.is-oct-3 .monera-pk-sym {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
+  letter-spacing: -0.04em;
 }
 
 .monera-keyboard.is-oct-3 .monera-pk-u-black .monera-pk-sym,
 .monera-keyboard.is-oct-3 .monera-pk-l-black .monera-pk-sym {
-  font-size: 0.54rem;
+  font-size: 0.56rem;
   letter-spacing: -0.06em;
+  transform: scale(0.92);
+  transform-origin: center bottom;
 }
 
 .monera-pk-hint {
@@ -540,11 +550,16 @@
   opacity: 0.72;
   margin-top: 2px;
   line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 
 .monera-pk-u-black .monera-pk-hint,
 .monera-pk-l-black .monera-pk-hint {
   font-size: 0.52rem;
+  letter-spacing: -0.06em;
+  transform: scale(0.84);
+  transform-origin: center top;
 }
 
 /* Live Inspector */
@@ -1163,6 +1178,34 @@
   .monera-trainer-card,
   .monera-mml-box {
     padding: 14px;
+  }
+  .monera-keyboard {
+    padding: 8px;
+    gap: 8px;
+  }
+  .monera-manual-row {
+    gap: 6px;
+  }
+  .monera-manual-badge {
+    width: 46px;
+    font-size: 0.58rem;
+    letter-spacing: -0.04em;
+  }
+  .monera-manual-keys.is-upper {
+    margin-left: 6px;
+  }
+  .monera-manual-keys.is-lower {
+    margin-right: 6px;
+  }
+  .monera-pk-u-black .monera-pk-sym,
+  .monera-pk-l-black .monera-pk-sym {
+    transform: scale(0.9);
+    transform-origin: center bottom;
+  }
+  .monera-pk-u-black .monera-pk-hint,
+  .monera-pk-l-black .monera-pk-hint {
+    transform: scale(0.8);
+    transform-origin: center top;
   }
 }
 

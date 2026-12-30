@@ -8,7 +8,7 @@
 
   var STORAGE_LANG = 'zasari_zine_lang';
   var STORAGE_MASTERY = 'zasari_monera_mastery_v1';
-  var BLACK_WIDTH_RATIO = 0.58;
+  var BLACK_WIDTH_RATIO = 0.66;
 
   var GRAND_BASE_URL = 'https://tonejs.github.io/audio/salamander/';
   var GRAND_ANCHORS = [];
@@ -667,7 +667,7 @@
   function computeVisibleOctaves() {
     var scroll = document.querySelector('.monera-kb-scroll');
     var w = (scroll && scroll.clientWidth) || window.innerWidth;
-    if (w >= 900) return 3;
+    if (w >= 960) return 3;
     if (w >= 620) return 2;
     return 1;
   }
