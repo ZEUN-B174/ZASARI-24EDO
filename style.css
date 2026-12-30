@@ -1765,15 +1765,15 @@ button {
   font-weight: 700;
 }
 
-/* mo–za 24-EDO Promo Banner */
-.moza-promo-section {
+/* Monera 24-EDO Promo Banner */
+.monera-promo-section {
   padding-block: 40px;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   background: var(--paper-alt);
 }
 
-.moza-promo-card {
+.monera-promo-card {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1785,14 +1785,14 @@ button {
   box-shadow: 6px 6px 0 var(--ink);
 }
 
-.moza-promo-copy {
+.monera-promo-copy {
   flex: 1 1 420px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.moza-promo-title {
+.monera-promo-title {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.3rem, 2.4vw, 1.7rem);
@@ -1800,14 +1800,14 @@ button {
   line-height: 1.2;
 }
 
-.moza-promo-desc {
+.monera-promo-desc {
   margin: 0;
   color: var(--ink-muted);
   font-size: 0.92rem;
   max-width: 60ch;
 }
 
-.moza-promo-strip {
+.monera-promo-strip {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
@@ -1817,24 +1817,24 @@ button {
   font-weight: 700;
 }
 
-.moza-promo-strip span {
+.monera-promo-strip span {
   padding: 3px 7px;
   border: 1px solid var(--ink);
   background: var(--paper-alt);
 }
 
-.moza-promo-actions {
+.monera-promo-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
 @media (max-width: 640px) {
-  .moza-promo-card {
+  .monera-promo-card {
     padding: 18px 16px;
   }
-  .moza-promo-actions,
-  .moza-promo-actions .btn {
+  .monera-promo-actions,
+  .monera-promo-actions .btn {
     width: 100%;
   }
 }

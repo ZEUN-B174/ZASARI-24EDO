@@ -2,12 +2,12 @@
   'use strict';
 
   /* --------------------------------------------------------------------------
-   * ZASARI — mo–za 24-EDO Custom Note System Learning Studio
+   * ZASARI — Monera 24-EDO Custom Note System Learning Studio
    * Zero dependencies · Pure Web Audio · Shares lang key with index.html
    * ----------------------------------------------------------------------- */
 
   var STORAGE_LANG = 'zasari_zine_lang';
-  var STORAGE_MASTERY = 'zasari_moza_mastery_v1';
+  var STORAGE_MASTERY = 'zasari_monera_mastery_v1';
   var BLACK_WIDTH_RATIO = 0.58;
 
   var GRAND_BASE_URL = 'https://tonejs.github.io/audio/salamander/';
@@ -33,35 +33,35 @@
   });
 
   var NOTES = [
-    { index: 0,  moza: 'mo',   base: 'mo',  abbr: 'M',  alt: "M",  std: 'C',   legacy: 'C',   kr: '도',           cents: 0,    isMicro: false },
-    { index: 1,  moza: 'mo#',  base: 'mo',  abbr: 'M#', alt: "M'", std: 'C+¼', legacy: 'C‡',  kr: '도 +¼',        cents: 50,   isMicro: true  },
-    { index: 2,  moza: 'ne',   base: 'ne',  abbr: 'N',  alt: "N",  std: 'C#',  legacy: 'C#',  kr: '도# / 레b',    cents: 100,  isMicro: false },
-    { index: 3,  moza: 'ne#',  base: 'ne',  abbr: 'N#', alt: "N'", std: 'C+¾', legacy: 'C#‡', kr: '도 +¾',        cents: 150,  isMicro: true  },
-    { index: 4,  moza: 'ra',   base: 'ra',  abbr: 'R',  alt: "R",  std: 'D',   legacy: 'D',   kr: '레',           cents: 200,  isMicro: false },
-    { index: 5,  moza: 'ra#',  base: 'ra',  abbr: 'R#', alt: "R'", std: 'D+¼', legacy: 'D‡',  kr: '레 +¼',        cents: 250,  isMicro: true  },
-    { index: 6,  moza: 'fe',   base: 'fe',  abbr: 'F',  alt: "F",  std: 'D#',  legacy: 'D#',  kr: '레# / 미b',    cents: 300,  isMicro: false },
-    { index: 7,  moza: 'fe#',  base: 'fe',  abbr: 'F#', alt: "F'", std: 'D+¾', legacy: 'D#‡', kr: '레 +¾',        cents: 350,  isMicro: true  },
-    { index: 8,  moza: 'pi',   base: 'pi',  abbr: 'P',  alt: "P",  std: 'E',   legacy: 'E',   kr: '미',           cents: 400,  isMicro: false },
-    { index: 9,  moza: 'pi#',  base: 'pi',  abbr: 'P#', alt: "P'", std: 'E+¼', legacy: 'E‡',  kr: '미 +¼ (중립)', cents: 450,  isMicro: true  },
-    { index: 10, moza: 'ta',   base: 'ta',  abbr: 'T',  alt: "T",  std: 'F',   legacy: 'F',   kr: '파',           cents: 500,  isMicro: false },
-    { index: 11, moza: 'ta#',  base: 'ta',  abbr: 'T#', alt: "T'", std: 'F+¼', legacy: 'F‡',  kr: '파 +¼',        cents: 550,  isMicro: true  },
-    { index: 12, moza: 'lo',   base: 'lo',  abbr: 'L',  alt: "L",  std: 'F#',  legacy: 'F#',  kr: '파# / 솔b',    cents: 600,  isMicro: false },
-    { index: 13, moza: 'lo#',  base: 'lo',  abbr: 'L#', alt: "L'", std: 'F+¾', legacy: 'F#‡', kr: '파 +¾',        cents: 650,  isMicro: true  },
-    { index: 14, moza: 'jen',  base: 'jen', abbr: 'J',  alt: "J",  std: 'G',   legacy: 'G',   kr: '솔',           cents: 700,  isMicro: false },
-    { index: 15, moza: 'jen#', base: 'jen', abbr: 'J#', alt: "J'", std: 'G+¼', legacy: 'G‡',  kr: '솔 +¼',        cents: 750,  isMicro: true  },
-    { index: 16, moza: 'vo',   base: 'vo',  abbr: 'V',  alt: "V",  std: 'G#',  legacy: 'G#',  kr: '솔# / 라b',    cents: 800,  isMicro: false },
-    { index: 17, moza: 'vo#',  base: 'vo',  abbr: 'V#', alt: "V'", std: 'G+¾', legacy: 'G#‡', kr: '솔 +¾',        cents: 850,  isMicro: true  },
-    { index: 18, moza: 'bel',  base: 'bel', abbr: 'B',  alt: "B",  std: 'A',   legacy: 'A',   kr: '라',           cents: 900,  isMicro: false },
-    { index: 19, moza: 'bel#', base: 'bel', abbr: 'B#', alt: "B'", std: 'A+¼', legacy: 'A‡',  kr: '라 +¼',        cents: 950,  isMicro: true  },
-    { index: 20, moza: 'di',   base: 'di',  abbr: 'D',  alt: "D",  std: 'A#',  legacy: 'A#',  kr: '라# / 시b',    cents: 1000, isMicro: false },
-    { index: 21, moza: 'di#',  base: 'di',  abbr: 'D#', alt: "D'", std: 'A+¾', legacy: 'A#‡', kr: '라 +¾',        cents: 1050, isMicro: true  },
-    { index: 22, moza: 'za',   base: 'za',  abbr: 'Z',  alt: "Z",  std: 'B',   legacy: 'B',   kr: '시',           cents: 1100, isMicro: false },
-    { index: 23, moza: 'za#',  base: 'za',  abbr: 'Z#', alt: "Z'", std: 'B+¼', legacy: 'B‡',  kr: '시 +¼ (중립)', cents: 1150, isMicro: true  }
+    { index: 0,  monera: 'mo',   base: 'mo',  abbr: 'M',  alt: "M",  std: 'C',   legacy: 'C',   kr: '도',           cents: 0,    isMicro: false },
+    { index: 1,  monera: 'mo#',  base: 'mo',  abbr: 'M#', alt: "M'", std: 'C+¼', legacy: 'C‡',  kr: '도 +¼',        cents: 50,   isMicro: true  },
+    { index: 2,  monera: 'ne',   base: 'ne',  abbr: 'N',  alt: "N",  std: 'C#',  legacy: 'C#',  kr: '도# / 레b',    cents: 100,  isMicro: false },
+    { index: 3,  monera: 'ne#',  base: 'ne',  abbr: 'N#', alt: "N'", std: 'C+¾', legacy: 'C#‡', kr: '도 +¾',        cents: 150,  isMicro: true  },
+    { index: 4,  monera: 'ra',   base: 'ra',  abbr: 'R',  alt: "R",  std: 'D',   legacy: 'D',   kr: '레',           cents: 200,  isMicro: false },
+    { index: 5,  monera: 'ra#',  base: 'ra',  abbr: 'R#', alt: "R'", std: 'D+¼', legacy: 'D‡',  kr: '레 +¼',        cents: 250,  isMicro: true  },
+    { index: 6,  monera: 'fe',   base: 'fe',  abbr: 'F',  alt: "F",  std: 'D#',  legacy: 'D#',  kr: '레# / 미b',    cents: 300,  isMicro: false },
+    { index: 7,  monera: 'fe#',  base: 'fe',  abbr: 'F#', alt: "F'", std: 'D+¾', legacy: 'D#‡', kr: '레 +¾',        cents: 350,  isMicro: true  },
+    { index: 8,  monera: 'pi',   base: 'pi',  abbr: 'P',  alt: "P",  std: 'E',   legacy: 'E',   kr: '미',           cents: 400,  isMicro: false },
+    { index: 9,  monera: 'pi#',  base: 'pi',  abbr: 'P#', alt: "P'", std: 'E+¼', legacy: 'E‡',  kr: '미 +¼ (중립)', cents: 450,  isMicro: true  },
+    { index: 10, monera: 'ta',   base: 'ta',  abbr: 'T',  alt: "T",  std: 'F',   legacy: 'F',   kr: '파',           cents: 500,  isMicro: false },
+    { index: 11, monera: 'ta#',  base: 'ta',  abbr: 'T#', alt: "T'", std: 'F+¼', legacy: 'F‡',  kr: '파 +¼',        cents: 550,  isMicro: true  },
+    { index: 12, monera: 'lo',   base: 'lo',  abbr: 'L',  alt: "L",  std: 'F#',  legacy: 'F#',  kr: '파# / 솔b',    cents: 600,  isMicro: false },
+    { index: 13, monera: 'lo#',  base: 'lo',  abbr: 'L#', alt: "L'", std: 'F+¾', legacy: 'F#‡', kr: '파 +¾',        cents: 650,  isMicro: true  },
+    { index: 14, monera: 'jen',  base: 'jen', abbr: 'J',  alt: "J",  std: 'G',   legacy: 'G',   kr: '솔',           cents: 700,  isMicro: false },
+    { index: 15, monera: 'jen#', base: 'jen', abbr: 'J#', alt: "J'", std: 'G+¼', legacy: 'G‡',  kr: '솔 +¼',        cents: 750,  isMicro: true  },
+    { index: 16, monera: 'vo',   base: 'vo',  abbr: 'V',  alt: "V",  std: 'G#',  legacy: 'G#',  kr: '솔# / 라b',    cents: 800,  isMicro: false },
+    { index: 17, monera: 'vo#',  base: 'vo',  abbr: 'V#', alt: "V'", std: 'G+¾', legacy: 'G#‡', kr: '솔 +¾',        cents: 850,  isMicro: true  },
+    { index: 18, monera: 'bel',  base: 'bel', abbr: 'B',  alt: "B",  std: 'A',   legacy: 'A',   kr: '라',           cents: 900,  isMicro: false },
+    { index: 19, monera: 'bel#', base: 'bel', abbr: 'B#', alt: "B'", std: 'A+¼', legacy: 'A‡',  kr: '라 +¼',        cents: 950,  isMicro: true  },
+    { index: 20, monera: 'di',   base: 'di',  abbr: 'D',  alt: "D",  std: 'A#',  legacy: 'A#',  kr: '라# / 시b',    cents: 1000, isMicro: false },
+    { index: 21, monera: 'di#',  base: 'di',  abbr: 'D#', alt: "D'", std: 'A+¾', legacy: 'A#‡', kr: '라 +¾',        cents: 1050, isMicro: true  },
+    { index: 22, monera: 'za',   base: 'za',  abbr: 'Z',  alt: "Z",  std: 'B',   legacy: 'B',   kr: '시',           cents: 1100, isMicro: false },
+    { index: 23, monera: 'za#',  base: 'za',  abbr: 'Z#', alt: "Z'", std: 'B+¼', legacy: 'B‡',  kr: '시 +¼ (중립)', cents: 1150, isMicro: true  }
   ];
 
   var MANUALS = [
-    { isUpper: true,  whites: [1, 5, 9, 11, 15, 19, 23], blacks: [[3, 1], [7, 2], [13, 4], [17, 5], [21, 6]], whiteCls: 'moza-pk-u-white', blackCls: 'moza-pk-u-black' },
-    { isUpper: false, whites: [0, 4, 8, 10, 14, 18, 22], blacks: [[2, 1], [6, 2], [12, 4], [16, 5], [20, 6]], whiteCls: 'moza-pk-l-white', blackCls: 'moza-pk-l-black' }
+    { isUpper: true,  whites: [1, 5, 9, 11, 15, 19, 23], blacks: [[3, 1], [7, 2], [13, 4], [17, 5], [21, 6]], whiteCls: 'monera-pk-u-white', blackCls: 'monera-pk-u-black' },
+    { isUpper: false, whites: [0, 4, 8, 10, 14, 18, 22], blacks: [[2, 1], [6, 2], [12, 4], [16, 5], [20, 6]], whiteCls: 'monera-pk-l-white', blackCls: 'monera-pk-l-black' }
   ];
 
   var PRESETS = [
@@ -81,7 +81,7 @@
     neutral: 'mo4 fe#4 jen4 mo5 - fe#4 jen4 mo4 - pi4 ta#4 jen4 di4'
   };
 
-  var MOZA_I18N = {
+  var MONERA_I18N = {
     ko: {
       'nav.concept': 'CONCEPT',
       'nav.keyboard': 'KEYBOARD',
@@ -116,9 +116,9 @@
       'kb.hintToggleOn': '12-EDO 힌트: ON',
       'kb.hintToggleOff': '12-EDO 힌트: OFF',
       'kb.abBtn': 'A/B 비교 ({a} vs {b})',
-      'kb.legendBase': '아래단: 12개 기본음 (mo–za · 짝수 스텝)',
+      'kb.legendBase': '아래단: 12개 기본음 (Monera · 짝수 스텝)',
       'kb.legendMicro': '위단: 사분음 +50¢ (# · 홀수 스텝)',
-      'ins.note': '선택 음 (mo–za)',
+      'ins.note': '선택 음 (Monera)',
       'ins.abbr': '약어 · 기존 12-EDO',
       'ins.freq': '주파수 (Frequency)',
       'ins.type': '음 성격',
@@ -138,7 +138,7 @@
       'presets.stop': '■ 정지',
       'presets.chordLabel': 'CHORDS (동시 울림 · 살짝 아르페지오)',
       'presets.scaleLabel': '24-EDO SCALES (상행 순차 재생)',
-      'mml.title': 'mo–za 텍스트 악보 미니 플레이어',
+      'mml.title': '모네라(Monera) 텍스트 악보 미니 플레이어',
       'mml.exRast': '라스트 선율',
       'mml.exNeutral': '중립 화음 아르페지오',
       'mml.exHijaz': '히자즈 프레이즈',
@@ -147,9 +147,9 @@
       'mml.stop': '■ 정지',
       'mml.empty': '재생할 음을 먼저 입력하세요. (예: mo4 fe#4 jen4)',
       'mml.badToken': '알 수 없는 토큰이 있어 건너뜁니다: ',
-      'trainer.title': 'mo–za 암기 & 청음 트레이너',
-      'trainer.modeToMoza': '12-EDO → mo–za',
-      'trainer.modeToStd': 'mo–za → 12-EDO',
+      'trainer.title': '모네라(Monera) 암기 & 청음 트레이너',
+      'trainer.modeToMonera': '12-EDO → Monera',
+      'trainer.modeToStd': 'Monera → 12-EDO',
       'trainer.modeEar': '청음 입문 (mo4 기준)',
       'trainer.scope12': '기본 12음',
       'trainer.scope24': '전체 24음 (+#)',
@@ -159,18 +159,18 @@
       'trainer.masteryTitle': '24음 숙련도 체크 (정답 맞힌 음 자동 기록)',
       'trainer.reset': '초기화',
       'trainer.resetDone': '숙련도 기록을 초기화했습니다.',
-      'trainer.promptToMoza': '이 기존 12-EDO 음을 mo–za로 고르세요',
-      'trainer.promptToStd': '이 mo–za 음의 기존 표기를 고르세요',
+      'trainer.promptToMonera': '이 기존 12-EDO 음을 모네라로 고르세요',
+      'trainer.promptToStd': '이 모네라 음의 기존 표기를 고르세요',
       'trainer.promptEar': 'mo4(기준음) 다음에 들린 음은?',
       'trainer.earBig': '♪ ?',
       'trainer.earSub': '기준음 mo4 (261.63 Hz) → 목표음 4옥타브',
-      'trainer.ok': '정답! {moza}4 = {legacy} ({cents}¢, {freq} Hz)',
-      'trainer.bad': '아쉬워요! 정답은 {moza}4 = {legacy} ({cents}¢, {freq} Hz)',
+      'trainer.ok': '정답! {monera}4 = {legacy} ({cents}¢, {freq} Hz)',
+      'trainer.bad': '아쉬워요! 정답은 {monera}4 = {legacy} ({cents}¢, {freq} Hz)',
       'cross.archiveTitle': 'ZASARI 디스코그래피',
       'cross.archiveDesc': '24-EDO로 작곡한 오리지널 트랙과 4개국어 싱크 가사, CC BY 심리스 루프 WAV 마스터를 직접 감상해 보세요.',
       'cross.archiveBtn': '← 자작곡 아카이브로',
       'cross.labTitle': '24-EDO 절대음감 테스트',
-      'cross.labDesc': 'mo–za 체계에 익숙해졌다면, 실제 1~5옥타브 미분음 청음 테스트에서 50센트 차이를 구별해 보세요.',
+      'cross.labDesc': '모네라(Monera) 체계에 익숙해졌다면, 실제 1~5옥타브 미분음 청음 테스트에서 50센트 차이를 구별해 보세요.',
       'cross.labBtn': '24-EDO 테스트 도전하기 ↗',
       'footer.archive': 'ARCHIVE',
       'footer.top': 'TOP ↑'
@@ -209,9 +209,9 @@
       'kb.hintToggleOn': '12-EDO Hint: ON',
       'kb.hintToggleOff': '12-EDO Hint: OFF',
       'kb.abBtn': 'A/B Compare ({a} vs {b})',
-      'kb.legendBase': 'Lower: 12 base notes (mo–za · even steps)',
+      'kb.legendBase': 'Lower: 12 base notes (Monera · even steps)',
       'kb.legendMicro': 'Upper: +50¢ quarter-tones (# · odd steps)',
-      'ins.note': 'Selected Note (mo–za)',
+      'ins.note': 'Selected Note (Monera)',
       'ins.abbr': 'Shorthand · 12-EDO',
       'ins.freq': 'Frequency',
       'ins.type': 'Pitch Role',
@@ -231,7 +231,7 @@
       'presets.stop': '■ Stop',
       'presets.chordLabel': 'CHORDS (LIGHTLY ARPEGGIATED)',
       'presets.scaleLabel': '24-EDO SCALES (ASCENDING)',
-      'mml.title': 'mo–za ASCII Text Score Player',
+      'mml.title': 'Monera ASCII Text Score Player',
       'mml.exRast': 'Rast Melody',
       'mml.exNeutral': 'Neutral Arpeggio',
       'mml.exHijaz': 'Hijaz Phrase',
@@ -240,9 +240,9 @@
       'mml.stop': '■ Stop',
       'mml.empty': 'Enter at least one note first (e.g. mo4 fe#4 jen4).',
       'mml.badToken': 'Skipped unrecognized token(s): ',
-      'trainer.title': 'mo–za Memory & Ear Trainer',
-      'trainer.modeToMoza': '12-EDO → mo–za',
-      'trainer.modeToStd': 'mo–za → 12-EDO',
+      'trainer.title': 'Monera Memory & Ear Trainer',
+      'trainer.modeToMonera': '12-EDO → Monera',
+      'trainer.modeToStd': 'Monera → 12-EDO',
       'trainer.modeEar': 'Ear Intro (from mo4)',
       'trainer.scope12': '12 Base',
       'trainer.scope24': 'All 24 (+#)',
@@ -252,13 +252,13 @@
       'trainer.masteryTitle': '24-Note Mastery (auto-saved on correct answers)',
       'trainer.reset': 'Reset',
       'trainer.resetDone': 'Mastery progress cleared.',
-      'trainer.promptToMoza': 'Pick the mo–za name for this 12-EDO pitch',
-      'trainer.promptToStd': 'Pick the 12-EDO pitch for this mo–za name',
+      'trainer.promptToMonera': 'Pick the Monera name for this 12-EDO pitch',
+      'trainer.promptToStd': 'Pick the 12-EDO pitch for this Monera name',
       'trainer.promptEar': 'Which note followed the reference mo4?',
       'trainer.earBig': '♪ ?',
       'trainer.earSub': 'Reference mo4 (261.63 Hz) → target in octave 4',
-      'trainer.ok': 'Correct! {moza}4 = {legacy} ({cents}¢, {freq} Hz)',
-      'trainer.bad': 'Not quite! Answer: {moza}4 = {legacy} ({cents}¢, {freq} Hz)',
+      'trainer.ok': 'Correct! {monera}4 = {legacy} ({cents}¢, {freq} Hz)',
+      'trainer.bad': 'Not quite! Answer: {monera}4 = {legacy} ({cents}¢, {freq} Hz)',
       'cross.archiveTitle': 'ZASARI Discography',
       'cross.archiveDesc': 'Stream 24-EDO original tracks with 4-language synced lyrics and CC BY seamless-loop WAV masters.',
       'cross.archiveBtn': '← Back to Archive',
@@ -333,7 +333,7 @@
     selectedStep: 0,
     selectedOctave: 4,
     activePresetId: 'neutral3',
-    trainerMode: 'toMoza',
+    trainerMode: 'toMonera',
     trainerScope: 12,
     trainerTarget: null,
     trainerChoices: [],
@@ -416,7 +416,7 @@
   }
 
   function t(key, vars) {
-    var dict = MOZA_I18N[state.lang] || MOZA_I18N.ko;
+    var dict = MONERA_I18N[state.lang] || MONERA_I18N.ko;
     var str = dict[key] || key;
     if (vars) {
       str = str.replace(/\{([a-zA-Z0-9_]+)\}/g, function (m, k) {
@@ -454,16 +454,16 @@
   }
 
   function clearHighlights() {
-    document.querySelectorAll('.moza-pk.is-preset-note').forEach(function (el) { el.classList.remove('is-preset-note'); });
-    document.querySelectorAll('.moza-note-chip.is-active').forEach(function (el) { el.classList.remove('is-active'); });
-    document.querySelectorAll('.moza-mml-tok.is-active').forEach(function (el) { el.classList.remove('is-active'); });
+    document.querySelectorAll('.monera-pk.is-preset-note').forEach(function (el) { el.classList.remove('is-preset-note'); });
+    document.querySelectorAll('.monera-note-chip.is-active').forEach(function (el) { el.classList.remove('is-active'); });
+    document.querySelectorAll('.monera-mml-tok.is-active').forEach(function (el) { el.classList.remove('is-active'); });
   }
 
   function stopPlayback() {
     clearSeq();
     clearHighlights();
-    var pStop = document.getElementById('moza-preset-stop');
-    var mStop = document.getElementById('moza-mml-stop');
+    var pStop = document.getElementById('monera-preset-stop');
+    var mStop = document.getElementById('monera-mml-stop');
     if (pStop) pStop.hidden = true;
     if (mStop) mStop.hidden = true;
   }
@@ -545,7 +545,7 @@
     var scale = gainScale || 1.0;
     var freq = noteFreq(step, octave);
     var now = ctx.currentTime;
-    var timbreEl = document.getElementById('moza-timbre');
+    var timbreEl = document.getElementById('monera-timbre');
     var timbre = timbreEl ? timbreEl.value : 'grand';
 
     var out = ctx.createGain();
@@ -603,9 +603,9 @@
       synthWarmPiano(ctx, out, now, freq, dur);
     }
 
-    var statusEl = document.getElementById('moza-audio-status');
+    var statusEl = document.getElementById('monera-audio-status');
     if (statusEl) {
-      statusEl.textContent = NOTES[step].moza + octave + ' · ' + freq.toFixed(1) + ' Hz';
+      statusEl.textContent = NOTES[step].monera + octave + ' · ' + freq.toFixed(1) + ' Hz';
     }
   }
 
@@ -632,8 +632,8 @@
       (function (n) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'moza-syl-btn';
-        btn.innerHTML = '<strong>' + n.moza + '</strong><small>' + n.std + ' · ' + n.cents + '¢</small>';
+        btn.className = 'monera-syl-btn';
+        btn.innerHTML = '<strong>' + n.monera + '</strong><small>' + n.std + ' · ' + n.cents + '¢</small>';
         btn.addEventListener('click', function () {
           playNote(n.index, 4, 0.85);
           updateInspector(n.index, 4);
@@ -652,7 +652,7 @@
     var f = noteFreq(step, octave);
     var octSuffix = octave === 4 ? '' : ' + (' + octave + ' - 4)';
 
-    document.getElementById('ins-note').textContent = n.moza + octave;
+    document.getElementById('ins-note').textContent = n.monera + octave;
     document.getElementById('ins-step').textContent = 'STEP ' + n.index + ' · ' + n.cents + '¢';
     document.getElementById('ins-abbr').textContent = n.abbr + octave + ' / ' + n.std + octave;
     document.getElementById('ins-alt').textContent = 'Alt: ' + n.alt + octave + ' · ' + n.kr;
@@ -665,7 +665,7 @@
   }
 
   function computeVisibleOctaves() {
-    var scroll = document.querySelector('.moza-kb-scroll');
+    var scroll = document.querySelector('.monera-kb-scroll');
     var w = (scroll && scroll.clientWidth) || window.innerWidth;
     if (w >= 900) return 3;
     if (w >= 620) return 2;
@@ -673,7 +673,7 @@
   }
 
   function renderKeyboard(force) {
-    var kb = document.getElementById('moza-keyboard');
+    var kb = document.getElementById('monera-keyboard');
     if (!kb) return;
     var nextOct = computeVisibleOctaves();
     if (!state.userShifted) state.startOctave = nextOct === 1 ? 4 : 3;
@@ -682,7 +682,7 @@
     if (!force && nextOct === state.visibleOctaves && kb.childElementCount > 0) return;
     state.visibleOctaves = nextOct;
 
-    kb.className = 'moza-keyboard is-oct-' + state.visibleOctaves;
+    kb.className = 'monera-keyboard is-oct-' + state.visibleOctaves;
     kb.innerHTML = '';
     keyMap.clear();
 
@@ -694,13 +694,13 @@
       var n = NOTES[step];
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'moza-pk ' + cls;
+      btn.className = 'monera-pk ' + cls;
       btn.style.left = left + '%';
       btn.style.width = width + '%';
-      btn.title = n.moza + oct + ' (' + n.std + oct + ', ' + n.cents + '¢, ' + noteFreq(step, oct).toFixed(1) + ' Hz)';
-      var label = (step === 0 || step === 1) ? n.moza + oct : n.moza;
-      btn.innerHTML = '<span class="moza-pk-sym">' + label + '</span>' +
-        (showHint && state.showHints ? '<span class="moza-pk-hint">' + n.std + '</span>' : '');
+      btn.title = n.monera + oct + ' (' + n.std + oct + ', ' + n.cents + '¢, ' + noteFreq(step, oct).toFixed(1) + ' Hz)';
+      var label = (step === 0 || step === 1) ? n.monera + oct : n.monera;
+      btn.innerHTML = '<span class="monera-pk-sym">' + label + '</span>' +
+        (showHint && state.showHints ? '<span class="monera-pk-hint">' + n.std + '</span>' : '');
       btn.addEventListener('click', function () {
         playNote(step, oct, 0.9);
         flashKey(step, oct, 240);
@@ -712,15 +712,15 @@
 
     MANUALS.forEach(function (m) {
       var row = document.createElement('div');
-      row.className = 'moza-manual-row';
+      row.className = 'monera-manual-row';
 
       var badge = document.createElement('div');
-      badge.className = 'moza-manual-badge ' + (m.isUpper ? 'is-upper' : 'is-lower');
-      badge.innerHTML = m.isUpper ? '<span>+50¢</span><span>#</span>' : '<span>BASE</span><span>mo–za</span>';
+      badge.className = 'monera-manual-badge ' + (m.isUpper ? 'is-upper' : 'is-lower');
+      badge.innerHTML = m.isUpper ? '<span>+50¢</span><span>#</span>' : '<span>BASE</span><span>Monera</span>';
       row.appendChild(badge);
 
       var keys = document.createElement('div');
-      keys.className = 'moza-manual-keys ' + (m.isUpper ? 'is-upper' : 'is-lower');
+      keys.className = 'monera-manual-keys ' + (m.isUpper ? 'is-upper' : 'is-lower');
 
       for (var o = 0; o < state.visibleOctaves; o++) {
         var oct = state.startOctave + o;
@@ -742,17 +742,17 @@
     var visOcts = [];
     for (var vo = state.startOctave; vo < endOct; vo++) visOcts.push(vo);
     preloadGrandOctaves(visOcts);
-    document.getElementById('moza-oct-range').textContent = 'mo' + state.startOctave + ' ~ mo' + endOct;
-    document.getElementById('moza-oct-down').disabled = state.startOctave <= 2;
-    document.getElementById('moza-oct-up').disabled = state.startOctave >= 7 - state.visibleOctaves;
+    document.getElementById('monera-oct-range').textContent = 'mo' + state.startOctave + ' ~ mo' + endOct;
+    document.getElementById('monera-oct-down').disabled = state.startOctave <= 2;
+    document.getElementById('monera-oct-up').disabled = state.startOctave >= 7 - state.visibleOctaves;
 
     var dOct = getDemoOctave();
-    document.getElementById('moza-ab-btn').textContent = t('kb.abBtn', { a: 'mo' + dOct, b: 'mo#' + dOct });
+    document.getElementById('monera-ab-btn').textContent = t('kb.abBtn', { a: 'mo' + dOct, b: 'mo#' + dOct });
     updateInspector(state.selectedStep, Math.min(endOct, Math.max(state.startOctave, state.selectedOctave)));
   }
 
   function renderRefTable() {
-    var tbody = document.getElementById('moza-ref-body');
+    var tbody = document.getElementById('monera-ref-body');
     if (!tbody) return;
     tbody.innerHTML = '';
     for (var i = 0; i < 12; i++) {
@@ -763,13 +763,13 @@
         '<td>' + ev.index + ' / ' + od.index + '</td>' +
         '<td>' + ev.cents + '¢ / ' + od.cents + '¢</td>' +
         '<td>' + ev.legacy + ' / ' + od.legacy + '</td>' +
-        '<td><button type="button" class="moza-ref-play" data-step="' + ev.index + '">' + ev.moza + '</button></td>' +
-        '<td><button type="button" class="moza-ref-play is-micro" data-step="' + od.index + '">' + od.moza + '</button></td>' +
+        '<td><button type="button" class="monera-ref-play" data-step="' + ev.index + '">' + ev.monera + '</button></td>' +
+        '<td><button type="button" class="monera-ref-play is-micro" data-step="' + od.index + '">' + od.monera + '</button></td>' +
         '<td><code>' + ev.abbr + '</code> / <code>' + od.abbr + '</code></td>';
       tbody.appendChild(tr);
     }
 
-    tbody.querySelectorAll('.moza-ref-play').forEach(function (btn) {
+    tbody.querySelectorAll('.monera-ref-play').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var step = Number(btn.dataset.step);
         playNote(step, 4, 0.85);
@@ -781,8 +781,8 @@
   }
 
   function renderPresets() {
-    var chordWrap = document.getElementById('moza-chord-list');
-    var scaleWrap = document.getElementById('moza-scale-list');
+    var chordWrap = document.getElementById('monera-chord-list');
+    var scaleWrap = document.getElementById('monera-scale-list');
     if (!chordWrap || !scaleWrap) return;
     chordWrap.innerHTML = '';
     scaleWrap.innerHTML = '';
@@ -790,9 +790,9 @@
     PRESETS.forEach(function (p) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'moza-preset-btn' + (p.id === state.activePresetId ? ' is-active' : '');
+      btn.className = 'monera-preset-btn' + (p.id === state.activePresetId ? ' is-active' : '');
       var preview = p.steps.slice(0, p.type === 'chord' ? p.steps.length : 5)
-        .map(function (s) { return NOTES[s % 24].moza; }).join('–');
+        .map(function (s) { return NOTES[s % 24].monera; }).join('–');
       btn.innerHTML = '<strong>' + p.name[state.lang] + '</strong><span>' + preview + (p.type === 'scale' ? '…' : '') + '</span>';
       btn.addEventListener('click', function () { playPreset(p.id); });
       (p.type === 'chord' ? chordWrap : scaleWrap).appendChild(btn);
@@ -802,9 +802,9 @@
 
   function renderPresetReadout(presetId) {
     var p = PRESETS.find(function (x) { return x.id === presetId; }) || PRESETS[0];
-    document.getElementById('moza-preset-name').textContent = p.name[state.lang];
-    document.getElementById('moza-preset-desc').textContent = p.desc[state.lang];
-    var chips = document.getElementById('moza-preset-chips');
+    document.getElementById('monera-preset-name').textContent = p.name[state.lang];
+    document.getElementById('monera-preset-desc').textContent = p.desc[state.lang];
+    var chips = document.getElementById('monera-preset-chips');
     chips.innerHTML = '';
     var baseOct = getDemoOctave();
     p.steps.forEach(function (s, idx) {
@@ -814,8 +814,8 @@
       var chip = document.createElement('button');
       chip.type = 'button';
       chip.dataset.chipIdx = String(idx);
-      chip.className = 'moza-note-chip' + (n.isMicro ? ' is-micro' : '');
-      chip.innerHTML = '<span>' + n.moza + '</span><small>' + s + '</small>';
+      chip.className = 'monera-note-chip' + (n.isMicro ? ' is-micro' : '');
+      chip.innerHTML = '<span>' + n.monera + '</span><small>' + s + '</small>';
       chip.addEventListener('click', function () {
         playNote(step, oct, 0.8);
         flashKey(step, oct, 300);
@@ -832,7 +832,7 @@
     state.activePresetId = presetId;
     renderPresets();
     var baseOct = getDemoOctave();
-    var stopBtn = document.getElementById('moza-preset-stop');
+    var stopBtn = document.getElementById('monera-preset-stop');
 
     if (p.type === 'chord') {
       var gainScale = Math.min(0.62, 1.35 / p.steps.length);
@@ -843,7 +843,7 @@
           playNote(step, oct, 1.5, gainScale);
           var key = keyMap.get(oct + '_' + step);
           if (key) key.classList.add('is-preset-note');
-          var chip = document.querySelector('#moza-preset-chips [data-chip-idx="' + idx + '"]');
+          var chip = document.querySelector('#monera-preset-chips [data-chip-idx="' + idx + '"]');
           if (chip) chip.classList.add('is-active');
         }, idx * 45);
       });
@@ -861,7 +861,7 @@
           flashKey(step, oct, isLast ? 700 : 260);
           var key = keyMap.get(oct + '_' + step);
           if (key) key.classList.add('is-preset-note');
-          var chip = document.querySelector('#moza-preset-chips [data-chip-idx="' + idx + '"]');
+          var chip = document.querySelector('#monera-preset-chips [data-chip-idx="' + idx + '"]');
           if (chip) chip.classList.add('is-active');
           updateInspector(step, oct);
           if (isLast) {
@@ -879,20 +879,20 @@
    * ASCII Text Score Player
    * ----------------------------------------------------------------------- */
   function renderMmlTokens(items) {
-    var wrap = document.getElementById('moza-mml-tokens');
+    var wrap = document.getElementById('monera-mml-tokens');
     if (!wrap) return;
     wrap.innerHTML = '';
     items.forEach(function (it, idx) {
       var span = document.createElement('span');
-      span.className = 'moza-mml-tok' + (it.rest ? ' is-rest' : '');
+      span.className = 'monera-mml-tok' + (it.rest ? ' is-rest' : '');
       span.dataset.tokIdx = String(idx);
-      span.textContent = it.rest ? '·' : (NOTES[it.step].moza + it.octave);
+      span.textContent = it.rest ? '·' : (NOTES[it.step].monera + it.octave);
       wrap.appendChild(span);
     });
   }
 
   function playMml() {
-    var input = document.getElementById('moza-mml-input');
+    var input = document.getElementById('monera-mml-input');
     if (!input) return;
     var parsed = parseTextScore(input.value);
     if (!parsed.items.length) {
@@ -905,14 +905,14 @@
 
     stopPlayback();
     renderMmlTokens(parsed.items);
-    var stopBtn = document.getElementById('moza-mml-stop');
+    var stopBtn = document.getElementById('monera-mml-stop');
     if (stopBtn) stopBtn.hidden = false;
 
     parsed.items.forEach(function (it, idx) {
       var isLast = idx === parsed.items.length - 1;
       schedule(function () {
         clearHighlights();
-        var tokEl = document.querySelector('#moza-mml-tokens [data-tok-idx="' + idx + '"]');
+        var tokEl = document.querySelector('#monera-mml-tokens [data-tok-idx="' + idx + '"]');
         if (tokEl) tokEl.classList.add('is-active');
         if (!it.rest) {
           playNote(it.step, it.octave, 0.55);
@@ -930,7 +930,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * Trainer (12-EDO <-> mo-za + Ear Intro)
+   * Trainer (12-EDO <-> Monera + Ear Intro)
    * ----------------------------------------------------------------------- */
   function renderMastery() {
     var grid = document.getElementById('trainer-mastery-grid');
@@ -938,8 +938,8 @@
     grid.innerHTML = '';
     NOTES.forEach(function (n) {
       var cell = document.createElement('div');
-      cell.className = 'moza-mastery-cell' + (n.isMicro ? ' is-micro' : '') + (state.mastery.has(n.index) ? ' is-done' : '');
-      cell.textContent = n.moza;
+      cell.className = 'monera-mastery-cell' + (n.isMicro ? ' is-micro' : '') + (state.mastery.has(n.index) ? ' is-done' : '');
+      cell.textContent = n.monera;
       grid.appendChild(cell);
     });
     document.getElementById('trainer-mastery-count').textContent = state.mastery.size + ' / 24';
@@ -1004,19 +1004,19 @@
     var nextBtn = document.getElementById('trainer-next-btn');
     var fb = document.getElementById('trainer-feedback');
 
-    if (state.trainerMode === 'toMoza') {
-      kicker.textContent = t('trainer.promptToMoza');
+    if (state.trainerMode === 'toMonera') {
+      kicker.textContent = t('trainer.promptToMonera');
       big.textContent = tgt.legacy;
       sub.textContent = tgt.cents + '¢ · ' + tgt.kr;
       replay.textContent = t('trainer.replay');
     } else if (state.trainerMode === 'toStd') {
       kicker.textContent = t('trainer.promptToStd');
-      big.textContent = tgt.moza;
+      big.textContent = tgt.monera;
       sub.textContent = 'STEP ' + tgt.index + ' · ' + tgt.abbr;
       replay.textContent = t('trainer.replay');
     } else {
       kicker.textContent = t('trainer.promptEar');
-      big.textContent = state.trainerAnswered ? tgt.moza : t('trainer.earBig');
+      big.textContent = state.trainerAnswered ? tgt.monera : t('trainer.earBig');
       sub.textContent = state.trainerAnswered ? (tgt.legacy + ' · ' + tgt.cents + '¢') : t('trainer.earSub');
       replay.textContent = t('trainer.replayEar');
     }
@@ -1030,11 +1030,11 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.step = String(c.index);
-      btn.className = 'moza-choice-btn';
+      btn.className = 'monera-choice-btn';
       if (state.trainerMode === 'toStd') {
         btn.innerHTML = '<strong>' + c.legacy + '</strong><span>' + c.cents + '¢ · ' + c.kr + '</span>';
       } else {
-        btn.innerHTML = '<strong>' + c.moza + '</strong><span>' + (state.trainerMode === 'ear' ? ('STEP ' + c.index) : c.abbr) + '</span>';
+        btn.innerHTML = '<strong>' + c.monera + '</strong><span>' + (state.trainerMode === 'ear' ? ('STEP ' + c.index) : c.abbr) + '</span>';
       }
       btn.disabled = state.trainerAnswered;
       btn.addEventListener('click', function () { answerTrainer(c); });
@@ -1060,7 +1060,7 @@
     updateTrainerStats();
     playNote(tgt.index, 4, 0.8);
 
-    document.querySelectorAll('#trainer-choices .moza-choice-btn').forEach(function (b) {
+    document.querySelectorAll('#trainer-choices .monera-choice-btn').forEach(function (b) {
       b.disabled = true;
       var s = Number(b.dataset.step);
       if (s === tgt.index) b.classList.add('is-correct');
@@ -1069,16 +1069,16 @@
 
     var fb = document.getElementById('trainer-feedback');
     fb.hidden = false;
-    fb.className = 'moza-trainer-feedback ' + (ok ? 'is-ok' : 'is-bad');
+    fb.className = 'monera-trainer-feedback ' + (ok ? 'is-ok' : 'is-bad');
     fb.textContent = t(ok ? 'trainer.ok' : 'trainer.bad', {
-      moza: tgt.moza,
+      monera: tgt.monera,
       legacy: tgt.legacy,
       cents: tgt.cents,
       freq: noteFreq(tgt.index, 4).toFixed(1)
     });
 
     if (state.trainerMode === 'ear') {
-      document.getElementById('trainer-prompt-big').textContent = tgt.moza;
+      document.getElementById('trainer-prompt-big').textContent = tgt.monera;
       document.getElementById('trainer-prompt-sub').textContent = tgt.legacy + ' · ' + tgt.cents + '¢';
     }
     document.getElementById('trainer-next-btn').hidden = false;
@@ -1100,7 +1100,7 @@
       b.classList.toggle('is-active', b.getAttribute('data-lang-badge') === state.lang);
     });
 
-    var hintBtn = document.getElementById('moza-hint-toggle');
+    var hintBtn = document.getElementById('monera-hint-toggle');
     if (hintBtn) hintBtn.textContent = t(state.showHints ? 'kb.hintToggleOn' : 'kb.hintToggleOff');
 
     renderKeyboard(true);
@@ -1114,7 +1114,7 @@
     renderMastery();
     updateTrainerStats();
     applyLang(state.lang);
-    renderMmlTokens(parseTextScore(document.getElementById('moza-mml-input').value).items);
+    renderMmlTokens(parseTextScore(document.getElementById('monera-mml-input').value).items);
     newQuestion(false);
     preloadGrandOctaves([4]);
 
@@ -1122,26 +1122,26 @@
       applyLang(state.lang === 'ko' ? 'en' : 'ko');
     });
 
-    document.getElementById('moza-oct-down').addEventListener('click', function () {
+    document.getElementById('monera-oct-down').addEventListener('click', function () {
       stopPlayback();
       state.userShifted = true;
       state.startOctave = Math.max(2, state.startOctave - 1);
       renderKeyboard(true);
     });
-    document.getElementById('moza-oct-up').addEventListener('click', function () {
+    document.getElementById('monera-oct-up').addEventListener('click', function () {
       stopPlayback();
       state.userShifted = true;
       state.startOctave = Math.min(7 - state.visibleOctaves, state.startOctave + 1);
       renderKeyboard(true);
     });
-    document.getElementById('moza-hint-toggle').addEventListener('click', function (e) {
+    document.getElementById('monera-hint-toggle').addEventListener('click', function (e) {
       state.showHints = !state.showHints;
       e.currentTarget.classList.toggle('is-active', state.showHints);
       e.currentTarget.setAttribute('aria-pressed', String(state.showHints));
       e.currentTarget.textContent = t(state.showHints ? 'kb.hintToggleOn' : 'kb.hintToggleOff');
       renderKeyboard(true);
     });
-    document.getElementById('moza-ab-btn').addEventListener('click', function () {
+    document.getElementById('monera-ab-btn').addEventListener('click', function () {
       stopPlayback();
       var o = getDemoOctave();
       playNote(0, o, 0.75);
@@ -1154,16 +1154,16 @@
       }, 850);
     });
 
-    document.getElementById('moza-preset-stop').addEventListener('click', stopPlayback);
-    document.getElementById('moza-mml-play').addEventListener('click', playMml);
-    document.getElementById('moza-mml-stop').addEventListener('click', stopPlayback);
-    document.getElementById('moza-mml-input').addEventListener('input', function (e) {
+    document.getElementById('monera-preset-stop').addEventListener('click', stopPlayback);
+    document.getElementById('monera-mml-play').addEventListener('click', playMml);
+    document.getElementById('monera-mml-stop').addEventListener('click', stopPlayback);
+    document.getElementById('monera-mml-input').addEventListener('input', function (e) {
       renderMmlTokens(parseTextScore(e.target.value).items);
     });
     document.querySelectorAll('[data-mml-preset]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var val = MML_EXAMPLES[btn.dataset.mmlPreset] || '';
-        document.getElementById('moza-mml-input').value = val;
+        document.getElementById('monera-mml-input').value = val;
         playMml();
       });
     });

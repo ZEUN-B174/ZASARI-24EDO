@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mo–za | 24-EDO Custom Note System — ZASARI</title>
-  <meta name="description" content="ZASARI의 24평균율(24-EDO) 커스텀 음이름 체계 mo–za 인터랙티브 학습 페이지. 2단 쿼터톤 건반, 화음·스케일 시연, 텍스트 악보 플레이어, 암기·청음 트레이너.">
+  <title>Monera | 24-EDO Custom Note System — ZASARI</title>
+  <meta name="description" content="ZASARI의 24평균율(24-EDO) 커스텀 음이름 체계 모네라(Monera) 인터랙티브 학습 페이지. 2단 쿼터톤 건반, 화음·스케일 시연, 텍스트 악보 플레이어, 암기·청음 트레이너.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://zeun-b174.github.io/ZASARI-24EDO/moza.html">
-  <meta property="og:title" content="mo–za | 24-EDO Custom Note System — ZASARI">
+  <meta property="og:url" content="https://zeun-b174.github.io/ZASARI-24EDO/monera.html">
+  <meta property="og:title" content="Monera | 24-EDO Custom Note System — ZASARI">
   <meta property="og:description" content="12개 고유 초성 기본음과 +50¢ 단일 보조표(#)로 배우는 24-EDO 미분음 표기 체계.">
   <meta property="og:image" content="https://zeun-b174.github.io/ZASARI-24EDO/profile.png">
   <meta name="twitter:card" content="summary">
@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;900&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./moza.css">
-  <script src="./moza.js" defer></script>
+  <link rel="stylesheet" href="./monera.css">
+  <script src="./monera.js" defer></script>
 </head>
 <body id="top">
   <div class="paper-grain" aria-hidden="true"></div>
@@ -38,7 +38,7 @@
         <a href="./index.html" class="nav-link nav-link--back" data-i18n="nav.archive">ARCHIVE ↩</a>
       </nav>
 
-      <div class="moza-header-right">
+      <div class="monera-header-right">
         <a href="./index.html" class="mobile-back-link" data-i18n="nav.archiveShort">← HOME</a>
         <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">
           <span class="lang-opt is-active" data-lang-badge="ko">KR</span>
@@ -51,38 +51,38 @@
 
   <main>
     <!-- Hero Spread -->
-    <section class="hero-spread moza-hero">
+    <section class="hero-spread monera-hero">
       <div class="container">
         <div class="issue-bar">
           <span>ZASARI // 24-EDO NOTATION STUDIO</span>
           <span class="stamp stamp--halo">mo4 = C4 (261.63 Hz) · bel4 = A4 (440 Hz)</span>
         </div>
 
-        <div class="moza-hero-grid">
+        <div class="monera-hero-grid">
           <div>
-            <h1 class="hero-title moza-hero-title">
-              mo–za
+            <h1 class="hero-title monera-hero-title">
+              Monera
               <span class="hero-title-italic" data-i18n="hero.italicTag">24-EDO Custom Note System</span>
             </h1>
 
-            <p class="moza-hero-desc" data-i18n="hero.desc">
+            <p class="monera-hero-desc" data-i18n="hero.desc">
               12개 반음(짝수 스텝)마다 고유한 초성·음절을 부여하고, 24-EDO 사분음(홀수 스텝, +50¢)에만 단일 보조표(#)를 붙이는 순수 ASCII 미분음 표기 체계입니다. 아래 음절을 눌러 소리를 바로 들어보세요.
             </p>
 
-            <div class="hero-actions moza-hero-actions">
+            <div class="hero-actions monera-hero-actions">
               <a href="#keyboard" class="btn btn-vermilion" data-i18n="hero.ctaKeyboard">건반에서 들어보기 ↓</a>
               <a href="#trainer" class="btn btn-ink-outline" data-i18n="hero.ctaTrainer">암기 트레이너 시작</a>
               <a href="https://zeun-b174.github.io/games/24edo.html" target="_blank" rel="noopener noreferrer" class="btn btn-ink-outline" data-i18n="hero.ctaTest">24-EDO 절대음감 테스트 ↗</a>
             </div>
           </div>
 
-          <aside class="moza-hero-card">
-            <div class="moza-hero-card-head">
+          <aside class="monera-hero-card">
+            <div class="monera-hero-card-head">
               <span data-i18n="hero.stripTitle">12 BASE SYLLABLES (CLICK TO HEAR)</span>
               <span class="stamp"># = +50¢</span>
             </div>
-            <div id="hero-syllable-strip" class="moza-syllable-strip" role="group" aria-label="12 base syllables"></div>
-            <p class="moza-hero-card-note" data-i18n="hero.stripNote">
+            <div id="hero-syllable-strip" class="monera-syllable-strip" role="group" aria-label="12 base syllables"></div>
+            <p class="monera-hero-card-note" data-i18n="hero.stripNote">
               * 각 음절은 서로 다른 초성(m~z)으로 시작하며, #을 붙이면 +50¢ 사분음이 됩니다.
             </p>
           </aside>
@@ -91,48 +91,48 @@
     </section>
 
     <!-- Section 1: Design Principles & Rules -->
-    <section class="section moza-concept-section" id="concept">
+    <section class="section monera-concept-section" id="concept">
       <div class="container">
         <div class="section-bar">
           <div>
             <div class="kicker-mono">01 // ARCHITECTURE</div>
             <h2 class="section-heading" data-i18n="concept.title">설계 원칙 &amp; 표기 규칙</h2>
           </div>
-          <a href="./MOZA_NOTATION.md" target="_blank" rel="noopener noreferrer" class="stamp stamp--link">SPEC v2 (.md) ↗</a>
+          <a href="./MONERA_NOTATION.md" target="_blank" rel="noopener noreferrer" class="stamp stamp--link">SPEC v2 (.md) ↗</a>
         </div>
 
-        <div class="moza-principle-grid">
-          <article class="moza-principle-card">
-            <span class="moza-principle-num">01</span>
+        <div class="monera-principle-grid">
+          <article class="monera-principle-card">
+            <span class="monera-principle-num">01</span>
             <h3 data-i18n="p1.title">이명동음 최소화</h3>
             <p data-i18n="p1.desc">12개 기본음이 독립되어 있어 모든 24음이 최대 1개의 보조표(#)만으로 표기됩니다.</p>
           </article>
 
-          <article class="moza-principle-card">
-            <span class="moza-principle-num">02</span>
+          <article class="monera-principle-card">
+            <span class="monera-principle-num">02</span>
             <h3 data-i18n="p2.title">12개 고유 초성</h3>
             <p data-i18n="p2.desc">모든 기본음이 m, n, r, f, p, t, l, j, v, b, d, z 서로 다른 알파벳으로 시작해 1글자 약어 충돌이 없습니다.</p>
           </article>
 
-          <article class="moza-principle-card">
-            <span class="moza-principle-num">03</span>
+          <article class="monera-principle-card">
+            <span class="monera-principle-num">03</span>
             <h3 data-i18n="p3.title">인접 모음 분리</h3>
             <p data-i18n="p3.desc">옥타브 경계(za → mo)를 포함해 연속된 음끼리 모음이 겹치지 않아 발음하기 편합니다.</p>
           </article>
 
-          <article class="moza-principle-card">
-            <span class="moza-principle-num">04</span>
+          <article class="monera-principle-card">
+            <span class="monera-principle-num">04</span>
             <h3 data-i18n="p4.title">단일 보조표 # (+50¢)</h3>
             <p data-i18n="p4.desc">반음 개념이 기본 음이름에 흡수되었으므로, #은 오직 +50¢(사분음 올림) 전용 기호로만 씁니다.</p>
           </article>
         </div>
 
-        <div class="moza-rules-grid">
-          <article class="moza-rule-box">
+        <div class="monera-rules-grid">
+          <article class="monera-rule-box">
             <div class="kicker-mono" data-i18n="rule1.kicker">RULE A // OCTAVE FORMAT</div>
             <h3 data-i18n="rule1.title">옥타브 표기</h3>
             <p data-i18n="rule1.desc">항상 음이름 + 보조표 + 옥타브 숫자 순서를 따릅니다.</p>
-            <div class="moza-rule-chips">
+            <div class="monera-rule-chips">
               <code>mo4 = C4 (261.63 Hz)</code>
               <code>mo#4 = C4 +50¢</code>
               <code>bel4 = A4 (440 Hz)</code>
@@ -140,11 +140,11 @@
             </div>
           </article>
 
-          <article class="moza-rule-box">
+          <article class="monera-rule-box">
             <div class="kicker-mono" data-i18n="rule2.kicker">RULE B // SHORTHAND</div>
             <h3 data-i18n="rule2.title">1글자 약어 주의점</h3>
             <p data-i18n="rule2.desc">전체 음절(fe#, bel#, di#)은 기존 12-EDO와 완전히 분리되지만, 1글자 약어(F#, B#, D#)는 기존 샵과 모양이 겹칠 수 있습니다. 약어 위주 환경에서는 ' 또는 ^로 대체할 수 있습니다.</p>
-            <div class="moza-rule-chips">
+            <div class="monera-rule-chips">
               <code>F' · B' · D'</code>
               <code>F^ · B^ · D^</code>
             </div>
@@ -154,21 +154,21 @@
     </section>
 
     <!-- Section 2: Matte Black Interactive Sound Keyboard & Reference Table -->
-    <section class="section moza-stage-section" id="keyboard">
+    <section class="section monera-stage-section" id="keyboard">
       <div class="container">
         <div class="stage-topbar">
           <div class="stage-side-label">
             <span class="side-dot" aria-hidden="true"></span>
             <span data-i18n="kb.kicker">02 // 24-EDO SOUND KEYBOARD &amp; MAP</span>
           </div>
-          <div class="stage-status" id="moza-audio-status" aria-live="polite">READY</div>
+          <div class="stage-status" id="monera-audio-status" aria-live="polite">READY</div>
         </div>
 
-        <div class="moza-stage-panel">
-          <div class="moza-controls-bar">
-            <div class="moza-ctrl-group">
-              <label class="moza-ctrl-label" for="moza-timbre" data-i18n="kb.timbre">음색</label>
-              <select id="moza-timbre" class="moza-select" aria-label="Timbre">
+        <div class="monera-stage-panel">
+          <div class="monera-controls-bar">
+            <div class="monera-ctrl-group">
+              <label class="monera-ctrl-label" for="monera-timbre" data-i18n="kb.timbre">음색</label>
+              <select id="monera-timbre" class="monera-select" aria-label="Timbre">
                 <option value="grand" selected>Grand Piano (Yamaha C5)</option>
                 <option value="piano">Warm Piano</option>
                 <option value="bell">Bell EP</option>
@@ -177,59 +177,59 @@
               </select>
             </div>
 
-            <div class="moza-ctrl-group">
-              <button type="button" id="moza-oct-down" class="moza-stage-btn" aria-label="Lower octave">◀</button>
-              <span id="moza-oct-range" class="moza-oct-range">mo3 ~ mo5</span>
-              <button type="button" id="moza-oct-up" class="moza-stage-btn" aria-label="Higher octave">▶</button>
+            <div class="monera-ctrl-group">
+              <button type="button" id="monera-oct-down" class="monera-stage-btn" aria-label="Lower octave">◀</button>
+              <span id="monera-oct-range" class="monera-oct-range">mo3 ~ mo5</span>
+              <button type="button" id="monera-oct-up" class="monera-stage-btn" aria-label="Higher octave">▶</button>
             </div>
 
-            <div class="moza-ctrl-group moza-ctrl-actions">
-              <button type="button" id="moza-hint-toggle" class="moza-stage-btn is-active" aria-pressed="true" data-i18n="kb.hintToggle">12-EDO 힌트: ON</button>
-              <button type="button" id="moza-ab-btn" class="moza-stage-btn moza-stage-btn--vermilion" data-i18n="kb.abBtn">A/B 비교 (mo4 vs mo#4)</button>
+            <div class="monera-ctrl-group monera-ctrl-actions">
+              <button type="button" id="monera-hint-toggle" class="monera-stage-btn is-active" aria-pressed="true" data-i18n="kb.hintToggle">12-EDO 힌트: ON</button>
+              <button type="button" id="monera-ab-btn" class="monera-stage-btn monera-stage-btn--vermilion" data-i18n="kb.abBtn">A/B 비교 (mo4 vs mo#4)</button>
             </div>
           </div>
 
-          <div class="moza-kb-legend">
-            <span><i class="moza-legend-dot is-base"></i><span data-i18n="kb.legendBase">아래단: 12개 기본음 (mo–za · 짝수 스텝)</span></span>
-            <span><i class="moza-legend-dot is-micro"></i><span data-i18n="kb.legendMicro">위단: 사분음 +50¢ (# · 홀수 스텝)</span></span>
+          <div class="monera-kb-legend">
+            <span><i class="monera-legend-dot is-base"></i><span data-i18n="kb.legendBase">아래단: 12개 기본음 (Monera · 짝수 스텝)</span></span>
+            <span><i class="monera-legend-dot is-micro"></i><span data-i18n="kb.legendMicro">위단: 사분음 +50¢ (# · 홀수 스텝)</span></span>
           </div>
 
-          <div class="moza-kb-scroll">
-            <div id="moza-keyboard" class="moza-keyboard"></div>
+          <div class="monera-kb-scroll">
+            <div id="monera-keyboard" class="monera-keyboard"></div>
           </div>
 
-          <div class="moza-inspector">
-            <div class="moza-inspect-cell">
-              <span class="moza-inspect-label" data-i18n="ins.note">선택 음 (mo–za)</span>
-              <strong id="ins-note" class="moza-inspect-val is-halo">mo4</strong>
-              <span id="ins-step" class="moza-inspect-sub">STEP 0 · 0¢</span>
+          <div class="monera-inspector">
+            <div class="monera-inspect-cell">
+              <span class="monera-inspect-label" data-i18n="ins.note">선택 음 (Monera)</span>
+              <strong id="ins-note" class="monera-inspect-val is-halo">mo4</strong>
+              <span id="ins-step" class="monera-inspect-sub">STEP 0 · 0¢</span>
             </div>
-            <div class="moza-inspect-cell">
-              <span class="moza-inspect-label" data-i18n="ins.abbr">약어 · 기존 12-EDO</span>
-              <strong id="ins-abbr" class="moza-inspect-val">M4 / C4</strong>
-              <span id="ins-alt" class="moza-inspect-sub">Alt: M4 · 도</span>
+            <div class="monera-inspect-cell">
+              <span class="monera-inspect-label" data-i18n="ins.abbr">약어 · 기존 12-EDO</span>
+              <strong id="ins-abbr" class="monera-inspect-val">M4 / C4</strong>
+              <span id="ins-alt" class="monera-inspect-sub">Alt: M4 · 도</span>
             </div>
-            <div class="moza-inspect-cell">
-              <span class="moza-inspect-label" data-i18n="ins.freq">주파수 (Frequency)</span>
-              <strong id="ins-freq" class="moza-inspect-val">261.63 Hz</strong>
-              <span id="ins-formula" class="moza-inspect-sub">440 × 2^((0 - 18) / 24)</span>
+            <div class="monera-inspect-cell">
+              <span class="monera-inspect-label" data-i18n="ins.freq">주파수 (Frequency)</span>
+              <strong id="ins-freq" class="monera-inspect-val">261.63 Hz</strong>
+              <span id="ins-formula" class="monera-inspect-sub">440 × 2^((0 - 18) / 24)</span>
             </div>
-            <div class="moza-inspect-cell">
-              <span class="moza-inspect-label" data-i18n="ins.type">음 성격</span>
-              <strong id="ins-type" class="moza-inspect-val is-vermilion">기본음</strong>
-              <span id="ins-comment" class="moza-inspect-sub">독립 초성 기본음</span>
+            <div class="monera-inspect-cell">
+              <span class="monera-inspect-label" data-i18n="ins.type">음 성격</span>
+              <strong id="ins-type" class="monera-inspect-val is-vermilion">기본음</strong>
+              <span id="ins-comment" class="monera-inspect-sub">독립 초성 기본음</span>
             </div>
           </div>
         </div>
 
         <!-- Interactive 24-EDO Full Reference Table -->
-        <div class="moza-table-block">
-          <div class="moza-table-head">
+        <div class="monera-table-block">
+          <div class="monera-table-head">
             <h3 data-i18n="table.title">24-EDO 전체 대응표</h3>
             <span data-i18n="table.hint">기본음 / 사분음 버튼을 클릭하면 4옥타브 피치가 바로 재생됩니다.</span>
           </div>
-          <div class="moza-table-wrap">
-            <table class="moza-ref-table">
+          <div class="monera-table-wrap">
+            <table class="monera-ref-table">
               <thead>
                 <tr>
                   <th data-i18n="table.colStep">스텝</th>
@@ -240,7 +240,7 @@
                   <th data-i18n="table.colAbbr">1글자 약어</th>
                 </tr>
               </thead>
-              <tbody id="moza-ref-body"></tbody>
+              <tbody id="monera-ref-body"></tbody>
             </table>
           </div>
         </div>
@@ -248,118 +248,118 @@
     </section>
 
     <!-- Section 3: Practical Chords, Scales & Text Score Player -->
-    <section class="section moza-presets-section" id="presets">
+    <section class="section monera-presets-section" id="presets">
       <div class="container">
         <div class="section-bar">
           <div>
             <div class="kicker-mono">03 // CHORDS, SCALES &amp; TEXT SCORE</div>
             <h2 class="section-heading" data-i18n="presets.title">실전 화음 · 스케일 &amp; 텍스트 악보</h2>
           </div>
-          <button type="button" id="moza-preset-stop" class="btn btn-ink-outline moza-btn-sm" hidden data-i18n="presets.stop">■ 정지</button>
+          <button type="button" id="monera-preset-stop" class="btn btn-ink-outline monera-btn-sm" hidden data-i18n="presets.stop">■ 정지</button>
         </div>
 
-        <div class="moza-preset-grid">
-          <div class="moza-preset-col">
-            <div class="kicker-mono moza-sub-kicker" data-i18n="presets.chordLabel">CHORDS (동시 울림 · 살짝 아르페지오)</div>
-            <div id="moza-chord-list" class="moza-preset-list"></div>
+        <div class="monera-preset-grid">
+          <div class="monera-preset-col">
+            <div class="kicker-mono monera-sub-kicker" data-i18n="presets.chordLabel">CHORDS (동시 울림 · 살짝 아르페지오)</div>
+            <div id="monera-chord-list" class="monera-preset-list"></div>
           </div>
-          <div class="moza-preset-col">
-            <div class="kicker-mono moza-sub-kicker" data-i18n="presets.scaleLabel">24-EDO SCALES (상행 순차 재생)</div>
-            <div id="moza-scale-list" class="moza-preset-list"></div>
+          <div class="monera-preset-col">
+            <div class="kicker-mono monera-sub-kicker" data-i18n="presets.scaleLabel">24-EDO SCALES (상행 순차 재생)</div>
+            <div id="monera-scale-list" class="monera-preset-list"></div>
           </div>
         </div>
 
-        <div class="moza-preset-readout">
-          <div class="moza-preset-readout-head">
-            <strong id="moza-preset-name">중립 3화음</strong>
-            <span id="moza-preset-desc">장·단 3도의 정확히 중간(350¢)이 만드는 몽환적 화음</span>
+        <div class="monera-preset-readout">
+          <div class="monera-preset-readout-head">
+            <strong id="monera-preset-name">중립 3화음</strong>
+            <span id="monera-preset-desc">장·단 3도의 정확히 중간(350¢)이 만드는 몽환적 화음</span>
           </div>
-          <div id="moza-preset-chips" class="moza-preset-chips"></div>
+          <div id="monera-preset-chips" class="monera-preset-chips"></div>
         </div>
 
         <!-- Text Score Mini Player -->
-        <div class="moza-mml-box">
-          <div class="moza-mml-head">
+        <div class="monera-mml-box">
+          <div class="monera-mml-head">
             <div>
               <div class="kicker-mono">TEXT SCORE PLAYER // ASCII MML</div>
-              <h3 data-i18n="mml.title">mo–za 텍스트 악보 미니 플레이어</h3>
+              <h3 data-i18n="mml.title">모네라(Monera) 텍스트 악보 미니 플레이어</h3>
             </div>
-            <div class="moza-mml-examples">
-              <button type="button" class="moza-mini-btn" data-mml-preset="hijaz" data-i18n="mml.exHijaz">히자즈 프레이즈</button>
-              <button type="button" class="moza-mini-btn" data-mml-preset="rast" data-i18n="mml.exRast">라스트 선율</button>
-              <button type="button" class="moza-mini-btn" data-mml-preset="neutral" data-i18n="mml.exNeutral">중립 화음 아르페지오</button>
+            <div class="monera-mml-examples">
+              <button type="button" class="monera-mini-btn" data-mml-preset="hijaz" data-i18n="mml.exHijaz">히자즈 프레이즈</button>
+              <button type="button" class="monera-mini-btn" data-mml-preset="rast" data-i18n="mml.exRast">라스트 선율</button>
+              <button type="button" class="monera-mini-btn" data-mml-preset="neutral" data-i18n="mml.exNeutral">중립 화음 아르페지오</button>
             </div>
           </div>
-          <p class="moza-mml-desc" data-i18n="mml.desc">
+          <p class="monera-mml-desc" data-i18n="mml.desc">
             공백이나 쉼표로 음을 입력하세요. 전체 음절(mo4, ne#4, di#3)과 1글자 약어(M4, N'4, F^4), 쉼표(-)를 모두 지원합니다.
           </p>
-          <div class="moza-mml-row">
+          <div class="monera-mml-row">
             <input
               type="text"
-              id="moza-mml-input"
-              class="moza-mml-input"
+              id="monera-mml-input"
+              class="monera-mml-input"
               value="mo4 ne#4 pi4 ta4 jen4 vo#4 di4 mo5"
-              aria-label="mo-za text score input"
+              aria-label="Monera text score input"
               spellcheck="false"
             >
-            <button type="button" id="moza-mml-play" class="btn btn-vermilion moza-btn-sm" data-i18n="mml.play">▶ 재생</button>
-            <button type="button" id="moza-mml-stop" class="btn btn-ink-outline moza-btn-sm" hidden data-i18n="mml.stop">■ 정지</button>
+            <button type="button" id="monera-mml-play" class="btn btn-vermilion monera-btn-sm" data-i18n="mml.play">▶ 재생</button>
+            <button type="button" id="monera-mml-stop" class="btn btn-ink-outline monera-btn-sm" hidden data-i18n="mml.stop">■ 정지</button>
           </div>
-          <div id="moza-mml-tokens" class="moza-mml-tokens" aria-live="polite"></div>
+          <div id="monera-mml-tokens" class="monera-mml-tokens" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
     <!-- Section 4: Memorization & Ear Trainer -->
-    <section class="section moza-trainer-section" id="trainer">
+    <section class="section monera-trainer-section" id="trainer">
       <div class="container">
         <div class="section-bar">
           <div>
             <div class="kicker-mono">04 // INTERACTIVE PRACTICE</div>
-            <h2 class="section-heading" data-i18n="trainer.title">mo–za 암기 &amp; 청음 트레이너</h2>
+            <h2 class="section-heading" data-i18n="trainer.title">모네라(Monera) 암기 &amp; 청음 트레이너</h2>
           </div>
-          <div class="moza-trainer-stats">
+          <div class="monera-trainer-stats">
             <span class="stamp stamp--halo" id="trainer-streak">STREAK 0</span>
             <span class="stamp" id="trainer-score">0 / 0</span>
           </div>
         </div>
 
-        <div class="moza-trainer-card">
-          <div class="moza-trainer-toolbar">
-            <div class="moza-seg-group" id="trainer-mode-group" role="group" aria-label="Trainer mode">
-              <button type="button" class="moza-seg-btn is-active" data-tmode="toMoza" aria-pressed="true" data-i18n="trainer.modeToMoza">12-EDO → mo–za</button>
-              <button type="button" class="moza-seg-btn" data-tmode="toStd" aria-pressed="false" data-i18n="trainer.modeToStd">mo–za → 12-EDO</button>
-              <button type="button" class="moza-seg-btn" data-tmode="ear" aria-pressed="false" data-i18n="trainer.modeEar">청음 입문 (mo4 기준)</button>
+        <div class="monera-trainer-card">
+          <div class="monera-trainer-toolbar">
+            <div class="monera-seg-group" id="trainer-mode-group" role="group" aria-label="Trainer mode">
+              <button type="button" class="monera-seg-btn is-active" data-tmode="toMonera" aria-pressed="true" data-i18n="trainer.modeToMonera">12-EDO → Monera</button>
+              <button type="button" class="monera-seg-btn" data-tmode="toStd" aria-pressed="false" data-i18n="trainer.modeToStd">Monera → 12-EDO</button>
+              <button type="button" class="monera-seg-btn" data-tmode="ear" aria-pressed="false" data-i18n="trainer.modeEar">청음 입문 (mo4 기준)</button>
             </div>
 
-            <div class="moza-seg-group" id="trainer-scope-group" role="group" aria-label="Trainer scope">
-              <button type="button" class="moza-seg-btn is-active" data-tscope="12" aria-pressed="true" data-i18n="trainer.scope12">기본 12음</button>
-              <button type="button" class="moza-seg-btn" data-tscope="24" aria-pressed="false" data-i18n="trainer.scope24">전체 24음 (+#)</button>
-            </div>
-          </div>
-
-          <div class="moza-trainer-prompt">
-            <div class="moza-prompt-kicker" id="trainer-prompt-kicker"></div>
-            <div class="moza-prompt-big" id="trainer-prompt-big">mo</div>
-            <div class="moza-prompt-sub" id="trainer-prompt-sub"></div>
-            <div class="moza-prompt-actions">
-              <button type="button" id="trainer-replay-btn" class="btn btn-ink-outline moza-btn-sm" data-i18n="trainer.replay">♪ 음 다시 듣기</button>
-              <button type="button" id="trainer-next-btn" class="btn btn-vermilion moza-btn-sm" hidden data-i18n="trainer.next">다음 문제 →</button>
+            <div class="monera-seg-group" id="trainer-scope-group" role="group" aria-label="Trainer scope">
+              <button type="button" class="monera-seg-btn is-active" data-tscope="12" aria-pressed="true" data-i18n="trainer.scope12">기본 12음</button>
+              <button type="button" class="monera-seg-btn" data-tscope="24" aria-pressed="false" data-i18n="trainer.scope24">전체 24음 (+#)</button>
             </div>
           </div>
 
-          <div id="trainer-choices" class="moza-trainer-choices"></div>
-          <div id="trainer-feedback" class="moza-trainer-feedback" aria-live="polite" hidden></div>
+          <div class="monera-trainer-prompt">
+            <div class="monera-prompt-kicker" id="trainer-prompt-kicker"></div>
+            <div class="monera-prompt-big" id="trainer-prompt-big">mo</div>
+            <div class="monera-prompt-sub" id="trainer-prompt-sub"></div>
+            <div class="monera-prompt-actions">
+              <button type="button" id="trainer-replay-btn" class="btn btn-ink-outline monera-btn-sm" data-i18n="trainer.replay">♪ 음 다시 듣기</button>
+              <button type="button" id="trainer-next-btn" class="btn btn-vermilion monera-btn-sm" hidden data-i18n="trainer.next">다음 문제 →</button>
+            </div>
+          </div>
 
-          <div class="moza-mastery-box">
-            <div class="moza-mastery-head">
+          <div id="trainer-choices" class="monera-trainer-choices"></div>
+          <div id="trainer-feedback" class="monera-trainer-feedback" aria-live="polite" hidden></div>
+
+          <div class="monera-mastery-box">
+            <div class="monera-mastery-head">
               <span data-i18n="trainer.masteryTitle">24음 숙련도 체크 (정답 맞힌 음 자동 기록)</span>
-              <div class="moza-mastery-right">
+              <div class="monera-mastery-right">
                 <span id="trainer-mastery-count" class="stamp">0 / 24</span>
-                <button type="button" id="trainer-reset-mastery" class="moza-mini-btn" data-i18n="trainer.reset">초기화</button>
+                <button type="button" id="trainer-reset-mastery" class="monera-mini-btn" data-i18n="trainer.reset">초기화</button>
               </div>
             </div>
-            <div id="trainer-mastery-grid" class="moza-mastery-grid"></div>
+            <div id="trainer-mastery-grid" class="monera-mastery-grid"></div>
           </div>
         </div>
       </div>
@@ -381,7 +381,7 @@
           <div class="kicker-mono">NEXT CHALLENGE // ZEUN LAB</div>
           <h2 class="colophon-heading" data-i18n="cross.labTitle">24-EDO 절대음감 테스트</h2>
           <p class="colophon-body" data-i18n="cross.labDesc">
-            mo–za 체계에 익숙해졌다면, 실제 1~5옥타브 미분음 청음 테스트에서 50센트 차이를 구별해 보세요.
+            모네라(Monera) 체계에 익숙해졌다면, 실제 1~5옥타브 미분음 청음 테스트에서 50센트 차이를 구별해 보세요.
           </p>
           <a href="https://zeun-b174.github.io/games/24edo.html" target="_blank" rel="noopener noreferrer" class="btn btn-vermilion" data-i18n="cross.labBtn">24-EDO 테스트 도전하기 ↗</a>
         </aside>
