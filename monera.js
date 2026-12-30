@@ -72,23 +72,509 @@
     { id: 'rast',         type: 'scale', steps: [0, 4, 7, 10, 14, 18, 21, 24],  name: { ko: '라스트 (Rast)',     en: 'Maqam Rast' },         desc: { ko: '아랍 마캄의 대표 음계 · 3도(350¢)와 7도(1050¢)가 중립음', en: 'Classic Arabic maqam with neutral 3rd (350¢) and 7th (1050¢)' } },
     { id: 'bayati',       type: 'scale', steps: [0, 3, 6, 10, 14, 16, 20, 24],  name: { ko: '바야티 (Bayati)',   en: 'Maqam Bayati' },       desc: { ko: '2도(150¢) 중립 2도로 시작하는 서정적 마캄', en: 'Lyrical maqam opening on a 150¢ neutral 2nd' } },
     { id: 'neutralMinor', type: 'scale', steps: [0, 4, 7, 10, 14, 17, 21, 24],  name: { ko: '중립 단음계',       en: 'Neutral Minor' },      desc: { ko: '3·6·7도가 모두 중립음인 24-EDO 고유 단음계', en: '24-EDO minor scale with neutral 3rd, 6th, and 7th' } },
-    { id: 'hijaz24',      type: 'scale', steps: [0, 3, 8, 10, 14, 17, 20, 24],  name: { ko: '히자즈 (Hijaz 24)', en: 'Hijaz (24-EDO)' },     desc: { ko: '150¢–400¢ 증2도 도약이 돋보이는 미분음 히자즈', en: 'Microtonal Hijaz highlighting the 150¢–400¢ leap' } }
+    { id: 'hijaz24',      type: 'scale', steps: [0, 2, 8, 10, 14, 17, 20, 24],  name: { ko: '히자즈 (Hijaz 24)', en: 'Hijaz (24-EDO)' },     desc: { ko: '아래 Jins Hijaz(ne–pi) + 위 Jins Rast(vo# 850¢) 정석 마캄 히자즈', en: 'Classic Maqam Hijaz: Jins Hijaz (ne–pi) + Upper Jins Rast (vo# 850¢)' } }
   ];
 
   var MML_EXAMPLES = {
-    hijaz: 'mo4 ne#4 pi4 ta4 jen4 vo#4 di4 mo5 - ta4 pi4 ne#4 mo4',
+    hijaz: 'mo4 ne4 pi4 ta4 jen4 vo#4 di4 mo5 - ta4 pi4 ne4 mo4',
     rast: 'mo4 ra4 fe#4 ta4 jen4 bel4 di#4 mo5 - di#4 jen4 fe#4 mo4',
     neutral: 'mo4 fe#4 jen4 mo5 - fe#4 jen4 mo4 - pi4 ta#4 jen4 di4'
   };
 
+  /* --------------------------------------------------------------------------
+   * Interactive Guide Episodes (Extensible · Zero TTS · Live 24-EDO Audio)
+   * ----------------------------------------------------------------------- */
+  function makeScaleChapter(cfg) {
+    var scaleSteps = cfg.steps;
+    var hlSet = new Set(cfg.highlights || []);
+    var notesMap = cfg.noteSubs || {};
+    var noteMs = cfg.noteMs || 780;
+    var lastMs = cfg.lastMs || 1200;
+    var noteDur = cfg.noteDur || 1.15;
+    var featureDur = cfg.featureDur || 1.45;
+    var echoMs = cfg.echoMs || 680;
+    var echoLastMs = cfg.echoLastMs || 1150;
+    var restMs = cfg.restMs || 750;
+    var repeatEach = cfg.repeatEach || 1;
+    var firstHitMs = cfg.firstHitMs || 2400;
+    var secondHitMs = cfg.secondHitMs || 1600;
+    var firstDur = cfg.firstDur || 2.0;
+    var events = [];
+
+    scaleSteps.forEach(function (step, idx) {
+      var isFeature = hlSet.has(step);
+      var isLast = idx === scaleSteps.length - 1;
+      var subText = notesMap[step] || (idx === 0 ? cfg.intro : null);
+      if (repeatEach === 2) {
+        events.push({
+          type: 'note',
+          step: step,
+          stripIdx: idx,
+          isFeature: isFeature,
+          ms: firstHitMs,
+          dur: firstDur,
+          sub: subText
+        });
+        events.push({
+          type: 'note',
+          step: step,
+          stripIdx: idx,
+          isFeature: isFeature,
+          ms: isLast ? lastMs : secondHitMs,
+          dur: (isFeature || isLast) ? featureDur : noteDur,
+          sub: subText
+        });
+      } else {
+        events.push({
+          type: 'note',
+          step: step,
+          stripIdx: idx,
+          isFeature: isFeature,
+          ms: isLast ? lastMs : noteMs,
+          dur: (isFeature || isLast) ? featureDur : noteDur,
+          sub: subText
+        });
+      }
+    });
+
+    if (cfg.echo && cfg.echo.length) {
+      cfg.echo.forEach(function (step, eIdx) {
+        var isFeature = hlSet.has(step);
+        var sIdx = scaleSteps.indexOf(step);
+        var isEchoLast = eIdx === cfg.echo.length - 1;
+        events.push({
+          type: 'echo',
+          step: step,
+          stripIdx: sIdx,
+          isFeature: isFeature,
+          ms: isEchoLast ? echoLastMs : echoMs,
+          dur: isEchoLast ? featureDur : noteDur,
+          sub: cfg.echoSub || null
+        });
+      });
+    }
+
+    events.push({ type: 'rest', ms: restMs, sub: cfg.outro || null });
+
+    return {
+      id: cfg.id,
+      system: cfg.system || '12-EDO',
+      isMicro: Boolean(cfg.isMicro),
+      title: cfg.title,
+      focus: cfg.focus,
+      scaleSteps: scaleSteps,
+      highlights: cfg.highlights || [],
+      calloutType: cfg.calloutType || 'feature',
+      intro: cfg.intro,
+      events: events
+    };
+  }
+
+  function buildMicroAbEvents(pairs, outroSub) {
+    var events = [];
+    pairs.forEach(function (pair, pIdx) {
+      var baseIdx = pIdx * 2;
+      var microIdx = baseIdx + 1;
+      var isLastPair = pIdx === pairs.length - 1;
+      events.push({
+        type: 'note',
+        step: pair.baseStep,
+        stripIdx: baseIdx,
+        isFeature: false,
+        ms: 1200,
+        dur: 1.35,
+        sub: pair.baseSub
+      });
+      events.push({
+        type: 'note',
+        step: pair.microStep,
+        stripIdx: microIdx,
+        isFeature: true,
+        ms: isLastPair ? 2000 : 1750,
+        dur: 1.85,
+        sub: pair.microSub
+      });
+    });
+    events.push({ type: 'rest', ms: 900, sub: outroSub || null });
+    return events;
+  }
+
+  var GUIDE_EPISODES = [
+    {
+      id: 'ep1',
+      code: 'EP.01',
+      title: { ko: '모네라 음 짚어보기', en: 'Monera Pitch Walkthrough' },
+      meta: { ko: '3챕터 · CH 01만 2회 반복', en: '3 chapters · CH 01 2× repeat' },
+      chapters: [
+        makeScaleChapter({
+          id: 'ch-chromatic',
+          system: '12-EDO',
+          calloutType: 'anchor',
+          title: { ko: '12개 기본음 반음계', en: '12 Base Chromatic Scale' },
+          focus: { ko: '모두 고유 초성 (m → z) · 2회씩', en: 'Unique initials (m → z) · 2×' },
+          steps: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24],
+          highlights: [0, 14, 24],
+          repeatEach: 2,
+          firstHitMs: 2400,
+          secondHitMs: 2000,
+          lastMs: 2400,
+          firstDur: 2.0,
+          noteDur: 1.65,
+          featureDur: 1.85,
+          restMs: 900,
+          intro: {
+            ko: '12개 기본음을 아래에서 위로 두 번씩 천천히 짚어봅니다.',
+            en: 'Stepping slowly through all 12 base pitches, twice each.'
+          },
+          noteSubs: {
+            0:  { ko: 'mo4 (C4 · 도 · 0¢) — 초성 m (기준음)', en: 'mo4 (C4 · Do · 0¢) — initial m (tonic)' },
+            2:  { ko: 'ne4 (C#4 · 도# · 100¢) — 초성 n', en: 'ne4 (C#4 · 100¢) — initial n' },
+            4:  { ko: 'ra4 (D4 · 레 · 200¢) — 초성 r', en: 'ra4 (D4 · Re · 200¢) — initial r' },
+            6:  { ko: 'fe4 (D#4 · 레# · 300¢) — 초성 f', en: 'fe4 (D#4 · 300¢) — initial f' },
+            8:  { ko: 'pi4 (E4 · 미 · 400¢) — 초성 p', en: 'pi4 (E4 · Mi · 400¢) — initial p' },
+            10: { ko: 'ta4 (F4 · 파 · 500¢) — 초성 t', en: 'ta4 (F4 · Fa · 500¢) — initial t' },
+            12: { ko: 'lo4 (F#4 · 파# · 600¢) — 초성 l', en: 'lo4 (F#4 · 600¢) — initial l' },
+            14: { ko: 'jen4 (G4 · 솔 · 700¢) — 초성 j (완전5도)', en: 'jen4 (G4 · Sol · 700¢) — initial j (P5)' },
+            16: { ko: 'vo4 (G#4 · 솔# · 800¢) — 초성 v', en: 'vo4 (G#4 · 800¢) — initial v' },
+            18: { ko: 'bel4 (A4 · 라 · 900¢) — 초성 b (440 Hz)', en: 'bel4 (A4 · La · 900¢) — initial b (440 Hz)' },
+            20: { ko: 'di4 (A#4 · 라# · 1000¢) — 초성 d', en: 'di4 (A#4 · 1000¢) — initial d' },
+            22: { ko: 'za4 (B4 · 시 · 1100¢) — 초성 z', en: 'za4 (B4 · Ti · 1100¢) — initial z' },
+            24: { ko: 'mo5 (C5 · 높은 도 · 1200¢) — 한 옥타브 위', en: 'mo5 (C5 · 1200¢) — one octave up' }
+          }
+        }),
+        makeScaleChapter({
+          id: 'ch-diatonic',
+          system: '12-EDO',
+          calloutType: 'anchor',
+          title: { ko: '흰건반 7음 — 도레미파를 Monera로', en: '7 White Keys in Monera' },
+          focus: { ko: 'mo · ra · pi · ta · jen · bel · za', en: 'mo · ra · pi · ta · jen · bel · za' },
+          steps: [0, 4, 8, 10, 14, 18, 22, 24],
+          highlights: [0, 8, 14, 22],
+          noteMs: 1400,
+          lastMs: 1900,
+          noteDur: 1.55,
+          featureDur: 1.8,
+          restMs: 900,
+          intro: {
+            ko: '익숙한 도레미파솔라시도(흰건반)를 천천히 한 번씩 모네라로 확인합니다.',
+            en: 'Matching each familiar white key to its Monera syllable.'
+          },
+          noteSubs: {
+            0:  { ko: '도 = mo4 (C4 · 0¢) — 기준음', en: 'Do = mo4 (C4 · 0¢) — Tonic' },
+            4:  { ko: '레 = ra4 (D4 · 200¢) — 장2도', en: 'Re = ra4 (D4 · 200¢) — Major 2nd' },
+            8:  { ko: '미 = pi4 (E4 · 400¢) — 장3도', en: 'Mi = pi4 (E4 · 400¢) — Major 3rd' },
+            10: { ko: '파 = ta4 (F4 · 500¢) — 완전4도', en: 'Fa = ta4 (F4 · 500¢) — Perfect 4th' },
+            14: { ko: '솔 = jen4 (G4 · 700¢) — 완전5도', en: 'Sol = jen4 (G4 · 700¢) — Perfect 5th' },
+            18: { ko: '라 = bel4 (A4 · 900¢) — 장6도 (440 Hz)', en: 'La = bel4 (A4 · 900¢) — Major 6th (440 Hz)' },
+            22: { ko: '시 = za4 (B4 · 1100¢) — 장7도 (이끈음)', en: 'Ti = za4 (B4 · 1100¢) — Major 7th' },
+            24: { ko: '도 = mo5 (C5 · 1200¢) — 옥타브', en: 'Do = mo5 (C5 · 1200¢) — Octave' }
+          }
+        }),
+        {
+          id: 'ch-micro-ab',
+          system: '24-EDO',
+          isMicro: true,
+          title: { ko: '사분음 # (+50¢) A/B 짚어보기', en: 'Quarter-Tone # (+50¢) A/B' },
+          focus: { ko: '기본음 → +50¢ 올림', en: 'Base → +50¢ comparison' },
+          scaleSteps: [0, 1, 2, 3, 6, 7, 10, 11, 16, 17, 20, 21],
+          highlights: [1, 3, 7, 11, 17, 21],
+          intro: {
+            ko: '이제 모네라의 핵심인 #(정확히 +50¢)을 기본음과 짝지어 여유 있게 들어봅니다.',
+            en: 'Compare each base pitch with its exact +50¢ # partner at a relaxed pace.'
+          },
+          events: buildMicroAbEvents([
+            {
+              baseStep: 0, microStep: 1,
+              baseSub: { ko: 'mo4 (C4 · 0¢) — 먼저 기준 기본음.', en: 'mo4 (C4 · 0¢) — Base pitch.' },
+              microSub: { ko: 'mo#4 (C+¼ · 50¢) — 도보다 반의 반음 높습니다.', en: 'mo#4 (C+¼ · 50¢) — A quarter-tone above C.' }
+            },
+            {
+              baseStep: 2, microStep: 3,
+              baseSub: { ko: 'ne4 (C#4 · 100¢) — 기본 반음.', en: 'ne4 (C#4 · 100¢) — Base semitone.' },
+              microSub: { ko: 'ne#4 (C+¾ · 150¢) — 바야티·히자즈의 중립 2도.', en: 'ne#4 (C+¾ · 150¢) — Neutral 2nd in Bayati/Hijaz.' }
+            },
+            {
+              baseStep: 6, microStep: 7,
+              baseSub: { ko: 'fe4 (D#4 · 300¢) — 단3도.', en: 'fe4 (D#4 · 300¢) — Minor 3rd.' },
+              microSub: { ko: 'fe#4 (D+¾ · 350¢) — 단3도와 장3도 사이의 중립 3도.', en: 'fe#4 (D+¾ · 350¢) — Neutral 3rd between m3 and M3.' }
+            },
+            {
+              baseStep: 10, microStep: 11,
+              baseSub: { ko: 'ta4 (F4 · 500¢) — 완전4도.', en: 'ta4 (F4 · 500¢) — Perfect 4th.' },
+              microSub: { ko: 'ta#4 (F+¼ · 550¢) — 11배음(약 551¢) 근사음.', en: 'ta#4 (F+¼ · 550¢) — Close to the 11th harmonic.' }
+            },
+            {
+              baseStep: 16, microStep: 17,
+              baseSub: { ko: 'vo4 (G#4 · 800¢) — 단6도.', en: 'vo4 (G#4 · 800¢) — Minor 6th.' },
+              microSub: { ko: 'vo#4 (G+¾ · 850¢) — 중립 6도.', en: 'vo#4 (G+¾ · 850¢) — Neutral 6th.' }
+            },
+            {
+              baseStep: 20, microStep: 21,
+              baseSub: { ko: 'di4 (A#4 · 1000¢) — 단7도.', en: 'di4 (A#4 · 1000¢) — Minor 7th.' },
+              microSub: { ko: 'di#4 (A+¾ · 1050¢) — 라스트의 중립 7도.', en: 'di#4 (A+¾ · 1050¢) — Neutral 7th of Rast.' }
+            }
+          ], { ko: 'EP.01 완료! 다음 EP.02에서 익숙한 교회선법으로 귀를 정리합니다.', en: 'EP.01 done! Next, EP.02 walks through the church modes.' })
+        }
+      ]
+    },
+    {
+      id: 'ep2',
+      code: 'EP.02',
+      title: { ko: '교회선법 7 + 프리지안 도미넌트', en: '7 Church Modes + Phrygian Dom.' },
+      meta: { ko: '8챕터 · 12-EDO 기준', en: '8 chapters · 12-EDO' },
+      chapters: [
+        makeScaleChapter({
+          id: 'mode-ionian',
+          system: '12-EDO',
+          title: { ko: '이오니안 (Ionian)', en: 'Ionian' },
+          focus: { ko: '특징음: ta (♮4) · za (♮7)', en: 'Focus: ta (♮4) · za (♮7)' },
+          steps: [0, 4, 8, 10, 14, 18, 22, 24],
+          highlights: [10, 22],
+          intro: { ko: '표준 장음계. mo4 기준 밝고 안정적인 뼈대입니다.', en: 'The standard major scale — bright and resolved.' },
+          noteSubs: {
+            10: { ko: 'ta4 (500¢) — 리디안(#4)과 구별되는 완전4도.', en: 'ta4 (500¢) — Natural 4th distinguishing Ionian from Lydian.' },
+            22: { ko: 'za4 (1100¢) — 믹솔리디안(♭7)과 구별되는 장7도.', en: 'za4 (1100¢) — Major 7th distinguishing Ionian from Mixolydian.' }
+          },
+          echo: [0, 8, 10, 14, 22, 24],
+          echoSub: { ko: '특징음 확인: 완전4도 ta4 · 장7도 za4.', en: 'Recap: natural 4th ta4 & major 7th za4.' }
+        }),
+        makeScaleChapter({
+          id: 'mode-dorian',
+          system: '12-EDO',
+          title: { ko: '도리안 (Dorian)', en: 'Dorian' },
+          focus: { ko: '특징음: bel (♮6 · 900¢)', en: 'Focus: bel (♮6 · 900¢)' },
+          steps: [0, 4, 6, 10, 14, 18, 20, 24],
+          highlights: [18],
+          intro: { ko: '단3도(fe)인데 6도(bel)가 열려 있어 세련되고 쓸쓸한 분위기.', en: 'Minor 3rd (fe) paired with a bright major 6th (bel).' },
+          noteSubs: {
+            18: { ko: 'bel4 (900¢) — 에올리안(♭6)과 구별되는 도리안의 유일한 특징음(장6도).', en: 'bel4 (900¢) — Dorian’s single characteristic major 6th.' }
+          },
+          echo: [0, 6, 18, 20, 24],
+          echoSub: { ko: '특징음 확인: 단조 안에서 열리는 장6도 bel4.', en: 'Recap: signature raised 6th bel4.' }
+        }),
+        makeScaleChapter({
+          id: 'mode-phrygian',
+          system: '12-EDO',
+          title: { ko: '프리지안 (Phrygian)', en: 'Phrygian' },
+          focus: { ko: '특징음: ne (단2도 · 100¢)', en: 'Focus: ne (b2 · 100¢)' },
+          steps: [0, 2, 6, 10, 14, 16, 20, 24],
+          highlights: [2],
+          intro: { ko: '시작부터 반음(ne4)으로 내려앉는 어둡고 긴장감 있는 선법.', en: 'Opens with an immediate half-step (ne4) for dark tension.' },
+          noteSubs: {
+            2: { ko: 'ne4 (100¢) — 프리지안의 상징인 단2도.', en: 'ne4 (100¢) — Signature minor 2nd.' }
+          },
+          echo: [0, 2, 6, 2, 0],
+          echoSub: { ko: '특징음 확인: mo4 ↔ ne4 반음 왕복.', en: 'Recap: half-step pull between mo4 and ne4.' }
+        }),
+        makeScaleChapter({
+          id: 'mode-lydian',
+          system: '12-EDO',
+          title: { ko: '리디안 (Lydian)', en: 'Lydian' },
+          focus: { ko: '특징음: lo (증4도 · 600¢)', en: 'Focus: lo (#4 · 600¢)' },
+          steps: [0, 4, 8, 12, 14, 18, 22, 24],
+          highlights: [12],
+          intro: { ko: '이오니안에서 4도만 반음(lo4) 올라가 붕 뜨는 신비로움을 만듭니다.', en: 'Ionian with a raised #4 (lo4) for a floating, luminous lift.' },
+          noteSubs: {
+            12: { ko: 'lo4 (600¢) — 리디안의 증4도.', en: 'lo4 (600¢) — Characteristic augmented 4th.' }
+          },
+          echo: [0, 8, 12, 14],
+          echoSub: { ko: '특징음 확인: 증4도 lo4 → 완전5도 jen4 해결.', en: 'Recap: #4 lo4 resolving into P5 jen4.' }
+        }),
+        makeScaleChapter({
+          id: 'mode-mixolydian',
+          system: '12-EDO',
+          title: { ko: '믹솔리디안 (Mixolydian)', en: 'Mixolydian' },
+          focus: { ko: '특징음: di (단7도 · 1000¢)', en: 'Focus: di (b7 · 1000¢)' },
+          steps: [0, 4, 8, 10, 14, 18, 20, 24],
+          highlights: [20],
+          intro: { ko: '장음계지만 7도가 단7도(di4)로 내려가 록·블루스 느낌이 납니다.', en: 'Major scale with a lowered b7 (di4) for an earthy, bluesy feel.' },
+          noteSubs: {
+            20: { ko: 'di4 (1000¢) — 부드럽게 풀리는 단7도.', en: 'di4 (1000¢) — Lowered minor 7th.' }
+          },
+          echo: [0, 8, 14, 20, 24],
+          echoSub: { ko: '특징음 확인: 장3도 pi4 + 단7도 di4.', en: 'Recap: major 3rd pi4 + minor 7th di4.' }
+        }),
+        makeScaleChapter({
+          id: 'mode-aeolian',
+          system: '12-EDO',
+          title: { ko: '에올리안 (Aeolian)', en: 'Aeolian' },
+          focus: { ko: '특징음: vo (♭6 · 800¢)', en: 'Focus: vo (♭6 · 800¢)' },
+          steps: [0, 4, 6, 10, 14, 16, 20, 24],
+          highlights: [16],
+          intro: { ko: '표준 자연 단음계. fe·vo·di 세 음이 차분한 단조 색깔을 만듭니다.', en: 'Natural minor — fe, vo, and di shape its calm minor color.' },
+          noteSubs: {
+            16: { ko: 'vo4 (800¢) — 도리안(♮6)과 구별되는 에올리안의 특징음(단6도).', en: 'vo4 (800¢) — Signature minor 6th (unlike Dorian bel).' }
+          },
+          echo: [0, 6, 14, 16, 20, 24],
+          echoSub: { ko: '특징음 확인: 차분한 단조 색채를 결정짓는 단6도 vo4.', en: 'Recap: signature minor 6th vo4.' }
+        }),
+        makeScaleChapter({
+          id: 'mode-locrian',
+          system: '12-EDO',
+          title: { ko: '로크리안 (Locrian)', en: 'Locrian' },
+          focus: { ko: '특징음: ne (단2도) · lo (감5도)', en: 'Focus: ne (b2) · lo (b5)' },
+          steps: [0, 2, 6, 10, 12, 16, 20, 24],
+          highlights: [2, 12],
+          intro: { ko: '5도까지 반음 내려간(lo4) 가장 불안정하고 어두운 교회선법.', en: 'The darkest mode — both b2 (ne4) and b5 (lo4) pull downward.' },
+          noteSubs: {
+            2: { ko: 'ne4 (100¢) — 단2도.', en: 'ne4 (100¢) — Minor 2nd.' },
+            12: { ko: 'lo4 (600¢) — 완전5도 대신 감5도(트라이톤).', en: 'lo4 (600¢) — Diminished 5th (tritone).' }
+          },
+          echo: [0, 2, 6, 12, 0],
+          echoSub: { ko: '특징음 확인: mo4 – fe4 – lo4 감3화음 긴장.', en: 'Recap: diminished triad mo4–fe4–lo4.' }
+        }),
+        makeScaleChapter({
+          id: 'mode-phrygian-dom',
+          system: '12-EDO',
+          title: { ko: '프리지안 도미넌트 (Phrygian Dom.)', en: 'Phrygian Dominant' },
+          focus: { ko: '특징음: ne (100¢) ↔ pi (400¢) 증2도', en: 'Focus: ne (100¢) ↔ pi (400¢) A2' },
+          steps: [0, 2, 8, 10, 14, 16, 20, 24],
+          highlights: [2, 8],
+          intro: { ko: '프리지안의 3도만 장3도(pi4)로 올려 100→400¢ 증2도 도약이 생깁니다.', en: 'Phrygian with a major 3rd (pi4), creating a 300¢ augmented 2nd leap.' },
+          noteSubs: {
+            2: { ko: 'ne4 (100¢) — 단2도.', en: 'ne4 (100¢) — Minor 2nd.' },
+            8: { ko: 'pi4 (400¢) — ne4에서 300¢ 뛰는 장3도.', en: 'pi4 (400¢) — Major 3rd, a 300¢ leap from ne4.' }
+          },
+          echo: [0, 2, 8, 10, 8, 2, 0],
+          echoSub: { ko: '특징음 확인: 12-EDO 히자즈의 증2도(ne4 ↔ pi4).', en: 'Recap: the 12-EDO Hijaz leap (ne4 ↔ pi4).' }
+        })
+      ]
+    },
+    {
+      id: 'ep3',
+      code: 'EP.03',
+      title: { ko: '아랍 마캄 24-EDO 선법', en: 'Arabic Maqamat · 24-EDO' },
+      meta: { ko: '5챕터 · 사분음(#) 필수', en: '5 chapters · Quarter-tones' },
+      chapters: [
+        makeScaleChapter({
+          id: 'maqam-rast',
+          system: '24-EDO',
+          isMicro: true,
+          title: { ko: '라스트 (Maqam Rast)', en: 'Maqam Rast' },
+          focus: { ko: '중립 3도 fe# (350¢) · 중립 7도 di# (1050¢)', en: 'Neutral 3rd fe# (350¢) · 7th di# (1050¢)' },
+          steps: [0, 4, 7, 10, 14, 18, 21, 24],
+          highlights: [7, 21],
+          intro: { ko: '아랍 마캄의 대표 음계. 3도와 7도가 정확히 사분음(+50¢)으로 들어갑니다.', en: 'The cornerstone maqam — neutral 3rd (350¢) and 7th (1050¢).' },
+          noteSubs: {
+            7: { ko: 'fe#4 (350¢) — 단3도(fe)와 장3도(pi)의 정중앙.', en: 'fe#4 (350¢) — Dead center between minor and major 3rd.' },
+            21: { ko: 'di#4 (1050¢) — 단7도(di)와 장7도(za)의 정중앙.', en: 'di#4 (1050¢) — Dead center between m7 and M7.' }
+          },
+          echo: [0, 4, 7, 10, 14, 21, 24],
+          echoSub: { ko: '특징음 확인: fe#4(350¢)와 di#4(1050¢)가 만드는 둥근 울림.', en: 'Recap: neutral fe#4 and di#4 color.' }
+        }),
+        makeScaleChapter({
+          id: 'maqam-bayati',
+          system: '24-EDO',
+          isMicro: true,
+          title: { ko: '바야티 (Maqam Bayati)', en: 'Maqam Bayati' },
+          focus: { ko: '중립 2도 ne# (150¢)', en: 'Neutral 2nd ne# (150¢)' },
+          steps: [0, 3, 6, 10, 14, 16, 20, 24],
+          highlights: [3],
+          intro: { ko: '단음계 같지만 2도가 반음도 온음도 아닌 150¢(ne#4)로 열립니다.', en: 'Minor-like, but opens with a 150¢ neutral 2nd (ne#4).' },
+          noteSubs: {
+            3: { ko: 'ne#4 (150¢) — ne4와 ra4 사이의 서정적 중립 2도.', en: 'ne#4 (150¢) — Lyrical neutral 2nd between ne and ra.' }
+          },
+          echo: [0, 3, 6, 3, 0],
+          echoSub: { ko: '특징음 확인: mo4 – ne#4 – fe4 (150¢씩 등간격!).', en: 'Recap: equal 150¢ steps mo4–ne#4–fe4.' }
+        }),
+        makeScaleChapter({
+          id: 'maqam-hijaz24',
+          system: '24-EDO',
+          isMicro: true,
+          title: { ko: '히자즈 (Maqam Hijaz)', en: 'Maqam Hijaz (24-EDO)' },
+          focus: { ko: 'ne (100¢) ↔ pi (400¢) · vo# (850¢)', en: 'ne (100¢) ↔ pi (400¢) · vo# (850¢)' },
+          steps: [0, 2, 8, 10, 14, 17, 20, 24],
+          highlights: [2, 8, 17],
+          intro: { ko: '정석 마캄 히자즈: 아래 Jins Hijaz(ne–pi)는 그대로 두고, 위 Jins Rast의 6도만 vo#(850¢)로 올립니다.', en: 'Classic Maqam Hijaz: Jins Hijaz (ne–pi) below + Upper Jins Rast (vo# 850¢) above.' },
+          noteSubs: {
+            2: { ko: 'ne4 (100¢) — Jins Hijaz의 단2도.', en: 'ne4 (100¢) — Minor 2nd of Jins Hijaz.' },
+            8: { ko: 'pi4 (400¢) — ne4와 300¢ 증2도 도약을 이루는 장3도.', en: 'pi4 (400¢) — Major 3rd forming the 300¢ A2 leap.' },
+            17: { ko: 'vo#4 (850¢) — 프리지안 도미넌트(vo)보다 +50¢ 높은 중립 6도.', en: 'vo#4 (850¢) — Neutral 6th (+50¢ above Phrygian Dom. vo).' }
+          },
+          echo: [10, 8, 2, 0],
+          echoSub: { ko: '특징음 확인: ta4 – pi4 – ne4 – mo4 히자즈 종지.', en: 'Recap: Hijaz cadence ta4–pi4–ne4–mo4.' }
+        }),
+        makeScaleChapter({
+          id: 'maqam-saba',
+          system: '24-EDO',
+          isMicro: true,
+          title: { ko: '사바 (Maqam Saba)', en: 'Maqam Saba' },
+          focus: { ko: 'ne# (150¢) · pi (감4도 400¢) · za (1100¢)', en: 'ne# (150¢) · pi (d4 400¢) · za (1100¢)' },
+          steps: [0, 3, 6, 8, 14, 16, 20, 22],
+          highlights: [3, 8, 22],
+          intro: { ko: '가장 애절한 마캄 중 하나. 감4도(pi4)와 1100¢로 닫히는 감8도(za4)가 특징입니다.', en: 'Deeply poignant — features a diminished 4th (pi4) and 1100¢ top (za4).' },
+          noteSubs: {
+            3: { ko: 'ne#4 (150¢) — 중립 2도.', en: 'ne#4 (150¢) — Neutral 2nd.' },
+            8: { ko: 'pi4 (400¢) — fe4 바로 위 반음으로 꺾이는 감4도.', en: 'pi4 (400¢) — Diminished 4th creating Saba tension.' },
+            22: { ko: 'za4 (1100¢) — 완전옥타브(mo5)가 아니라 감8도로 끝납니다.', en: 'za4 (1100¢) — Ends on a diminished octave instead of mo5.' }
+          },
+          echo: [0, 3, 6, 8, 6, 3, 0],
+          echoSub: { ko: '특징음 확인: mo4 – ne#4 – fe4 – pi4 사바의 고유 색채.', en: 'Recap: Jins Saba core (mo4–ne#4–fe4–pi4).' }
+        }),
+        makeScaleChapter({
+          id: 'maqam-sikah',
+          system: '24-EDO',
+          isMicro: true,
+          title: { ko: '시카 (Maqam Sikah)', en: 'Maqam Sikah' },
+          focus: { ko: '7음 중 5음이 사분음(#)', en: '5 of 7 degrees are #' },
+          steps: [0, 3, 7, 11, 14, 17, 21, 24],
+          highlights: [3, 7, 11, 17, 21],
+          intro: { ko: '7음 중 5음이 #인 24-EDO 전용 느낌의 마캄. mo4 기준 인터벌로 옮겨 짚어봅니다.', en: '5 of 7 degrees carry # — transposed to mo4 to expose every 50¢ interval.' },
+          noteSubs: {
+            3: { ko: 'ne#4 (150¢) — 중립 2도.', en: 'ne#4 (150¢) — Neutral 2nd.' },
+            7: { ko: 'fe#4 (350¢) — 중립 3도.', en: 'fe#4 (350¢) — Neutral 3rd.' },
+            11: { ko: 'ta#4 (550¢) — +50¢ 4도.', en: 'ta#4 (550¢) — Raised quarter-tone 4th.' },
+            17: { ko: 'vo#4 (850¢) — 중립 6도.', en: 'vo#4 (850¢) — Neutral 6th.' },
+            21: { ko: 'di#4 (1050¢) — 중립 7도.', en: 'di#4 (1050¢) — Neutral 7th.' }
+          },
+          echo: [0, 3, 7, 11, 14],
+          echoSub: { ko: '특징음 확인: 연속되는 사분음 격자의 시카 색채.', en: 'Recap: Sikah microtonal grid.' }
+        })
+      ]
+    }
+  ];
+
+  function indexGuideEpisodes() {
+    GUIDE_EPISODES.forEach(function (ep) {
+      var epCursor = 0;
+      ep.chapters.forEach(function (ch) {
+        ch.startMs = epCursor;
+        var chCursor = 0;
+        ch.events.forEach(function (ev) {
+          ev.startMs = chCursor;
+          chCursor += ev.ms || 400;
+          ev.endMs = chCursor;
+        });
+        ch.totalMs = chCursor;
+        epCursor += chCursor;
+        ch.endMs = epCursor;
+      });
+      ep.totalMs = epCursor;
+    });
+  }
+  indexGuideEpisodes();
+
   var MONERA_I18N = {
     ko: {
       'nav.concept': 'CONCEPT',
+      'nav.guide': 'GUIDE',
       'nav.keyboard': 'KEYBOARD',
       'nav.presets': 'CHORDS & SCALES',
       'nav.trainer': 'TRAINER',
       'nav.archive': 'ARCHIVE ↩',
       'nav.archiveShort': '← HOME',
+      'guide.title': '인터랙티브 선법 · 음 가이드',
+      'guide.subTag': 'GUIDE',
+      'guide.play': '▶ 재생',
+      'guide.pause': '❚❚ 일시정지',
+      'guide.readySub': '▶ 재생을 누르면 음을 하나씩 짚으며 소리와 자막이 진행됩니다. 아래 음 버튼도 바로 눌러볼 수 있어요.',
+      'guide.doneSub': '에피소드 끝! ▶ 재생을 다시 누르면 CH 01부터 시작합니다.',
+      'guide.calloutBase': 'BASE NOTE',
+      'guide.calloutAnchor': '기준음',
+      'guide.calloutFeature': '★ 특징음',
+      'guide.calloutMicro': '★ 사분음 +50¢',
+      'guide.calloutContrast': '특징음 재확인',
+      'guide.spotIdle': 'READY',
       'hero.italicTag': '24-EDO Custom Note System',
       'hero.desc': '12개 반음(짝수 스텝)마다 고유한 초성·음절을 부여하고, 24-EDO 사분음(홀수 스텝, +50¢)에만 단일 보조표(#)를 붙이는 순수 ASCII 미분음 표기 체계입니다. 아래 음절을 눌러 소리를 바로 들어보세요.',
       'hero.ctaKeyboard': '건반에서 들어보기 ↓',
@@ -111,7 +597,7 @@
       'rule2.kicker': 'RULE B // SHORTHAND',
       'rule2.title': '1글자 약어 주의점',
       'rule2.desc': "전체 음절(fe#, bel#, di#)은 기존 12-EDO와 완전히 분리되지만, 1글자 약어(F#, B#, D#)는 기존 샵과 모양이 겹칠 수 있습니다. 약어 위주 환경에서는 ' 또는 ^로 대체할 수 있습니다.",
-      'kb.kicker': '02 // 24-EDO SOUND KEYBOARD & MAP',
+      'kb.kicker': '03 // 24-EDO SOUND KEYBOARD & MAP',
       'kb.timbre': '음색',
       'kb.hintToggleOn': '12-EDO 힌트: ON',
       'kb.hintToggleOff': '12-EDO 힌트: OFF',
@@ -177,11 +663,24 @@
     },
     en: {
       'nav.concept': 'CONCEPT',
+      'nav.guide': 'GUIDE',
       'nav.keyboard': 'KEYBOARD',
       'nav.presets': 'CHORDS & SCALES',
       'nav.trainer': 'TRAINER',
       'nav.archive': 'ARCHIVE ↩',
       'nav.archiveShort': '← HOME',
+      'guide.title': 'Interactive Mode & Pitch Guide',
+      'guide.subTag': 'GUIDE',
+      'guide.play': '▶ Play',
+      'guide.pause': '❚❚ Pause',
+      'guide.readySub': 'Press Play to step through each pitch with live audio and captions. Click any note pill below to audition it.',
+      'guide.doneSub': 'Episode complete! Press Play again to restart from CH 01.',
+      'guide.calloutBase': 'BASE NOTE',
+      'guide.calloutAnchor': 'ANCHOR NOTE',
+      'guide.calloutFeature': '★ FOCUS NOTE',
+      'guide.calloutMicro': '★ QUARTER +50¢',
+      'guide.calloutContrast': 'RECAP',
+      'guide.spotIdle': 'READY',
       'hero.italicTag': '24-EDO Custom Note System',
       'hero.desc': 'A pure ASCII microtonal notation assigning 12 unique initials and syllables to the semitones (even steps), reserving # strictly for +50¢ quarter-tones (odd steps). Tap any syllable below to hear it.',
       'hero.ctaKeyboard': 'Play on Keyboard ↓',
@@ -204,7 +703,7 @@
       'rule2.kicker': 'RULE B // SHORTHAND',
       'rule2.title': '1-Letter Shorthand Note',
       'rule2.desc': "Full syllables (fe#, bel#, di#) never collide with 12-EDO. In shorthand-heavy text, F#, B#, D# may visually echo standard sharps, so ' or ^ can replace #.",
-      'kb.kicker': '02 // 24-EDO SOUND KEYBOARD & MAP',
+      'kb.kicker': '03 // 24-EDO SOUND KEYBOARD & MAP',
       'kb.timbre': 'Timbre',
       'kb.hintToggleOn': '12-EDO Hint: ON',
       'kb.hintToggleOff': '12-EDO Hint: OFF',
@@ -344,6 +843,22 @@
     mastery: loadMastery()
   };
 
+  var guideState = {
+    epIndex: 0,
+    chIndex: 0,
+    evIndex: 0,
+    playing: false,
+    speed: 1,
+    rafId: null,
+    epTimeMs: 0,
+    lastFrameTs: 0,
+    activeEvKey: '',
+    visitedStrip: new Set(),
+    lastStep: null,
+    lastStripIdx: -1,
+    keyMap: new Map()
+  };
+
   var audioCtx = null;
   var masterGain = null;
   var seqTimers = [];
@@ -462,6 +977,7 @@
   function stopPlayback() {
     clearSeq();
     clearHighlights();
+    stopGuide(false);
     var pStop = document.getElementById('monera-preset-stop');
     var mStop = document.getElementById('monera-mml-stop');
     if (pStop) pStop.hidden = true;
@@ -530,7 +1046,8 @@
     src.playbackRate.setValueAtTime(freq / best.freq, now);
     src.connect(out);
 
-    out.gain.setValueAtTime(0.95, now);
+    out.gain.setValueAtTime(0.0001, now);
+    out.gain.linearRampToValueAtTime(0.95, now + 0.004);
     out.gain.setValueAtTime(0.95, now + dur * 0.72);
     out.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.55);
 
@@ -614,6 +1131,531 @@
     if (!btn) return;
     btn.classList.add('is-active');
     schedule(function () { btn.classList.remove('is-active'); }, ms || 240);
+  }
+
+  /* --------------------------------------------------------------------------
+   * Interactive Guide Player (No TTS · Live 24-EDO Walkthrough)
+   * ----------------------------------------------------------------------- */
+  function pad2(num) {
+    return num < 10 ? '0' + num : String(num);
+  }
+
+  function getGuideEp() {
+    return GUIDE_EPISODES[guideState.epIndex] || GUIDE_EPISODES[0];
+  }
+
+  function getGuideCh() {
+    var ep = getGuideEp();
+    return ep.chapters[guideState.chIndex] || ep.chapters[0];
+  }
+
+  function updateGuidePlayBtn() {
+    var btn = document.getElementById('guide-play');
+    if (!btn) return;
+    btn.textContent = t(guideState.playing ? 'guide.pause' : 'guide.play');
+  }
+
+  function clearGuideActiveKeys() {
+    guideState.keyMap.forEach(function (el) {
+      el.classList.remove('is-current');
+    });
+    document.querySelectorAll('#guide-note-strip .monera-guide-pill.is-current').forEach(function (el) {
+      el.classList.remove('is-current');
+    });
+  }
+
+  function formatGuideTime(ms) {
+    var totalSec = Math.max(0, Math.floor((ms || 0) / 1000));
+    var mins = Math.floor(totalSec / 60);
+    var secs = totalSec % 60;
+    return mins + ':' + (secs < 10 ? '0' + secs : secs);
+  }
+
+  function findGuidePosition(ep, timeMs) {
+    var clamped = Math.max(0, Math.min(ep.totalMs, timeMs));
+    for (var ci = 0; ci < ep.chapters.length; ci++) {
+      var ch = ep.chapters[ci];
+      if (clamped < ch.endMs || ci === ep.chapters.length - 1) {
+        var rel = Math.max(0, clamped - ch.startMs);
+        for (var ei = 0; ei < ch.events.length; ei++) {
+          if (rel < ch.events[ei].endMs || ei === ch.events.length - 1) {
+            return { chIndex: ci, evIndex: ei };
+          }
+        }
+        return { chIndex: ci, evIndex: 0 };
+      }
+    }
+    return { chIndex: 0, evIndex: 0 };
+  }
+
+  function stopGuide(resetVisual) {
+    if (guideState.rafId !== null) {
+      cancelAnimationFrame(guideState.rafId);
+      guideState.rafId = null;
+    }
+    guideState.playing = false;
+    updateGuidePlayBtn();
+    if (resetVisual) {
+      guideState.activeEvKey = '';
+      clearGuideActiveKeys();
+    }
+  }
+
+  function stopNonGuidePlayback() {
+    clearSeq();
+    clearHighlights();
+    var pStop = document.getElementById('monera-preset-stop');
+    var mStop = document.getElementById('monera-mml-stop');
+    if (pStop) pStop.hidden = true;
+    if (mStop) mStop.hidden = true;
+  }
+
+  function renderGuideEpisodes() {
+    var wrap = document.getElementById('guide-ep-tabs');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    GUIDE_EPISODES.forEach(function (ep, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(idx === guideState.epIndex));
+      btn.className = 'monera-guide-ep-btn' + (idx === guideState.epIndex ? ' is-active' : '');
+      btn.innerHTML =
+        '<span class="monera-guide-ep-num">' + ep.code + '</span>' +
+        '<strong>' + ep.title[state.lang] + '</strong>' +
+        '<span class="monera-guide-ep-meta">' + ep.meta[state.lang] + '</span>';
+      btn.addEventListener('click', function () {
+        selectGuideEpisode(idx, false);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderGuideChapters() {
+    var wrap = document.getElementById('guide-chapter-list');
+    if (!wrap) return;
+    var ep = getGuideEp();
+    wrap.innerHTML = '';
+    ep.chapters.forEach(function (ch, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'monera-guide-ch-btn' + (idx === guideState.chIndex ? ' is-active' : '');
+      btn.innerHTML =
+        '<span>CH ' + pad2(idx + 1) + ' · ' + ch.system + '</span>' +
+        '<strong>' + ch.title[state.lang] + '</strong>';
+      btn.addEventListener('click', function () {
+        selectGuideChapter(idx, true);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function syncGuideChapterHighlight() {
+    var btns = document.querySelectorAll('#guide-chapter-list .monera-guide-ch-btn');
+    btns.forEach(function (btn, idx) {
+      btn.classList.toggle('is-active', idx === guideState.chIndex);
+    });
+  }
+
+  function renderGuideTimeline() {
+    var wrap = document.getElementById('guide-timeline-segs');
+    if (!wrap) return;
+    var ep = getGuideEp();
+    wrap.innerHTML = '';
+    ep.chapters.forEach(function (ch, idx) {
+      var seg = document.createElement('button');
+      seg.type = 'button';
+      seg.style.flexGrow = String(ch.totalMs || 1);
+      seg.className = 'monera-guide-seg' +
+        (idx === guideState.chIndex ? ' is-active' : '') +
+        (idx < guideState.chIndex ? ' is-done' : '');
+      seg.title = 'CH ' + pad2(idx + 1) + ' · ' + ch.title[state.lang];
+      seg.setAttribute('aria-label', seg.title);
+      var fill = document.createElement('span');
+      fill.className = 'monera-guide-seg-fill';
+      seg.appendChild(fill);
+      seg.addEventListener('click', function (e) {
+        var rect = seg.getBoundingClientRect();
+        var frac = rect.width > 0 ? Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width)) : 0;
+        seekGuideToMs(ch.startMs + frac * ch.totalMs, guideState.playing);
+      });
+      wrap.appendChild(seg);
+    });
+    updateGuideProgressVisuals();
+  }
+
+  function updateGuideProgressVisuals() {
+    var ep = getGuideEp();
+    var segs = document.querySelectorAll('#guide-timeline-segs .monera-guide-seg');
+    var tMs = guideState.epTimeMs;
+    segs.forEach(function (seg, idx) {
+      var ch = ep.chapters[idx];
+      if (!ch) return;
+      var done = tMs >= ch.endMs;
+      var active = !done && idx === guideState.chIndex;
+      seg.classList.toggle('is-active', active);
+      seg.classList.toggle('is-done', done);
+      var fill = seg.querySelector('.monera-guide-seg-fill');
+      if (!fill) return;
+      var ratio = 0;
+      if (done) ratio = 1;
+      else if (tMs > ch.startMs && ch.totalMs > 0) {
+        ratio = Math.min(1, (tMs - ch.startMs) / ch.totalMs);
+      }
+      fill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    });
+    var counter = document.getElementById('guide-counter');
+    if (counter) {
+      counter.textContent = formatGuideTime(tMs) + ' / ' + formatGuideTime(ep.totalMs);
+    }
+  }
+
+  function renderGuideMiniKb() {
+    var kb = document.getElementById('guide-mini-kb');
+    if (!kb) return;
+    kb.innerHTML = '';
+    guideState.keyMap.clear();
+
+    var totalWhites = 8;
+    var u = 100 / totalWhites;
+    var bw = (0.64 * 100) / totalWhites;
+
+    MANUALS.forEach(function (m) {
+      var row = document.createElement('div');
+      row.className = 'monera-guide-kb-row';
+
+      var badge = document.createElement('div');
+      badge.className = 'monera-guide-kb-badge ' + (m.isUpper ? 'is-upper' : 'is-lower');
+      badge.innerHTML = m.isUpper ? '<span>+50¢</span><span>#</span>' : '<span>BASE</span><span>Monera</span>';
+      row.appendChild(badge);
+
+      var keys = document.createElement('div');
+      keys.className = 'monera-guide-kb-keys ' + (m.isUpper ? 'is-upper' : 'is-lower');
+
+      function addMiniKey(absStep, cls, left, width) {
+        var n = NOTES[absStep % 24];
+        var oct = 4 + Math.floor(absStep / 24);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'monera-gpk ' + cls;
+        btn.style.left = left + '%';
+        btn.style.width = width + '%';
+        btn.title = n.monera + oct + ' (' + n.std + oct + ', ' + n.cents + '¢)';
+        var label = (n.index === 0 || n.index === 1) ? n.monera + oct : n.monera;
+        btn.innerHTML = '<span class="monera-gpk-sym">' + label + '</span>';
+        btn.addEventListener('click', function () {
+          stopGuide(false);
+          stopNonGuidePlayback();
+          var ch = getGuideCh();
+          var sIdx = ch.scaleSteps.indexOf(absStep);
+          var isFeature = ch.highlights.indexOf(absStep) !== -1;
+          auditionGuideNote(absStep, sIdx, isFeature, null, false);
+        });
+        guideState.keyMap.set(absStep, btn);
+        keys.appendChild(btn);
+      }
+
+      m.whites.forEach(function (step, idx) {
+        addMiniKey(step, m.isUpper ? 'monera-gpk-u-white' : 'monera-gpk-l-white', idx * u, u);
+      });
+      m.blacks.forEach(function (pair) {
+        addMiniKey(pair[0], m.isUpper ? 'monera-gpk-u-black' : 'monera-gpk-l-black', pair[1] * u - bw / 2, bw);
+      });
+      addMiniKey(24 + m.whites[0], m.isUpper ? 'monera-gpk-u-white' : 'monera-gpk-l-white', 7 * u, u);
+
+      row.appendChild(keys);
+      kb.appendChild(row);
+    });
+  }
+
+  function applyGuideSpotlight(absStep, isFeature, isContrast) {
+    var spot = document.getElementById('guide-spotlight');
+    var noteEl = document.getElementById('guide-spot-note');
+    var metaEl = document.getElementById('guide-spot-meta');
+    var calloutEl = document.getElementById('guide-spot-callout');
+    var hudPitch = document.getElementById('guide-hud-pitch');
+    if (!spot || !noteEl || !metaEl || !calloutEl) return;
+
+    if (absStep === null || absStep === undefined) {
+      spot.className = 'monera-guide-spotlight';
+      calloutEl.textContent = t('guide.spotIdle');
+      noteEl.textContent = 'mo4';
+      metaEl.textContent = 'C4 · 0¢ · 261.6 Hz';
+      if (hudPitch) hudPitch.textContent = t('guide.spotIdle');
+      return;
+    }
+
+    var n = NOTES[absStep % 24];
+    var oct = 4 + Math.floor(absStep / 24);
+    var freq = noteFreq(n.index, oct);
+    var totalCents = n.cents + Math.floor(absStep / 24) * 1200;
+
+    spot.className = 'monera-guide-spotlight ' + ((isFeature || n.isMicro) ? 'is-hit-micro' : 'is-hit');
+    if (isContrast) calloutEl.textContent = t('guide.calloutContrast');
+    else if (n.isMicro) calloutEl.textContent = t('guide.calloutMicro');
+    else if (isFeature) {
+      var curCh = getGuideCh();
+      calloutEl.textContent = t(curCh.calloutType === 'anchor' ? 'guide.calloutAnchor' : 'guide.calloutFeature');
+    }
+    else calloutEl.textContent = t('guide.calloutBase');
+
+    noteEl.textContent = n.monera + oct;
+    metaEl.textContent = n.std + oct + ' · ' + totalCents + '¢ · ' + freq.toFixed(1) + ' Hz';
+    if (hudPitch) hudPitch.textContent = n.monera + oct + ' · ' + freq.toFixed(1) + ' Hz';
+  }
+
+  function auditionGuideNote(absStep, stripIdx, isFeature, subOverride, isContrast, customDur) {
+    var noteStep = absStep % 24;
+    var noteOct = 4 + Math.floor(absStep / 24);
+    playNote(noteStep, noteOct, customDur || 0.78);
+
+    clearGuideActiveKeys();
+    guideState.lastStep = absStep;
+    guideState.lastStripIdx = stripIdx;
+
+    if (stripIdx >= 0) {
+      guideState.visitedStrip.add(stripIdx);
+      var pill = document.querySelector('#guide-note-strip [data-gidx="' + stripIdx + '"]');
+      if (pill) {
+        pill.classList.add('is-visited');
+        pill.classList.add('is-current');
+      }
+    }
+
+    var kEl = guideState.keyMap.get(absStep);
+    if (kEl) kEl.classList.add('is-current');
+
+    applyGuideSpotlight(absStep, isFeature, isContrast);
+
+    var spotNoteEl = document.getElementById('guide-spot-note');
+    if (spotNoteEl) {
+      spotNoteEl.classList.remove('is-rehit');
+      void spotNoteEl.offsetWidth;
+      spotNoteEl.classList.add('is-rehit');
+    }
+
+    var subEl = document.getElementById('guide-subtitle');
+    if (subEl && subOverride) {
+      subEl.textContent = typeof subOverride === 'string' ? subOverride : (subOverride[state.lang] || subOverride.ko);
+    }
+  }
+
+  function renderGuideChapterView(keepSubtitle) {
+    var ep = getGuideEp();
+    var ch = getGuideCh();
+
+    var hudCh = document.getElementById('guide-hud-ch');
+    var hudBadge = document.getElementById('guide-hud-badge');
+    var titleEl = document.getElementById('guide-ch-title');
+    var focusEl = document.getElementById('guide-ch-focus');
+    var strip = document.getElementById('guide-note-strip');
+    var subEl = document.getElementById('guide-subtitle');
+
+    if (hudCh) hudCh.textContent = ep.code + ' · CH ' + pad2(guideState.chIndex + 1) + ' / ' + pad2(ep.chapters.length);
+    if (hudBadge) {
+      hudBadge.textContent = ch.system;
+      hudBadge.className = 'monera-guide-badge' + (ch.isMicro ? ' is-micro' : '');
+    }
+    if (titleEl) titleEl.textContent = ch.title[state.lang];
+    if (focusEl) focusEl.textContent = ch.focus[state.lang];
+
+    if (strip) {
+      strip.innerHTML = '';
+      ch.scaleSteps.forEach(function (absStep, idx) {
+        var n = NOTES[absStep % 24];
+        var oct = 4 + Math.floor(absStep / 24);
+        var totalCents = n.cents + Math.floor(absStep / 24) * 1200;
+        var isHl = ch.highlights.indexOf(absStep) !== -1;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.gidx = String(idx);
+        btn.className = 'monera-guide-pill' +
+          (isHl ? ' is-highlight' : '') +
+          (guideState.visitedStrip.has(idx) ? ' is-visited' : '') +
+          (guideState.lastStripIdx === idx ? ' is-current' : '');
+        btn.innerHTML = '<strong>' + (n.index === 0 ? n.monera + oct : n.monera) + '</strong><small>' + totalCents + '¢</small>';
+        btn.addEventListener('click', function () {
+          stopGuide(false);
+          stopNonGuidePlayback();
+          var evMatch = ch.events.find(function (ev) { return ev.type === 'note' && ev.step === absStep && ev.sub; });
+          auditionGuideNote(absStep, idx, isHl, evMatch ? evMatch.sub : ch.intro, false);
+        });
+        strip.appendChild(btn);
+      });
+    }
+
+    var scaleSet = new Set(ch.scaleSteps);
+    var hlSet = new Set(ch.highlights);
+    guideState.keyMap.forEach(function (el, absStep) {
+      el.classList.toggle('is-in-scale', scaleSet.has(absStep));
+      el.classList.toggle('is-feature', hlSet.has(absStep));
+      el.classList.toggle('is-current', guideState.lastStep === absStep);
+    });
+
+    if (!keepSubtitle && subEl) {
+      subEl.textContent = guideState.playing ? ch.intro[state.lang] : t('guide.readySub');
+    }
+
+    applyGuideSpotlight(guideState.lastStep, guideState.lastStep !== null && hlSet.has(guideState.lastStep), false);
+    updateGuideProgressVisuals();
+    updateGuidePlayBtn();
+  }
+
+  function triggerGuideEvent(ch, ev) {
+    var subElNow = document.getElementById('guide-subtitle');
+    if (ev.type === 'rest') {
+      if (subElNow && ev.sub) subElNow.textContent = ev.sub[state.lang] || ev.sub.ko;
+      return;
+    }
+    if (ev.type === 'note' || ev.type === 'echo') {
+      auditionGuideNote(ev.step, ev.stripIdx, ev.isFeature, ev.sub, ev.type === 'echo', ev.dur);
+    }
+  }
+
+  function tickGuideFrame(ts) {
+    if (!guideState.playing) return;
+    var ep = getGuideEp();
+    var dt = Math.min(80, Math.max(0, ts - guideState.lastFrameTs));
+    guideState.lastFrameTs = ts;
+    guideState.epTimeMs += dt * guideState.speed;
+
+    if (guideState.epTimeMs >= ep.totalMs) {
+      guideState.epTimeMs = ep.totalMs;
+      updateGuideProgressVisuals();
+      stopGuide(false);
+      guideState.activeEvKey = '';
+      var doneEl = document.getElementById('guide-subtitle');
+      if (doneEl) doneEl.textContent = t('guide.doneSub');
+      return;
+    }
+
+    var pos = findGuidePosition(ep, guideState.epTimeMs);
+    if (pos.chIndex !== guideState.chIndex) {
+      guideState.chIndex = pos.chIndex;
+      guideState.visitedStrip = new Set();
+      guideState.lastStep = null;
+      guideState.lastStripIdx = -1;
+      syncGuideChapterHighlight();
+      renderGuideChapterView(true);
+    }
+
+    var key = pos.chIndex + ':' + pos.evIndex;
+    if (key !== guideState.activeEvKey) {
+      guideState.activeEvKey = key;
+      guideState.evIndex = pos.evIndex;
+      triggerGuideEvent(ep.chapters[pos.chIndex], ep.chapters[pos.chIndex].events[pos.evIndex]);
+    }
+
+    updateGuideProgressVisuals();
+    guideState.rafId = requestAnimationFrame(tickGuideFrame);
+  }
+
+  function seekGuideToMs(targetMs, keepPlaying) {
+    var ep = getGuideEp();
+    var clamped = Math.max(0, Math.min(Math.max(0, ep.totalMs - 1), targetMs));
+    var pos = findGuidePosition(ep, clamped);
+    var ch = ep.chapters[pos.chIndex];
+
+    guideState.epTimeMs = clamped;
+    guideState.chIndex = pos.chIndex;
+    guideState.evIndex = pos.evIndex;
+    guideState.visitedStrip = new Set();
+    for (var i = 0; i <= pos.evIndex; i++) {
+      var prevEv = ch.events[i];
+      if (prevEv && prevEv.stripIdx >= 0) guideState.visitedStrip.add(prevEv.stripIdx);
+    }
+    guideState.lastStep = null;
+    guideState.lastStripIdx = -1;
+    guideState.activeEvKey = '';
+
+    syncGuideChapterHighlight();
+    renderGuideChapterView(true);
+
+    var ev = ch.events[pos.evIndex];
+    if (keepPlaying && guideState.playing) {
+      guideState.lastFrameTs = performance.now();
+      return;
+    }
+
+    if (ev && (ev.type === 'note' || ev.type === 'echo')) {
+      stopNonGuidePlayback();
+      preloadGrandOctaves([4, 5]);
+      auditionGuideNote(ev.step, ev.stripIdx, ev.isFeature, ev.sub || ch.intro, ev.type === 'echo', ev.dur);
+      guideState.activeEvKey = pos.chIndex + ':' + pos.evIndex;
+    } else if (ev && ev.sub) {
+      var subEl = document.getElementById('guide-subtitle');
+      if (subEl) subEl.textContent = ev.sub[state.lang] || ev.sub.ko;
+    }
+
+    updateGuideProgressVisuals();
+    if (keepPlaying && !guideState.playing) {
+      startGuide();
+    }
+  }
+
+  function startGuide() {
+    stopNonGuidePlayback();
+    var ep = getGuideEp();
+    if (guideState.epTimeMs >= ep.totalMs - 20) {
+      guideState.epTimeMs = 0;
+      guideState.chIndex = 0;
+      guideState.evIndex = 0;
+      guideState.activeEvKey = '';
+      guideState.visitedStrip = new Set();
+      guideState.lastStep = null;
+      guideState.lastStripIdx = -1;
+      syncGuideChapterHighlight();
+      renderGuideChapterView(true);
+    }
+    preloadGrandOctaves([4, 5]);
+    guideState.playing = true;
+    guideState.lastFrameTs = performance.now();
+    updateGuidePlayBtn();
+    tickGuideFrame(guideState.lastFrameTs);
+  }
+
+  function toggleGuidePlay() {
+    if (guideState.playing) stopGuide(false);
+    else startGuide();
+  }
+
+  function selectGuideEpisode(epIdx, autoPlay) {
+    stopGuide(true);
+    guideState.epIndex = Math.max(0, Math.min(GUIDE_EPISODES.length - 1, epIdx));
+    guideState.chIndex = 0;
+    guideState.evIndex = 0;
+    guideState.epTimeMs = 0;
+    guideState.activeEvKey = '';
+    guideState.visitedStrip = new Set();
+    guideState.lastStep = null;
+    guideState.lastStripIdx = -1;
+    renderGuideEpisodes();
+    renderGuideChapters();
+    renderGuideTimeline();
+    renderGuideChapterView(false);
+    if (autoPlay) startGuide();
+  }
+
+  function selectGuideChapter(chIdx, autoPlay) {
+    var ep = getGuideEp();
+    stopGuide(true);
+    guideState.chIndex = Math.max(0, Math.min(ep.chapters.length - 1, chIdx));
+    guideState.evIndex = 0;
+    guideState.epTimeMs = ep.chapters[guideState.chIndex].startMs;
+    guideState.activeEvKey = '';
+    guideState.visitedStrip = new Set();
+    guideState.lastStep = null;
+    guideState.lastStripIdx = -1;
+    syncGuideChapterHighlight();
+    renderGuideChapterView(false);
+    updateGuideProgressVisuals();
+    if (autoPlay) startGuide();
+  }
+
+  function stepGuideChapter(delta) {
+    var ep = getGuideEp();
+    var next = (guideState.chIndex + delta + ep.chapters.length) % ep.chapters.length;
+    selectGuideChapter(next, guideState.playing);
   }
 
   /* --------------------------------------------------------------------------
@@ -1103,6 +2145,10 @@
     var hintBtn = document.getElementById('monera-hint-toggle');
     if (hintBtn) hintBtn.textContent = t(state.showHints ? 'kb.hintToggleOn' : 'kb.hintToggleOff');
 
+    renderGuideEpisodes();
+    renderGuideChapters();
+    renderGuideTimeline();
+    renderGuideChapterView(false);
     renderKeyboard(true);
     renderRefTable();
     renderPresets();
@@ -1111,15 +2157,29 @@
 
   function init() {
     renderHeroStrip();
+    renderGuideMiniKb();
     renderMastery();
     updateTrainerStats();
     applyLang(state.lang);
     renderMmlTokens(parseTextScore(document.getElementById('monera-mml-input').value).items);
     newQuestion(false);
-    preloadGrandOctaves([4]);
+    preloadGrandOctaves([4, 5]);
 
     document.getElementById('lang-toggle').addEventListener('click', function () {
       applyLang(state.lang === 'ko' ? 'en' : 'ko');
+    });
+
+    document.getElementById('guide-play').addEventListener('click', toggleGuidePlay);
+    document.getElementById('guide-prev').addEventListener('click', function () { stepGuideChapter(-1); });
+    document.getElementById('guide-next').addEventListener('click', function () { stepGuideChapter(1); });
+    document.getElementById('guide-restart').addEventListener('click', function () { selectGuideChapter(0, true); });
+    document.querySelectorAll('[data-guide-speed]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        guideState.speed = Number(btn.dataset.guideSpeed) || 1;
+        document.querySelectorAll('[data-guide-speed]').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+      });
     });
 
     document.getElementById('monera-oct-down').addEventListener('click', function () {

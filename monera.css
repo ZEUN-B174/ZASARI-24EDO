@@ -218,6 +218,615 @@
   background: var(--paper-alt);
 }
 
+/* Interactive Guide Player */
+.monera-guide-section {
+  border-bottom: 1px solid var(--ink);
+}
+
+.monera-guide-eps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.monera-guide-ep-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 100ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.monera-guide-ep-btn:hover {
+  background: var(--paper);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.monera-guide-ep-btn.is-active {
+  background: var(--ink);
+  color: var(--halo);
+  box-shadow: 4px 4px 0 var(--vermilion);
+}
+
+.monera-guide-ep-btn.is-active:hover {
+  background: var(--ink);
+  color: var(--halo);
+  box-shadow: 5px 5px 0 var(--vermilion);
+}
+
+.monera-guide-ep-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+
+.monera-guide-ep-btn strong {
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.monera-guide-ep-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.72;
+}
+
+.monera-guide-player {
+  border: 1.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  background: var(--stage-surface);
+  overflow: hidden;
+}
+
+.monera-guide-screen {
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.monera-guide-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.monera-guide-hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.monera-guide-hud-ch {
+  color: var(--stage-muted);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.monera-guide-badge {
+  padding: 2px 7px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.monera-guide-badge.is-micro {
+  background: var(--vermilion);
+  color: var(--white);
+  border-color: var(--vermilion);
+}
+
+.monera-guide-hud-pitch {
+  color: var(--halo);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.monera-guide-headline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(var(--paper-rgb), 0.16);
+}
+
+.monera-guide-headline h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.monera-guide-focus {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--halo);
+}
+
+.monera-guide-stage {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.monera-guide-spotlight {
+  background: var(--stage-abyss);
+  border: 1px solid rgba(var(--paper-rgb), 0.22);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.monera-guide-spotlight.is-hit {
+  border-color: var(--halo);
+  box-shadow: inset 0 0 0 1px rgba(var(--halo-rgb), 0.35);
+}
+
+.monera-guide-spotlight.is-hit-micro {
+  border-color: var(--vermilion);
+  box-shadow: inset 0 0 0 1px rgba(var(--vermilion-rgb), 0.45);
+}
+
+.monera-guide-callout {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--stage-muted);
+  min-height: 1em;
+}
+
+.monera-guide-spotlight.is-hit .monera-guide-callout {
+  color: var(--halo);
+}
+
+.monera-guide-spotlight.is-hit-micro .monera-guide-callout {
+  color: #ffb8b3;
+}
+
+.monera-guide-spot-note {
+  font-family: var(--font-mono);
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--white);
+}
+
+@keyframes guideSpotHit {
+  0% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.monera-guide-spot-note.is-rehit {
+  animation: guideSpotHit 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.monera-guide-spotlight.is-hit .monera-guide-spot-note {
+  color: var(--halo);
+}
+
+.monera-guide-spotlight.is-hit-micro .monera-guide-spot-note {
+  color: var(--vermilion);
+}
+
+.monera-guide-spot-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--stage-muted);
+}
+
+.monera-guide-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 8px;
+  background: var(--stage-void);
+  border: 1px solid rgba(var(--paper-rgb), 0.16);
+  padding: 12px;
+}
+
+.monera-guide-pill {
+  position: relative;
+  min-width: 68px;
+  padding: 8px 10px;
+  border: 1.5px solid rgba(var(--paper-rgb), 0.28);
+  background: var(--stage-surface);
+  color: var(--stage-ink);
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease;
+}
+
+.monera-guide-pill strong {
+  font-size: 0.92rem;
+  line-height: 1.1;
+}
+
+.monera-guide-pill small {
+  font-size: 0.62rem;
+  opacity: 0.72;
+  line-height: 1;
+}
+
+.monera-guide-pill:hover {
+  border-color: var(--halo);
+}
+
+.monera-guide-pill.is-visited {
+  border-color: rgba(var(--paper-rgb), 0.56);
+  background: #272024;
+}
+
+.monera-guide-pill.is-highlight {
+  border-color: var(--vermilion);
+}
+
+.monera-guide-pill.is-highlight::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+.monera-guide-pill.is-current {
+  background: var(--halo) !important;
+  color: var(--ink) !important;
+  border-color: var(--halo) !important;
+  transform: translateY(-2px);
+}
+
+.monera-guide-pill.is-current::after {
+  background: var(--ink);
+}
+
+/* Guide 1-Octave Mini Keyboard */
+.monera-guide-kb {
+  background: var(--stage-void);
+  border: 1px solid rgba(var(--paper-rgb), 0.2);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 640px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.monera-guide-kb-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.monera-guide-kb-badge {
+  width: 52px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  border: 1px solid var(--ink);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.monera-guide-kb-badge.is-upper {
+  background: var(--vermilion);
+  color: var(--white);
+}
+
+.monera-guide-kb-badge.is-lower {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.monera-guide-kb-keys {
+  position: relative;
+  flex: 1;
+}
+
+.monera-guide-kb-keys.is-upper {
+  height: 72px;
+  margin-left: 8px;
+}
+
+.monera-guide-kb-keys.is-lower {
+  height: 78px;
+  margin-right: 8px;
+}
+
+.monera-gpk {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 1px 5px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  user-select: none;
+  transition: background-color 130ms ease, transform 90ms ease;
+}
+
+.monera-gpk-sym {
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.monera-gpk-u-white {
+  height: 72px;
+  background: #f5e2df;
+  border: 1.5px solid #7d2520;
+  color: #380e0c;
+  z-index: 1;
+}
+
+.monera-gpk-u-black {
+  height: 44px;
+  background: var(--vermilion-deep);
+  border: 1.5px solid var(--ink);
+  color: var(--white);
+  z-index: 3;
+  padding: 0 0 3px;
+}
+
+.monera-gpk-u-black .monera-gpk-sym {
+  font-size: 0.56rem;
+  transform: scale(0.88);
+  transform-origin: center bottom;
+}
+
+.monera-gpk-l-white {
+  height: 78px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  z-index: 1;
+}
+
+.monera-gpk-l-black {
+  height: 48px;
+  background: var(--ink);
+  border: 1.5px solid var(--stage-void);
+  color: var(--paper);
+  z-index: 3;
+  padding: 0 0 3px;
+}
+
+.monera-gpk-l-black .monera-gpk-sym {
+  font-size: 0.56rem;
+  transform: scale(0.88);
+  transform-origin: center bottom;
+}
+
+.monera-gpk.is-in-scale::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(var(--ink-rgb), 0.45);
+}
+
+.monera-gpk-u-black.is-in-scale::before,
+.monera-gpk-l-black.is-in-scale::before {
+  background: rgba(var(--paper-rgb), 0.72);
+}
+
+.monera-gpk.is-feature::before {
+  width: 7px;
+  height: 7px;
+  background: var(--vermilion);
+  box-shadow: 0 0 0 1.5px var(--white);
+}
+
+.monera-gpk.is-current {
+  background: var(--halo) !important;
+  color: var(--ink) !important;
+  border-color: var(--ink) !important;
+  transform: translateY(2px);
+}
+
+.monera-gpk.is-current::before {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.monera-guide-subtitle {
+  background: var(--stage-abyss);
+  border: 1px solid rgba(var(--paper-rgb), 0.14);
+  border-left: 4px solid var(--vermilion);
+  padding: 11px 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.monera-guide-sub-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--halo);
+  flex-shrink: 0;
+}
+
+.monera-guide-subtitle p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--stage-ink);
+}
+
+.monera-guide-timeline {
+  background: var(--stage-void);
+  padding: 8px 16px;
+  border-top: 1px solid rgba(var(--paper-rgb), 0.14);
+}
+
+.monera-guide-segs {
+  display: flex;
+  gap: 5px;
+}
+
+.monera-guide-seg {
+  flex: 1;
+  height: 12px;
+  padding: 0;
+  border: 1px solid rgba(var(--paper-rgb), 0.25);
+  border-radius: 1px;
+  background: var(--stage-surface);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.monera-guide-seg:hover {
+  border-color: var(--halo);
+  transform: scaleY(1.22);
+}
+
+.monera-guide-seg.is-active {
+  border-color: var(--halo);
+}
+
+.monera-guide-seg-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  background: var(--vermilion);
+}
+
+.monera-guide-seg.is-done .monera-guide-seg-fill {
+  background: var(--halo);
+}
+
+.monera-guide-controls {
+  background: var(--stage-abyss);
+  border-top: 1px solid rgba(var(--paper-rgb), 0.16);
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.monera-guide-transport,
+.monera-guide-meta-ctrl,
+.monera-guide-speeds {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.monera-guide-counter {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--stage-muted);
+  min-width: 86px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.monera-guide-chapters {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
+}
+
+.monera-guide-ch-btn {
+  text-align: left;
+  padding: 9px 11px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 90ms ease, background-color 110ms ease, box-shadow 110ms ease;
+}
+
+.monera-guide-ch-btn:hover {
+  background: var(--paper);
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.monera-guide-ch-btn.is-active {
+  background: var(--ink);
+  color: var(--halo);
+  box-shadow: 3px 3px 0 var(--vermilion);
+}
+
+.monera-guide-ch-btn.is-active:hover {
+  background: var(--ink);
+  color: var(--halo);
+}
+
+.monera-guide-ch-btn span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  opacity: 0.76;
+}
+
+.monera-guide-ch-btn strong {
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
 /* Matte Black Sound Keyboard Stage */
 .monera-stage-section {
   background: var(--stage-bg);
@@ -1158,9 +1767,38 @@
   }
 }
 
+@media (max-width: 760px) {
+  .monera-guide-stage {
+    grid-template-columns: 1fr;
+  }
+  .monera-guide-eps {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .mobile-back-link {
     display: inline-flex;
+  }
+  .monera-guide-screen {
+    padding: 14px;
+  }
+  .monera-guide-kb-badge {
+    width: 44px;
+    font-size: 0.54rem;
+  }
+  .monera-guide-kb-keys.is-upper {
+    margin-left: 5px;
+  }
+  .monera-guide-kb-keys.is-lower {
+    margin-right: 5px;
+  }
+  .monera-guide-subtitle {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .monera-guide-controls {
+    padding: 10px 12px;
   }
   .monera-principle-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

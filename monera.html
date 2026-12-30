@@ -32,6 +32,7 @@
 
       <nav class="masthead-nav" aria-label="Primary Navigation">
         <a href="#concept" class="nav-link" data-i18n="nav.concept">CONCEPT</a>
+        <a href="#guide" class="nav-link" data-i18n="nav.guide">GUIDE</a>
         <a href="#keyboard" class="nav-link" data-i18n="nav.keyboard">KEYBOARD</a>
         <a href="#presets" class="nav-link" data-i18n="nav.presets">CHORDS &amp; SCALES</a>
         <a href="#trainer" class="nav-link" data-i18n="nav.trainer">TRAINER</a>
@@ -153,13 +154,86 @@
       </div>
     </section>
 
-    <!-- Section 2: Matte Black Interactive Sound Keyboard & Reference Table -->
+    <!-- Section 2: Interactive Guide Player -->
+    <section class="section monera-guide-section" id="guide">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <div class="kicker-mono">02 // INTERACTIVE GUIDE</div>
+            <h2 class="section-heading" data-i18n="guide.title">인터랙티브 선법 · 음 가이드</h2>
+          </div>
+          <span class="stamp stamp--halo">NO TTS · LIVE 24-EDO AUDIO</span>
+        </div>
+
+        <div id="guide-ep-tabs" class="monera-guide-eps" role="tablist" aria-label="Guide episodes"></div>
+
+        <div class="monera-guide-player">
+          <div class="monera-guide-screen">
+            <div class="monera-guide-hud">
+              <div class="monera-guide-hud-left">
+                <span id="guide-hud-ch" class="monera-guide-hud-ch">EP.01 · CH 01 / 03</span>
+                <span id="guide-hud-badge" class="monera-guide-badge">12-EDO</span>
+              </div>
+              <span id="guide-hud-pitch" class="monera-guide-hud-pitch">READY</span>
+            </div>
+
+            <div class="monera-guide-headline">
+              <h3 id="guide-ch-title"></h3>
+              <span id="guide-ch-focus" class="monera-guide-focus"></span>
+            </div>
+
+            <div class="monera-guide-stage">
+              <div class="monera-guide-spotlight" id="guide-spotlight">
+                <div id="guide-spot-callout" class="monera-guide-callout"></div>
+                <div id="guide-spot-note" class="monera-guide-spot-note">mo4</div>
+                <div id="guide-spot-meta" class="monera-guide-spot-meta">C4 · 0¢ · 261.6 Hz</div>
+              </div>
+              <div id="guide-note-strip" class="monera-guide-strip" role="group" aria-label="Chapter notes"></div>
+            </div>
+
+            <div id="guide-mini-kb" class="monera-guide-kb" aria-label="Guide 24-EDO mini keyboard"></div>
+
+            <div class="monera-guide-subtitle" aria-live="polite">
+              <span class="monera-guide-sub-tag" data-i18n="guide.subTag">GUIDE</span>
+              <p id="guide-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="monera-guide-timeline">
+            <div id="guide-timeline-segs" class="monera-guide-segs"></div>
+          </div>
+
+          <div class="monera-guide-controls">
+            <div class="monera-guide-transport">
+              <button type="button" id="guide-prev" class="monera-stage-btn" aria-label="Previous chapter">◀</button>
+              <button type="button" id="guide-play" class="monera-stage-btn monera-stage-btn--vermilion" data-i18n="guide.play">▶ 재생</button>
+              <button type="button" id="guide-next" class="monera-stage-btn" aria-label="Next chapter">▶</button>
+              <button type="button" id="guide-restart" class="monera-stage-btn" aria-label="Restart episode">↺</button>
+            </div>
+
+            <div class="monera-guide-meta-ctrl">
+              <div class="monera-guide-speeds" role="group" aria-label="Playback speed">
+                <button type="button" class="monera-stage-btn" data-guide-speed="0.5">0.5×</button>
+                <button type="button" class="monera-stage-btn" data-guide-speed="0.75">0.75×</button>
+                <button type="button" class="monera-stage-btn is-active" data-guide-speed="1">1×</button>
+                <button type="button" class="monera-stage-btn" data-guide-speed="1.25">1.25×</button>
+              </div>
+              <span id="guide-counter" class="monera-guide-counter">01 / 03</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="guide-chapter-list" class="monera-guide-chapters"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Matte Black Interactive Sound Keyboard & Reference Table -->
     <section class="section monera-stage-section" id="keyboard">
       <div class="container">
         <div class="stage-topbar">
           <div class="stage-side-label">
             <span class="side-dot" aria-hidden="true"></span>
-            <span data-i18n="kb.kicker">02 // 24-EDO SOUND KEYBOARD &amp; MAP</span>
+            <span data-i18n="kb.kicker">03 // 24-EDO SOUND KEYBOARD &amp; MAP</span>
           </div>
           <div class="stage-status" id="monera-audio-status" aria-live="polite">READY</div>
         </div>
@@ -247,12 +321,12 @@
       </div>
     </section>
 
-    <!-- Section 3: Practical Chords, Scales & Text Score Player -->
+    <!-- Section 4: Practical Chords, Scales & Text Score Player -->
     <section class="section monera-presets-section" id="presets">
       <div class="container">
         <div class="section-bar">
           <div>
-            <div class="kicker-mono">03 // CHORDS, SCALES &amp; TEXT SCORE</div>
+            <div class="kicker-mono">04 // CHORDS, SCALES &amp; TEXT SCORE</div>
             <h2 class="section-heading" data-i18n="presets.title">실전 화음 · 스케일 &amp; 텍스트 악보</h2>
           </div>
           <button type="button" id="monera-preset-stop" class="btn btn-ink-outline monera-btn-sm" hidden data-i18n="presets.stop">■ 정지</button>
@@ -298,7 +372,7 @@
               type="text"
               id="monera-mml-input"
               class="monera-mml-input"
-              value="mo4 ne#4 pi4 ta4 jen4 vo#4 di4 mo5"
+              value="mo4 ne4 pi4 ta4 jen4 vo#4 di4 mo5"
               aria-label="Monera text score input"
               spellcheck="false"
             >
@@ -310,12 +384,12 @@
       </div>
     </section>
 
-    <!-- Section 4: Memorization & Ear Trainer -->
+    <!-- Section 5: Memorization & Ear Trainer -->
     <section class="section monera-trainer-section" id="trainer">
       <div class="container">
         <div class="section-bar">
           <div>
-            <div class="kicker-mono">04 // INTERACTIVE PRACTICE</div>
+            <div class="kicker-mono">05 // INTERACTIVE PRACTICE</div>
             <h2 class="section-heading" data-i18n="trainer.title">모네라(Monera) 암기 &amp; 청음 트레이너</h2>
           </div>
           <div class="monera-trainer-stats">
