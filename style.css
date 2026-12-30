@@ -176,6 +176,10 @@ button {
   color: var(--vermilion-deep);
 }
 
+.nav-link--accent {
+  color: var(--vermilion-deep);
+}
+
 .lang-toggle {
   display: inline-flex;
   align-items: center;
@@ -1759,6 +1763,80 @@ button {
 .footer-top {
   color: var(--ink);
   font-weight: 700;
+}
+
+/* mo–za 24-EDO Promo Banner */
+.moza-promo-section {
+  padding-block: 40px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper-alt);
+}
+
+.moza-promo-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 26px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.moza-promo-copy {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moza-promo-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.moza-promo-desc {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  max-width: 60ch;
+}
+
+.moza-promo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.moza-promo-strip span {
+  padding: 3px 7px;
+  border: 1px solid var(--ink);
+  background: var(--paper-alt);
+}
+
+.moza-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .moza-promo-card {
+    padding: 18px 16px;
+  }
+  .moza-promo-actions,
+  .moza-promo-actions .btn {
+    width: 100%;
+  }
 }
 
 /* Toast */
