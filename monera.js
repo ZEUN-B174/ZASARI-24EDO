@@ -47,12 +47,12 @@
     { index: 11, monera: 'ta#',  base: 'ta',  abbr: 'T#', alt: "T'", std: 'F+¼', legacy: 'F‡',  kr: '파 +¼',        cents: 550,  isMicro: true  },
     { index: 12, monera: 'lo',   base: 'lo',  abbr: 'L',  alt: "L",  std: 'F#',  legacy: 'F#',  kr: '파# / 솔b',    cents: 600,  isMicro: false },
     { index: 13, monera: 'lo#',  base: 'lo',  abbr: 'L#', alt: "L'", std: 'F+¾', legacy: 'F#‡', kr: '파 +¾',        cents: 650,  isMicro: true  },
-    { index: 14, monera: 'jen',  base: 'jen', abbr: 'J',  alt: "J",  std: 'G',   legacy: 'G',   kr: '솔',           cents: 700,  isMicro: false },
-    { index: 15, monera: 'jen#', base: 'jen', abbr: 'J#', alt: "J'", std: 'G+¼', legacy: 'G‡',  kr: '솔 +¼',        cents: 750,  isMicro: true  },
+    { index: 14, monera: 'ju',   base: 'ju',  abbr: 'J',  alt: "J",  std: 'G',   legacy: 'G',   kr: '솔',           cents: 700,  isMicro: false },
+    { index: 15, monera: 'ju#',  base: 'ju',  abbr: 'J#', alt: "J'", std: 'G+¼', legacy: 'G‡',  kr: '솔 +¼',        cents: 750,  isMicro: true  },
     { index: 16, monera: 'vo',   base: 'vo',  abbr: 'V',  alt: "V",  std: 'G#',  legacy: 'G#',  kr: '솔# / 라b',    cents: 800,  isMicro: false },
     { index: 17, monera: 'vo#',  base: 'vo',  abbr: 'V#', alt: "V'", std: 'G+¾', legacy: 'G#‡', kr: '솔 +¾',        cents: 850,  isMicro: true  },
-    { index: 18, monera: 'bel',  base: 'bel', abbr: 'B',  alt: "B",  std: 'A',   legacy: 'A',   kr: '라',           cents: 900,  isMicro: false },
-    { index: 19, monera: 'bel#', base: 'bel', abbr: 'B#', alt: "B'", std: 'A+¼', legacy: 'A‡',  kr: '라 +¼',        cents: 950,  isMicro: true  },
+    { index: 18, monera: 'ka',   base: 'ka',  abbr: 'K',  alt: "K",  std: 'A',   legacy: 'A',   kr: '라',           cents: 900,  isMicro: false },
+    { index: 19, monera: 'ka#',  base: 'ka',  abbr: 'K#', alt: "K'", std: 'A+¼', legacy: 'A‡',  kr: '라 +¼',        cents: 950,  isMicro: true  },
     { index: 20, monera: 'di',   base: 'di',  abbr: 'D',  alt: "D",  std: 'A#',  legacy: 'A#',  kr: '라# / 시b',    cents: 1000, isMicro: false },
     { index: 21, monera: 'di#',  base: 'di',  abbr: 'D#', alt: "D'", std: 'A+¾', legacy: 'A#‡', kr: '라 +¾',        cents: 1050, isMicro: true  },
     { index: 22, monera: 'ze',   base: 'ze',  abbr: 'Z',  alt: "Z",  std: 'B',   legacy: 'B',   kr: '시',           cents: 1100, isMicro: false },
@@ -76,9 +76,9 @@
   ];
 
   var MML_EXAMPLES = {
-    hijaz: 'mo4 ne4 pi4 ta4 jen4 vo#4 di4 mo5 - ta4 pi4 ne4 mo4',
-    rast: 'mo4 ra4 fe#4 ta4 jen4 bel4 di#4 mo5 - di#4 jen4 fe#4 mo4',
-    neutral: 'mo4 fe#4 jen4 mo5 - fe#4 jen4 mo4 - pi4 ta#4 jen4 di4'
+    hijaz: 'mo4 ne4 pi4 ta4 ju4 vo#4 di4 mo5 - ta4 pi4 ne4 mo4',
+    rast: 'mo4 ra4 fe#4 ta4 ju4 ka4 di#4 mo5 - di#4 ju4 fe#4 mo4',
+    neutral: 'mo4 fe#4 ju4 mo5 - fe#4 ju4 mo4 - pi4 ta#4 ju4 di4'
   };
 
   /* --------------------------------------------------------------------------
@@ -234,9 +234,9 @@
             8:  { ko: 'pi4 (E4 · 미 · 400¢) — 초성 p', en: 'pi4 (E4 · Mi · 400¢) — initial p' },
             10: { ko: 'ta4 (F4 · 파 · 500¢) — 초성 t', en: 'ta4 (F4 · Fa · 500¢) — initial t' },
             12: { ko: 'lo4 (F#4 · 파# · 600¢) — 초성 l', en: 'lo4 (F#4 · 600¢) — initial l' },
-            14: { ko: 'jen4 (G4 · 솔 · 700¢) — 초성 j (완전5도)', en: 'jen4 (G4 · Sol · 700¢) — initial j (P5)' },
+            14: { ko: 'ju4 (G4 · 솔 · 700¢) — 초성 j (완전5도)', en: 'ju4 (G4 · Sol · 700¢) — initial j (P5)' },
             16: { ko: 'vo4 (G#4 · 솔# · 800¢) — 초성 v', en: 'vo4 (G#4 · 800¢) — initial v' },
-            18: { ko: 'bel4 (A4 · 라 · 900¢) — 초성 b (440 Hz)', en: 'bel4 (A4 · La · 900¢) — initial b (440 Hz)' },
+            18: { ko: 'ka4 (A4 · 라 · 900¢) — 초성 k (440 Hz)', en: 'ka4 (A4 · La · 900¢) — initial k (440 Hz)' },
             20: { ko: 'di4 (A#4 · 라# · 1000¢) — 초성 d', en: 'di4 (A#4 · 1000¢) — initial d' },
             22: { ko: 'ze4 (B4 · 시 · 1100¢) — 초성 z', en: 'ze4 (B4 · Ti · 1100¢) — initial z' },
             24: { ko: 'mo5 (C5 · 높은 도 · 1200¢) — 한 옥타브 위', en: 'mo5 (C5 · 1200¢) — one octave up' }
@@ -247,7 +247,7 @@
           system: '12-EDO',
           calloutType: 'anchor',
           title: { ko: '흰건반 7음 — 도레미파를 Monera로', en: '7 White Keys in Monera' },
-          focus: { ko: 'mo · ra · pi · ta · jen · bel · ze', en: 'mo · ra · pi · ta · jen · bel · ze' },
+          focus: { ko: 'mo · ra · pi · ta · ju · ka · ze', en: 'mo · ra · pi · ta · ju · ka · ze' },
           steps: [0, 4, 8, 10, 14, 18, 22, 24],
           highlights: [0, 8, 14, 22],
           noteMs: 1400,
@@ -264,8 +264,8 @@
             4:  { ko: '레 = ra4 (D4 · 200¢) — 장2도', en: 'Re = ra4 (D4 · 200¢) — Major 2nd' },
             8:  { ko: '미 = pi4 (E4 · 400¢) — 장3도', en: 'Mi = pi4 (E4 · 400¢) — Major 3rd' },
             10: { ko: '파 = ta4 (F4 · 500¢) — 완전4도', en: 'Fa = ta4 (F4 · 500¢) — Perfect 4th' },
-            14: { ko: '솔 = jen4 (G4 · 700¢) — 완전5도', en: 'Sol = jen4 (G4 · 700¢) — Perfect 5th' },
-            18: { ko: '라 = bel4 (A4 · 900¢) — 장6도 (440 Hz)', en: 'La = bel4 (A4 · 900¢) — Major 6th (440 Hz)' },
+            14: { ko: '솔 = ju4 (G4 · 700¢) — 완전5도', en: 'Sol = ju4 (G4 · 700¢) — Perfect 5th' },
+            18: { ko: '라 = ka4 (A4 · 900¢) — 장6도 (440 Hz)', en: 'La = ka4 (A4 · 900¢) — Major 6th (440 Hz)' },
             22: { ko: '시 = ze4 (B4 · 1100¢) — 장7도 (이끈음)', en: 'Ti = ze4 (B4 · 1100¢) — Major 7th' },
             24: { ko: '도 = mo5 (C5 · 1200¢) — 옥타브', en: 'Do = mo5 (C5 · 1200¢) — Octave' }
           }
@@ -342,15 +342,15 @@
           id: 'mode-dorian',
           system: '12-EDO',
           title: { ko: '도리안 (Dorian)', en: 'Dorian' },
-          focus: { ko: '특징음: bel (♮6 · 900¢)', en: 'Focus: bel (♮6 · 900¢)' },
+          focus: { ko: '특징음: ka (♮6 · 900¢)', en: 'Focus: ka (♮6 · 900¢)' },
           steps: [0, 4, 6, 10, 14, 18, 20, 24],
           highlights: [18],
-          intro: { ko: '단3도(fe)인데 6도(bel)가 열려 있어 세련되고 쓸쓸한 분위기.', en: 'Minor 3rd (fe) paired with a bright major 6th (bel).' },
+          intro: { ko: '단3도(fe)인데 6도(ka)가 열려 있어 세련되고 쓸쓸한 분위기.', en: 'Minor 3rd (fe) paired with a bright major 6th (ka).' },
           noteSubs: {
-            18: { ko: 'bel4 (900¢) — 에올리안(♭6)과 구별되는 도리안의 유일한 특징음(장6도).', en: 'bel4 (900¢) — Dorian’s single characteristic major 6th.' }
+            18: { ko: 'ka4 (900¢) — 에올리안(♭6)과 구별되는 도리안의 유일한 특징음(장6도).', en: 'ka4 (900¢) — Dorian’s single characteristic major 6th.' }
           },
           echo: [0, 6, 18, 20, 24],
-          echoSub: { ko: '특징음 확인: 단조 안에서 열리는 장6도 bel4.', en: 'Recap: signature raised 6th bel4.' }
+          echoSub: { ko: '특징음 확인: 단조 안에서 열리는 장6도 ka4.', en: 'Recap: signature raised 6th ka4.' }
         }),
         makeScaleChapter({
           id: 'mode-phrygian',
@@ -378,7 +378,7 @@
             12: { ko: 'lo4 (600¢) — 리디안의 증4도.', en: 'lo4 (600¢) — Characteristic augmented 4th.' }
           },
           echo: [0, 8, 12, 14],
-          echoSub: { ko: '특징음 확인: 증4도 lo4 → 완전5도 jen4 해결.', en: 'Recap: #4 lo4 resolving into P5 jen4.' }
+          echoSub: { ko: '특징음 확인: 증4도 lo4 → 완전5도 ju4 해결.', en: 'Recap: #4 lo4 resolving into P5 ju4.' }
         }),
         makeScaleChapter({
           id: 'mode-mixolydian',
@@ -403,7 +403,7 @@
           highlights: [16],
           intro: { ko: '표준 자연 단음계. fe·vo·di 세 음이 차분한 단조 색깔을 만듭니다.', en: 'Natural minor — fe, vo, and di shape its calm minor color.' },
           noteSubs: {
-            16: { ko: 'vo4 (800¢) — 도리안(♮6)과 구별되는 에올리안의 특징음(단6도).', en: 'vo4 (800¢) — Signature minor 6th (unlike Dorian bel).' }
+            16: { ko: 'vo4 (800¢) — 도리안(♮6)과 구별되는 에올리안의 특징음(단6도).', en: 'vo4 (800¢) — Signature minor 6th (unlike Dorian ka).' }
           },
           echo: [0, 6, 14, 16, 20, 24],
           echoSub: { ko: '특징음 확인: 차분한 단조 색채를 결정짓는 단6도 vo4.', en: 'Recap: signature minor 6th vo4.' }
@@ -586,7 +586,7 @@
       'p1.title': '이명동음 최소화',
       'p1.desc': '12개 기본음이 독립되어 있어 모든 24음이 최대 1개의 보조표(#)만으로 표기됩니다.',
       'p2.title': '12개 고유 초성',
-      'p2.desc': '모든 기본음이 m, n, r, f, p, t, l, j, v, b, d, z 서로 다른 알파벳으로 시작해 1글자 약어 충돌이 없습니다.',
+      'p2.desc': '모든 기본음이 m, n, r, f, p, t, l, j, v, k, d, z 서로 다른 알파벳으로 시작해 1글자 약어 충돌이 없습니다.',
       'p3.title': '인접 모음 분리',
       'p3.desc': '옥타브 경계(ze → mo)를 포함해 연속된 음끼리 모음이 겹치지 않아 발음하기 편합니다.',
       'p4.title': '단일 보조표 # (+50¢)',
@@ -596,7 +596,7 @@
       'rule1.desc': '항상 음이름 + 보조표 + 옥타브 숫자 순서를 따릅니다.',
       'rule2.kicker': 'RULE B // SHORTHAND',
       'rule2.title': '1글자 약어 주의점',
-      'rule2.desc': "전체 음절(fe#, bel#, di#)은 기존 12-EDO와 완전히 분리되지만, 1글자 약어(F#, B#, D#)는 기존 샵과 모양이 겹칠 수 있습니다. 약어 위주 환경에서는 ' 또는 ^로 대체할 수 있습니다.",
+      'rule2.desc': "전체 음절(fe#, di#)은 기존 12-EDO와 완전히 분리되지만, 1글자 약어(F#, D#)는 기존 샵과 모양이 겹칠 수 있습니다. 약어 위주 환경에서는 ' 또는 ^로 대체할 수 있습니다.",
       'kb.kicker': '03 // 24-EDO SOUND KEYBOARD & MAP',
       'kb.timbre': '음색',
       'kb.hintToggleOn': '12-EDO 힌트: ON',
@@ -631,7 +631,7 @@
       'mml.desc': "공백이나 쉼표로 음을 입력하세요. 전체 음절(mo4, ne#4, di#3)과 1글자 약어(M4, N'4, F^4), 쉼표(-)를 모두 지원합니다.",
       'mml.play': '▶ 재생',
       'mml.stop': '■ 정지',
-      'mml.empty': '재생할 음을 먼저 입력하세요. (예: mo4 fe#4 jen4)',
+      'mml.empty': '재생할 음을 먼저 입력하세요. (예: mo4 fe#4 ju4)',
       'mml.badToken': '알 수 없는 토큰이 있어 건너뜁니다: ',
       'trainer.title': '모네라(Monera) 암기 & 청음 트레이너',
       'trainer.modeToMonera': '12-EDO → Monera',
@@ -692,7 +692,7 @@
       'p1.title': 'Minimal Enharmonics',
       'p1.desc': 'With 12 independent base names, every one of the 24 pitches needs at most a single accidental (#).',
       'p2.title': '12 Unique Initials',
-      'p2.desc': 'Every base starts with a distinct letter (m, n, r, f, p, t, l, j, v, b, d, z) for collision-free 1-letter shorthand.',
+      'p2.desc': 'Every base starts with a distinct letter (m, n, r, f, p, t, l, j, v, k, d, z) for collision-free 1-letter shorthand.',
       'p3.title': 'Adjacent Vowel Separation',
       'p3.desc': 'No adjacent semitones share the same vowel — including the octave wrap from ze to mo — keeping it easy to pronounce.',
       'p4.title': 'Single Accidental # (+50¢)',
@@ -702,7 +702,7 @@
       'rule1.desc': 'Always write syllable + accidental + octave number.',
       'rule2.kicker': 'RULE B // SHORTHAND',
       'rule2.title': '1-Letter Shorthand Note',
-      'rule2.desc': "Full syllables (fe#, bel#, di#) never collide with 12-EDO. In shorthand-heavy text, F#, B#, D# may visually echo standard sharps, so ' or ^ can replace #.",
+      'rule2.desc': "Full syllables (fe#, di#) never collide with 12-EDO. In shorthand-heavy text, F#, D# may visually echo standard sharps, so ' or ^ can replace #.",
       'kb.kicker': '03 // 24-EDO SOUND KEYBOARD & MAP',
       'kb.timbre': 'Timbre',
       'kb.hintToggleOn': '12-EDO Hint: ON',
@@ -737,7 +737,7 @@
       'mml.desc': "Enter notes separated by spaces or commas. Supports full syllables (mo4, ne#4, di#3), shorthand (M4, N'4, F^4), and rests (-).",
       'mml.play': '▶ Play',
       'mml.stop': '■ Stop',
-      'mml.empty': 'Enter at least one note first (e.g. mo4 fe#4 jen4).',
+      'mml.empty': 'Enter at least one note first (e.g. mo4 fe#4 ju4).',
       'mml.badToken': 'Skipped unrecognized token(s): ',
       'trainer.title': 'Monera Memory & Ear Trainer',
       'trainer.modeToMonera': '12-EDO → Monera',
@@ -787,8 +787,8 @@
     if (tok === '-' || tok === '_' || tok === '~') return { rest: true, raw: tok };
 
     var lower = tok.toLowerCase();
-    // Try full syllable match first (e.g. mo4, ta#4, bel#3, jen', mo^5)
-    var mFull = lower.match(/^(jen|bel|mo|ne|pi|ta|vo|di|lo|fe|ra|ze)([#'^]?)(\d?)$/);
+    // Try full syllable match first (e.g. mo4, ta#4, ka#3, ju', mo^5)
+    var mFull = lower.match(/^(mo|ne|ra|fe|pi|ta|lo|ju|vo|ka|di|ze)([#'^]?)(\d?)$/);
     if (mFull) {
       var step = SYLLABLE_TO_STEP[mFull[1]] + (mFull[2] ? 1 : 0);
       var oct = mFull[3] === '' ? 4 : Number(mFull[3]);
@@ -796,8 +796,8 @@
       return { rest: false, step: step, octave: oct, raw: tok };
     }
 
-    // Try 1-letter shorthand (e.g. M4, T'4, T^4, B#3)
-    var mShort = lower.match(/^([mnptjvdlfrbz])([#'^]?)(\d?)$/);
+    // Try 1-letter shorthand (e.g. M4, T'4, T^4, K#3)
+    var mShort = lower.match(/^([mnrfptljvkdz])([#'^]?)(\d?)$/);
     if (mShort) {
       var sStep = ABBR_TO_STEP[mShort[1]] + (mShort[2] ? 1 : 0);
       var sOct = mShort[3] === '' ? 4 : Number(mShort[3]);
