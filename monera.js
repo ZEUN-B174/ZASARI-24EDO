@@ -55,8 +55,8 @@
     { index: 19, monera: 'bel#', base: 'bel', abbr: 'B#', alt: "B'", std: 'A+¼', legacy: 'A‡',  kr: '라 +¼',        cents: 950,  isMicro: true  },
     { index: 20, monera: 'di',   base: 'di',  abbr: 'D',  alt: "D",  std: 'A#',  legacy: 'A#',  kr: '라# / 시b',    cents: 1000, isMicro: false },
     { index: 21, monera: 'di#',  base: 'di',  abbr: 'D#', alt: "D'", std: 'A+¾', legacy: 'A#‡', kr: '라 +¾',        cents: 1050, isMicro: true  },
-    { index: 22, monera: 'za',   base: 'za',  abbr: 'Z',  alt: "Z",  std: 'B',   legacy: 'B',   kr: '시',           cents: 1100, isMicro: false },
-    { index: 23, monera: 'za#',  base: 'za',  abbr: 'Z#', alt: "Z'", std: 'B+¼', legacy: 'B‡',  kr: '시 +¼ (중립)', cents: 1150, isMicro: true  }
+    { index: 22, monera: 'ze',   base: 'ze',  abbr: 'Z',  alt: "Z",  std: 'B',   legacy: 'B',   kr: '시',           cents: 1100, isMicro: false },
+    { index: 23, monera: 'ze#',  base: 'ze',  abbr: 'Z#', alt: "Z'", std: 'B+¼', legacy: 'B‡',  kr: '시 +¼ (중립)', cents: 1150, isMicro: true  }
   ];
 
   var MANUALS = [
@@ -238,7 +238,7 @@
             16: { ko: 'vo4 (G#4 · 솔# · 800¢) — 초성 v', en: 'vo4 (G#4 · 800¢) — initial v' },
             18: { ko: 'bel4 (A4 · 라 · 900¢) — 초성 b (440 Hz)', en: 'bel4 (A4 · La · 900¢) — initial b (440 Hz)' },
             20: { ko: 'di4 (A#4 · 라# · 1000¢) — 초성 d', en: 'di4 (A#4 · 1000¢) — initial d' },
-            22: { ko: 'za4 (B4 · 시 · 1100¢) — 초성 z', en: 'za4 (B4 · Ti · 1100¢) — initial z' },
+            22: { ko: 'ze4 (B4 · 시 · 1100¢) — 초성 z', en: 'ze4 (B4 · Ti · 1100¢) — initial z' },
             24: { ko: 'mo5 (C5 · 높은 도 · 1200¢) — 한 옥타브 위', en: 'mo5 (C5 · 1200¢) — one octave up' }
           }
         }),
@@ -247,7 +247,7 @@
           system: '12-EDO',
           calloutType: 'anchor',
           title: { ko: '흰건반 7음 — 도레미파를 Monera로', en: '7 White Keys in Monera' },
-          focus: { ko: 'mo · ra · pi · ta · jen · bel · za', en: 'mo · ra · pi · ta · jen · bel · za' },
+          focus: { ko: 'mo · ra · pi · ta · jen · bel · ze', en: 'mo · ra · pi · ta · jen · bel · ze' },
           steps: [0, 4, 8, 10, 14, 18, 22, 24],
           highlights: [0, 8, 14, 22],
           noteMs: 1400,
@@ -266,7 +266,7 @@
             10: { ko: '파 = ta4 (F4 · 500¢) — 완전4도', en: 'Fa = ta4 (F4 · 500¢) — Perfect 4th' },
             14: { ko: '솔 = jen4 (G4 · 700¢) — 완전5도', en: 'Sol = jen4 (G4 · 700¢) — Perfect 5th' },
             18: { ko: '라 = bel4 (A4 · 900¢) — 장6도 (440 Hz)', en: 'La = bel4 (A4 · 900¢) — Major 6th (440 Hz)' },
-            22: { ko: '시 = za4 (B4 · 1100¢) — 장7도 (이끈음)', en: 'Ti = za4 (B4 · 1100¢) — Major 7th' },
+            22: { ko: '시 = ze4 (B4 · 1100¢) — 장7도 (이끈음)', en: 'Ti = ze4 (B4 · 1100¢) — Major 7th' },
             24: { ko: '도 = mo5 (C5 · 1200¢) — 옥타브', en: 'Do = mo5 (C5 · 1200¢) — Octave' }
           }
         }),
@@ -327,16 +327,16 @@
           id: 'mode-ionian',
           system: '12-EDO',
           title: { ko: '이오니안 (Ionian)', en: 'Ionian' },
-          focus: { ko: '특징음: ta (♮4) · za (♮7)', en: 'Focus: ta (♮4) · za (♮7)' },
+          focus: { ko: '특징음: ta (♮4) · ze (♮7)', en: 'Focus: ta (♮4) · ze (♮7)' },
           steps: [0, 4, 8, 10, 14, 18, 22, 24],
           highlights: [10, 22],
           intro: { ko: '표준 장음계. mo4 기준 밝고 안정적인 뼈대입니다.', en: 'The standard major scale — bright and resolved.' },
           noteSubs: {
             10: { ko: 'ta4 (500¢) — 리디안(#4)과 구별되는 완전4도.', en: 'ta4 (500¢) — Natural 4th distinguishing Ionian from Lydian.' },
-            22: { ko: 'za4 (1100¢) — 믹솔리디안(♭7)과 구별되는 장7도.', en: 'za4 (1100¢) — Major 7th distinguishing Ionian from Mixolydian.' }
+            22: { ko: 'ze4 (1100¢) — 믹솔리디안(♭7)과 구별되는 장7도.', en: 'ze4 (1100¢) — Major 7th distinguishing Ionian from Mixolydian.' }
           },
           echo: [0, 8, 10, 14, 22, 24],
-          echoSub: { ko: '특징음 확인: 완전4도 ta4 · 장7도 za4.', en: 'Recap: natural 4th ta4 & major 7th za4.' }
+          echoSub: { ko: '특징음 확인: 완전4도 ta4 · 장7도 ze4.', en: 'Recap: natural 4th ta4 & major 7th ze4.' }
         }),
         makeScaleChapter({
           id: 'mode-dorian',
@@ -457,7 +457,7 @@
           intro: { ko: '아랍 마캄의 대표 음계. 3도와 7도가 정확히 사분음(+50¢)으로 들어갑니다.', en: 'The cornerstone maqam — neutral 3rd (350¢) and 7th (1050¢).' },
           noteSubs: {
             7: { ko: 'fe#4 (350¢) — 단3도(fe)와 장3도(pi)의 정중앙.', en: 'fe#4 (350¢) — Dead center between minor and major 3rd.' },
-            21: { ko: 'di#4 (1050¢) — 단7도(di)와 장7도(za)의 정중앙.', en: 'di#4 (1050¢) — Dead center between m7 and M7.' }
+            21: { ko: 'di#4 (1050¢) — 단7도(di)와 장7도(ze)의 정중앙.', en: 'di#4 (1050¢) — Dead center between m7 and M7.' }
           },
           echo: [0, 4, 7, 10, 14, 21, 24],
           echoSub: { ko: '특징음 확인: fe#4(350¢)와 di#4(1050¢)가 만드는 둥근 울림.', en: 'Recap: neutral fe#4 and di#4 color.' }
@@ -499,14 +499,14 @@
           system: '24-EDO',
           isMicro: true,
           title: { ko: '사바 (Maqam Saba)', en: 'Maqam Saba' },
-          focus: { ko: 'ne# (150¢) · pi (감4도 400¢) · za (1100¢)', en: 'ne# (150¢) · pi (d4 400¢) · za (1100¢)' },
+          focus: { ko: 'ne# (150¢) · pi (감4도 400¢) · ze (1100¢)', en: 'ne# (150¢) · pi (d4 400¢) · ze (1100¢)' },
           steps: [0, 3, 6, 8, 14, 16, 20, 22],
           highlights: [3, 8, 22],
-          intro: { ko: '가장 애절한 마캄 중 하나. 감4도(pi4)와 1100¢로 닫히는 감8도(za4)가 특징입니다.', en: 'Deeply poignant — features a diminished 4th (pi4) and 1100¢ top (za4).' },
+          intro: { ko: '가장 애절한 마캄 중 하나. 감4도(pi4)와 1100¢로 닫히는 감8도(ze4)가 특징입니다.', en: 'Deeply poignant — features a diminished 4th (pi4) and 1100¢ top (ze4).' },
           noteSubs: {
             3: { ko: 'ne#4 (150¢) — 중립 2도.', en: 'ne#4 (150¢) — Neutral 2nd.' },
             8: { ko: 'pi4 (400¢) — fe4 바로 위 반음으로 꺾이는 감4도.', en: 'pi4 (400¢) — Diminished 4th creating Saba tension.' },
-            22: { ko: 'za4 (1100¢) — 완전옥타브(mo5)가 아니라 감8도로 끝납니다.', en: 'za4 (1100¢) — Ends on a diminished octave instead of mo5.' }
+            22: { ko: 'ze4 (1100¢) — 완전옥타브(mo5)가 아니라 감8도로 끝납니다.', en: 'ze4 (1100¢) — Ends on a diminished octave instead of mo5.' }
           },
           echo: [0, 3, 6, 8, 6, 3, 0],
           echoSub: { ko: '특징음 확인: mo4 – ne#4 – fe4 – pi4 사바의 고유 색채.', en: 'Recap: Jins Saba core (mo4–ne#4–fe4–pi4).' }
@@ -588,7 +588,7 @@
       'p2.title': '12개 고유 초성',
       'p2.desc': '모든 기본음이 m, n, r, f, p, t, l, j, v, b, d, z 서로 다른 알파벳으로 시작해 1글자 약어 충돌이 없습니다.',
       'p3.title': '인접 모음 분리',
-      'p3.desc': '옥타브 경계(za → mo)를 포함해 연속된 음끼리 모음이 겹치지 않아 발음하기 편합니다.',
+      'p3.desc': '옥타브 경계(ze → mo)를 포함해 연속된 음끼리 모음이 겹치지 않아 발음하기 편합니다.',
       'p4.title': '단일 보조표 # (+50¢)',
       'p4.desc': '반음 개념이 기본 음이름에 흡수되었으므로, #은 오직 +50¢(사분음 올림) 전용 기호로만 씁니다.',
       'rule1.kicker': 'RULE A // OCTAVE FORMAT',
@@ -694,7 +694,7 @@
       'p2.title': '12 Unique Initials',
       'p2.desc': 'Every base starts with a distinct letter (m, n, r, f, p, t, l, j, v, b, d, z) for collision-free 1-letter shorthand.',
       'p3.title': 'Adjacent Vowel Separation',
-      'p3.desc': 'No adjacent semitones share the same vowel — including the octave wrap from za to mo — keeping it easy to pronounce.',
+      'p3.desc': 'No adjacent semitones share the same vowel — including the octave wrap from ze to mo — keeping it easy to pronounce.',
       'p4.title': 'Single Accidental # (+50¢)',
       'p4.desc': 'Because semitones live inside the 12 base names, # means strictly +50¢ (one quarter-tone sharp).',
       'rule1.kicker': 'RULE A // OCTAVE FORMAT',
@@ -788,7 +788,7 @@
 
     var lower = tok.toLowerCase();
     // Try full syllable match first (e.g. mo4, ta#4, bel#3, jen', mo^5)
-    var mFull = lower.match(/^(jen|bel|mo|ne|pi|ta|vo|di|lo|fe|ra|za)([#'^]?)(\d?)$/);
+    var mFull = lower.match(/^(jen|bel|mo|ne|pi|ta|vo|di|lo|fe|ra|ze)([#'^]?)(\d?)$/);
     if (mFull) {
       var step = SYLLABLE_TO_STEP[mFull[1]] + (mFull[2] ? 1 : 0);
       var oct = mFull[3] === '' ? 4 : Number(mFull[3]);
