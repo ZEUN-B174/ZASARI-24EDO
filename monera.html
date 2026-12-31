@@ -33,6 +33,7 @@
       <nav class="masthead-nav" aria-label="Primary Navigation">
         <a href="#concept" class="nav-link" data-i18n="nav.concept">CONCEPT</a>
         <a href="#guide" class="nav-link" data-i18n="nav.guide">GUIDE</a>
+        <a href="#song" class="nav-link" data-i18n="nav.song">SONG</a>
         <a href="#keyboard" class="nav-link" data-i18n="nav.keyboard">KEYBOARD</a>
         <a href="#presets" class="nav-link" data-i18n="nav.presets">CHORDS &amp; SCALES</a>
         <a href="#trainer" class="nav-link" data-i18n="nav.trainer">TRAINER</a>
@@ -227,13 +228,98 @@
       </div>
     </section>
 
-    <!-- Section 3: Matte Black Interactive Sound Keyboard & Reference Table -->
+    <!-- Section 3: Monera Guide Song (Live 24-EDO Loop Sync) -->
+    <section class="section monera-song-section" id="song">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <div class="kicker-mono">03 // GUIDE SONG &middot; 24-EDO LOOP</div>
+            <h2 class="section-heading" data-i18n="song.title">모네라 가이드 송 (실시간 24-EDO 싱크)</h2>
+          </div>
+          <span class="stamp stamp--halo">120 BPM &middot; 64s &infin; LOOP</span>
+        </div>
+
+        <div id="song-sec-tabs" class="monera-song-secs" role="tablist" aria-label="Guide song sections"></div>
+
+        <div class="monera-guide-player monera-song-player">
+          <div class="monera-guide-screen">
+            <div class="monera-guide-hud">
+              <div class="monera-guide-hud-left">
+                <span id="song-hud-pos" class="monera-guide-hud-ch">SEC 01 / 04 &middot; BAR 01 / 32</span>
+                <span id="song-hud-badge" class="monera-guide-badge">pi &middot; E &middot; 0¢</span>
+              </div>
+              <div class="monera-song-hud-right">
+                <span id="song-hud-engine" class="monera-song-engine">READY</span>
+                <span id="song-hud-pitch" class="monera-guide-hud-pitch">pi4 &middot; 329.6 Hz</span>
+              </div>
+            </div>
+
+            <div class="monera-guide-headline">
+              <h3 id="song-sec-title"></h3>
+              <span id="song-sec-scale" class="monera-guide-focus"></span>
+            </div>
+
+            <div class="monera-guide-stage">
+              <div class="monera-guide-spotlight" id="song-spotlight">
+                <div id="song-spot-callout" class="monera-guide-callout"></div>
+                <div id="song-spot-note" class="monera-guide-spot-note">pi4</div>
+                <div id="song-spot-meta" class="monera-guide-spot-meta">E4 &middot; 400¢ &middot; 329.6 Hz</div>
+              </div>
+              <div class="monera-song-bar-panel">
+                <div class="monera-song-bar-head">
+                  <span id="song-bar-label" class="monera-song-bar-label">BAR 01 / 08 &middot; ♪ ♪ ♪ ♪ ♪ ♪ ♩</span>
+                  <span id="song-next-preview" class="monera-song-next"></span>
+                </div>
+                <div id="song-note-strip" class="monera-song-strip" role="group" aria-label="Current bar notes"></div>
+              </div>
+            </div>
+
+            <div class="monera-song-kb-scroll">
+              <div id="song-mini-kb" class="monera-guide-kb monera-song-kb" aria-label="Guide song 24-EDO live keyboard"></div>
+            </div>
+
+            <div class="monera-guide-subtitle" aria-live="polite">
+              <span class="monera-guide-sub-tag" data-i18n="song.subTag">KEY FLOW</span>
+              <p id="song-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="monera-guide-timeline">
+            <div id="song-timeline-segs" class="monera-guide-segs"></div>
+          </div>
+
+          <div class="monera-guide-controls">
+            <div class="monera-guide-transport">
+              <button type="button" id="song-prev" class="monera-stage-btn" aria-label="Previous section">◀</button>
+              <button type="button" id="song-play" class="monera-stage-btn monera-stage-btn--vermilion" data-i18n="song.play">▶ 재생</button>
+              <button type="button" id="song-next" class="monera-stage-btn" aria-label="Next section">▶</button>
+              <button type="button" id="song-restart" class="monera-stage-btn" aria-label="Restart song">↺</button>
+            </div>
+
+            <div class="monera-guide-meta-ctrl">
+              <div class="monera-song-tracks" role="group" aria-label="Guide song audio track">
+                <button type="button" class="monera-stage-btn is-active" data-song-track="vocal" aria-pressed="true" data-i18n="song.trackVocal">보컬</button>
+                <button type="button" class="monera-stage-btn" data-song-track="inst" aria-pressed="false" data-i18n="song.trackInst">반주</button>
+              </div>
+              <button type="button" id="song-loop-btn" class="monera-stage-btn is-active" aria-pressed="true" data-i18n="song.loopOn">∞ 루프 ON</button>
+              <div class="monera-song-vol">
+                <button type="button" id="song-mute-btn" class="monera-stage-btn monera-song-mute" aria-label="Mute guide song">🔊</button>
+                <input type="range" id="song-vol-slider" class="monera-song-slider" min="0" max="1" step="0.01" value="0.85" aria-label="Guide song volume">
+              </div>
+              <span id="song-counter" class="monera-guide-counter">0:00 / 1:04</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Matte Black Interactive Sound Keyboard & Reference Table -->
     <section class="section monera-stage-section" id="keyboard">
       <div class="container">
         <div class="stage-topbar">
           <div class="stage-side-label">
             <span class="side-dot" aria-hidden="true"></span>
-            <span data-i18n="kb.kicker">03 // 24-EDO SOUND KEYBOARD &amp; MAP</span>
+            <span data-i18n="kb.kicker">04 // 24-EDO SOUND KEYBOARD &amp; MAP</span>
           </div>
           <div class="stage-status" id="monera-audio-status" aria-live="polite">READY</div>
         </div>
@@ -321,12 +407,12 @@
       </div>
     </section>
 
-    <!-- Section 4: Practical Chords, Scales & Text Score Player -->
+    <!-- Section 5: Practical Chords, Scales & Text Score Player -->
     <section class="section monera-presets-section" id="presets">
       <div class="container">
         <div class="section-bar">
           <div>
-            <div class="kicker-mono">04 // CHORDS, SCALES &amp; TEXT SCORE</div>
+            <div class="kicker-mono">05 // CHORDS, SCALES &amp; TEXT SCORE</div>
             <h2 class="section-heading" data-i18n="presets.title">실전 화음 · 스케일 &amp; 텍스트 악보</h2>
           </div>
           <button type="button" id="monera-preset-stop" class="btn btn-ink-outline monera-btn-sm" hidden data-i18n="presets.stop">■ 정지</button>
@@ -384,12 +470,12 @@
       </div>
     </section>
 
-    <!-- Section 5: Memorization & Ear Trainer -->
+    <!-- Section 6: Memorization & Ear Trainer -->
     <section class="section monera-trainer-section" id="trainer">
       <div class="container">
         <div class="section-bar">
           <div>
-            <div class="kicker-mono">05 // INTERACTIVE PRACTICE</div>
+            <div class="kicker-mono">06 // INTERACTIVE PRACTICE</div>
             <h2 class="section-heading" data-i18n="trainer.title">모네라(Monera) 암기 &amp; 청음 트레이너</h2>
           </div>
           <div class="monera-trainer-stats">

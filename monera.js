@@ -554,15 +554,139 @@
   }
   indexGuideEpisodes();
 
+  /* --------------------------------------------------------------------------
+   * Guide Song Live 24-EDO Loop Data (Monera.wav · 120 BPM · 32 bars · 64s)
+   * ----------------------------------------------------------------------- */
+  var SONG_TRACK_URLS = {
+    vocal: './monera/Monera_vocal.wav',
+    inst: './monera/Monera.wav'
+  };
+  var SONG_DURATION = 64.0;
+  var SONG_BAR_SEC = 2.0;
+  var SONG_SEC_SEC = 16.0;
+
+  // Base 8-bar melody (7 notes/bar: ♪ ♪ ♪ ♪ ♪ ♪ ♩) in mo4 = 0 steps (pi Phrygian Dom.)
+  var SONG_BASE_BARS = [
+    [ 8, 22, 18, 16, 10,  8,  4], // Bar 1: pi4 ze4 ka4 vo4 ta4 pi4 ra4
+    [ 8, 16, 18, 22, 18, 16, 10], // Bar 2: pi4 vo4 ka4 ze4 ka4 vo4 ta4
+    [ 8, 22, 18, 16, 10,  8,  4], // Bar 3: pi4 ze4 ka4 vo4 ta4 pi4 ra4
+    [28, 24, 22, 18, 16, 18, 22], // Bar 4: ra5 mo5 ze4 ka4 vo4 ka4 ze4
+    [ 8, 22, 18, 16, 10,  8,  4], // Bar 5: pi4 ze4 ka4 vo4 ta4 pi4 ra4
+    [ 8, 16, 18, 22, 18, 16, 10], // Bar 6: pi4 vo4 ka4 ze4 ka4 vo4 ta4
+    [16, 18, 22, 32, 28, 22, 18], // Bar 7: vo4 ka4 ze4 pi5 ra5 ze4 ka4
+    [16, 18, 16, 10,  4, 10,  8]  // Bar 8: vo4 ka4 vo4 ta4 ra4 ta4 pi4
+  ];
+
+  var SONG_SECTIONS = [
+    {
+      index: 0,
+      code: 'SEC 01',
+      timeRange: '0:00 – 0:16',
+      shift: 0,
+      isMicro: false,
+      keyMonera: 'pi',
+      keyStd: 'E',
+      centsDelta: '0¢',
+      tonicPc: 8,
+      scalePcs: [8, 10, 16, 18, 22, 0, 4],
+      title: { ko: 'pi (E) 프리지안 도미넌트', en: 'pi (E) Phrygian Dominant' },
+      meta: { ko: '기본음 · 1–8마디', en: 'Base · Bars 1–8' },
+      sub: {
+        ko: '기준 조 pi(E) 프리지안 도미넌트로 시작합니다. 다음 구간에서 정확히 +50¢ 올라가 모든 음에 #이 붙습니다.',
+        en: 'Opens in pi (E) Phrygian Dominant. Next section shifts +50¢ up, adding # to every pitch.'
+      }
+    },
+    {
+      index: 1,
+      code: 'SEC 02',
+      timeRange: '0:16 – 0:32',
+      shift: 1,
+      isMicro: true,
+      keyMonera: 'pi#',
+      keyStd: 'E+¼',
+      centsDelta: '+50¢',
+      tonicPc: 9,
+      scalePcs: [9, 11, 17, 19, 23, 1, 5],
+      title: { ko: 'pi# (E+50¢) 프리지안 도미넌트', en: 'pi# (E+50¢) Phrygian Dominant' },
+      meta: { ko: '사분음 +50¢ · 9–16마디', en: 'Quarter +50¢ · Bars 9–16' },
+      sub: {
+        ko: '전체가 +50¢ 올라간 pi# 구간! 모네라에서 #은 오직 사분음 올림(+50¢) 전용입니다.',
+        en: 'Shifted up +50¢ to pi#! In Monera, # always means exactly one quarter-tone sharp.'
+      }
+    },
+    {
+      index: 2,
+      code: 'SEC 03',
+      timeRange: '0:32 – 0:48',
+      shift: 2,
+      isMicro: false,
+      keyMonera: 'ta',
+      keyStd: 'F',
+      centsDelta: '+100¢',
+      tonicPc: 10,
+      scalePcs: [10, 12, 18, 20, 0, 2, 6],
+      title: { ko: 'ta (F) 프리지안 도미넌트', en: 'ta (F) Phrygian Dominant' },
+      meta: { ko: '반음 +100¢ · 17–24마디', en: 'Semitone +100¢ · Bars 17–24' },
+      sub: {
+        ko: 'pi#에서 +50¢ 더 올라가면 ##이 아니라 새 기본음 ta(F)! 모네라 기본음 체계의 핵심 원리입니다.',
+        en: 'One more +50¢ step from pi# lands on a new base name ta (F) — never double sharps!'
+      }
+    },
+    {
+      index: 3,
+      code: 'SEC 04',
+      timeRange: '0:48 – 1:04',
+      shift: 1,
+      isMicro: true,
+      keyMonera: 'pi#',
+      keyStd: 'E+¼',
+      centsDelta: '+50¢',
+      tonicPc: 9,
+      scalePcs: [9, 11, 17, 19, 23, 1, 5],
+      title: { ko: 'pi# (E+50¢) 프리지안 도미넌트', en: 'pi# (E+50¢) Phrygian Dominant' },
+      meta: { ko: '복귀 루프 · 25–32마디', en: 'Return Loop · Bars 25–32' },
+      sub: {
+        ko: '다시 pi#(+50¢)로 한 스텝 내려왔다가, 1:04 끝에서 자연스럽게 SEC 01 pi로 무한 루프됩니다.',
+        en: 'Steps back down to pi# (+50¢), then wraps seamlessly back into SEC 01 pi at 1:04.'
+      }
+    }
+  ];
+
+  // 11-white-key span covering mo4 (0) through ta#5 (35) for all 224 notes (4..34)
+  var SONG_MANUALS = [
+    { isUpper: true,  whites: [1, 5, 9, 11, 15, 19, 23, 25, 29, 33, 35], blacks: [[3, 1], [7, 2], [13, 4], [17, 5], [21, 6], [27, 8], [31, 9]] },
+    { isUpper: false, whites: [0, 4, 8, 10, 14, 18, 22, 24, 28, 32, 34], blacks: [[2, 1], [6, 2], [12, 4], [16, 5], [20, 6], [26, 8], [30, 9]] }
+  ];
+
   var MONERA_I18N = {
     ko: {
       'nav.concept': 'CONCEPT',
       'nav.guide': 'GUIDE',
+      'nav.song': 'SONG',
       'nav.keyboard': 'KEYBOARD',
       'nav.presets': 'CHORDS & SCALES',
       'nav.trainer': 'TRAINER',
       'nav.archive': 'ARCHIVE ↩',
       'nav.archiveShort': '← HOME',
+      'song.title': '모네라 가이드 송 (실시간 24-EDO 싱크)',
+      'song.subTag': 'KEY FLOW',
+      'song.play': '▶ 재생',
+      'song.pause': '❚❚ 일시정지',
+      'song.loading': '로딩 중…',
+      'song.loopOn': '∞ 루프 ON',
+      'song.loopOff': '∞ 루프 OFF',
+      'song.engineReady': 'READY',
+      'song.engineLoading': 'LOADING WAV',
+      'song.engineWebAudio': 'WEB AUDIO ∞',
+      'song.engineFallback': 'AUDIO TAG',
+      'song.engineError': 'LOAD ERROR',
+      'song.nextBar': '다음 마디 → ',
+      'song.nextLoop': '루프 → BAR 01: ',
+      'song.trackVocal': '보컬',
+      'song.trackInst': '반주',
+      'song.readySub': '▶ 재생을 누르면 모네라 가이드 송(64초 심리스 루프)에 맞춰 24-EDO 건반과 음이름이 실시간으로 따라갑니다. 재생 중에도 보컬/반주를 바로 전환할 수 있어요.',
+      'song.mute': '음소거',
+      'song.unmute': '음소거 해제',
       'guide.title': '인터랙티브 선법 · 음 가이드',
       'guide.subTag': 'GUIDE',
       'guide.play': '▶ 재생',
@@ -597,7 +721,7 @@
       'rule2.kicker': 'RULE B // SHORTHAND',
       'rule2.title': '1글자 약어 주의점',
       'rule2.desc': "전체 음절(fe#, di#)은 기존 12-EDO와 완전히 분리되지만, 1글자 약어(F#, D#)는 기존 샵과 모양이 겹칠 수 있습니다. 약어 위주 환경에서는 ' 또는 ^로 대체할 수 있습니다.",
-      'kb.kicker': '03 // 24-EDO SOUND KEYBOARD & MAP',
+      'kb.kicker': '04 // 24-EDO SOUND KEYBOARD & MAP',
       'kb.timbre': '음색',
       'kb.hintToggleOn': '12-EDO 힌트: ON',
       'kb.hintToggleOff': '12-EDO 힌트: OFF',
@@ -664,11 +788,31 @@
     en: {
       'nav.concept': 'CONCEPT',
       'nav.guide': 'GUIDE',
+      'nav.song': 'SONG',
       'nav.keyboard': 'KEYBOARD',
       'nav.presets': 'CHORDS & SCALES',
       'nav.trainer': 'TRAINER',
       'nav.archive': 'ARCHIVE ↩',
       'nav.archiveShort': '← HOME',
+      'song.title': 'Monera Guide Song (Live 24-EDO Sync)',
+      'song.subTag': 'KEY FLOW',
+      'song.play': '▶ Play',
+      'song.pause': '❚❚ Pause',
+      'song.loading': 'Loading…',
+      'song.loopOn': '∞ Loop ON',
+      'song.loopOff': '∞ Loop OFF',
+      'song.engineReady': 'READY',
+      'song.engineLoading': 'LOADING WAV',
+      'song.engineWebAudio': 'WEB AUDIO ∞',
+      'song.engineFallback': 'AUDIO TAG',
+      'song.engineError': 'LOAD ERROR',
+      'song.nextBar': 'NEXT → ',
+      'song.nextLoop': 'LOOP → BAR 01: ',
+      'song.trackVocal': 'VOCAL',
+      'song.trackInst': 'INST',
+      'song.readySub': 'Press Play to loop the 64s Monera Guide Song with live 24-EDO keyboard & note sync. Switch seamlessly between Vocal and Inst anytime.',
+      'song.mute': 'Mute',
+      'song.unmute': 'Unmute',
       'guide.title': 'Interactive Mode & Pitch Guide',
       'guide.subTag': 'GUIDE',
       'guide.play': '▶ Play',
@@ -703,7 +847,7 @@
       'rule2.kicker': 'RULE B // SHORTHAND',
       'rule2.title': '1-Letter Shorthand Note',
       'rule2.desc': "Full syllables (fe#, di#) never collide with 12-EDO. In shorthand-heavy text, F#, D# may visually echo standard sharps, so ' or ^ can replace #.",
-      'kb.kicker': '03 // 24-EDO SOUND KEYBOARD & MAP',
+      'kb.kicker': '04 // 24-EDO SOUND KEYBOARD & MAP',
       'kb.timbre': 'Timbre',
       'kb.hintToggleOn': '12-EDO Hint: ON',
       'kb.hintToggleOff': '12-EDO Hint: OFF',
@@ -859,6 +1003,34 @@
     keyMap: new Map()
   };
 
+  var songState = {
+    track: 'vocal',
+    playing: false,
+    loading: false,
+    loop: true,
+    volume: 0.85,
+    muted: false,
+    offsetSec: 0,
+    duration: SONG_DURATION,
+    buffers: { vocal: null, inst: null },
+    loadingPromises: { vocal: null, inst: null },
+    source: null,
+    gainNode: null,
+    anchorCtxTime: 0,
+    anchorOffset: 0,
+    useFallback: false,
+    fallbackAudios: { vocal: null, inst: null },
+    loadToken: 0,
+    rafId: null,
+    secIndex: -1,
+    barInSec: -1,
+    noteIdx: -1,
+    renderedBarKey: '',
+    activeNoteKey: '',
+    engineKey: 'song.engineReady',
+    keyMap: new Map()
+  };
+
   var audioCtx = null;
   var masterGain = null;
   var seqTimers = [];
@@ -978,6 +1150,7 @@
     clearSeq();
     clearHighlights();
     stopGuide(false);
+    stopSong(false);
     var pStop = document.getElementById('monera-preset-stop');
     var mStop = document.getElementById('monera-mml-stop');
     if (pStop) pStop.hidden = true;
@@ -1345,6 +1518,7 @@
         btn.innerHTML = '<span class="monera-gpk-sym">' + label + '</span>';
         btn.addEventListener('click', function () {
           stopGuide(false);
+          stopSong(false);
           stopNonGuidePlayback();
           var ch = getGuideCh();
           var sIdx = ch.scaleSteps.indexOf(absStep);
@@ -1476,6 +1650,7 @@
         btn.innerHTML = '<strong>' + (n.index === 0 ? n.monera + oct : n.monera) + '</strong><small>' + totalCents + '¢</small>';
         btn.addEventListener('click', function () {
           stopGuide(false);
+          stopSong(false);
           stopNonGuidePlayback();
           var evMatch = ch.events.find(function (ev) { return ev.type === 'note' && ev.step === absStep && ev.sub; });
           auditionGuideNote(absStep, idx, isHl, evMatch ? evMatch.sub : ch.intro, false);
@@ -1594,6 +1769,7 @@
   }
 
   function startGuide() {
+    stopSong(false);
     stopNonGuidePlayback();
     var ep = getGuideEp();
     if (guideState.epTimeMs >= ep.totalMs - 20) {
@@ -1656,6 +1832,652 @@
     var ep = getGuideEp();
     var next = (guideState.chIndex + delta + ep.chapters.length) % ep.chapters.length;
     selectGuideChapter(next, guideState.playing);
+  }
+
+  /* --------------------------------------------------------------------------
+   * Guide Song Player (Monera.wav Seamless Loop + Real-Time 24-EDO Sync)
+   * ----------------------------------------------------------------------- */
+  function getSongCurrentTime() {
+    var dur = songState.duration || SONG_DURATION;
+    if (songState.playing) {
+      if (!songState.useFallback && audioCtx && songState.source) {
+        var elapsed = songState.anchorOffset + (audioCtx.currentTime - songState.anchorCtxTime);
+        if (songState.loop) {
+          var wrapped = elapsed % dur;
+          return wrapped < 0 ? wrapped + dur : wrapped;
+        }
+        return Math.min(dur, Math.max(0, elapsed));
+      }
+      var fb = songState.fallbackAudios[songState.track];
+      if (songState.useFallback && fb) {
+        return Math.max(0, Math.min(dur, fb.currentTime || 0));
+      }
+    }
+    return Math.max(0, Math.min(dur, songState.offsetSec || 0));
+  }
+
+  function applySongVolume() {
+    var vol = songState.muted ? 0 : songState.volume;
+    if (songState.gainNode && audioCtx) {
+      songState.gainNode.gain.setValueAtTime(vol, audioCtx.currentTime);
+    }
+    ['vocal', 'inst'].forEach(function (k) {
+      if (songState.fallbackAudios[k]) songState.fallbackAudios[k].volume = vol;
+    });
+  }
+
+  function updateSongControlsUI() {
+    var playBtn = document.getElementById('song-play');
+    if (playBtn) {
+      if (songState.loading) playBtn.textContent = t('song.loading');
+      else playBtn.textContent = t(songState.playing ? 'song.pause' : 'song.play');
+    }
+
+    document.querySelectorAll('[data-song-track]').forEach(function (btn) {
+      var on = btn.dataset.songTrack === songState.track;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+
+    var loopBtn = document.getElementById('song-loop-btn');
+    if (loopBtn) {
+      loopBtn.classList.toggle('is-active', songState.loop);
+      loopBtn.setAttribute('aria-pressed', String(songState.loop));
+      loopBtn.textContent = t(songState.loop ? 'song.loopOn' : 'song.loopOff');
+    }
+
+    var muteBtn = document.getElementById('song-mute-btn');
+    if (muteBtn) {
+      muteBtn.classList.toggle('is-muted', songState.muted);
+      muteBtn.textContent = songState.muted ? '🔇' : '🔊';
+      muteBtn.setAttribute('aria-label', t(songState.muted ? 'song.unmute' : 'song.mute'));
+    }
+
+    var engineEl = document.getElementById('song-hud-engine');
+    if (engineEl) {
+      engineEl.textContent = t(songState.engineKey);
+      engineEl.classList.toggle('is-live', songState.playing);
+    }
+  }
+
+  function stopSongSourceNode() {
+    if (songState.source) {
+      songState.source.onended = null;
+      try {
+        songState.source.stop();
+        songState.source.disconnect();
+      } catch (e) {}
+      songState.source = null;
+    }
+  }
+
+  function stopSong(resetOffset) {
+    songState.loadToken++;
+    songState.loading = false;
+    if (songState.rafId !== null) {
+      cancelAnimationFrame(songState.rafId);
+      songState.rafId = null;
+    }
+    var cur = resetOffset ? 0 : getSongCurrentTime();
+    stopSongSourceNode();
+    ['vocal', 'inst'].forEach(function (k) {
+      var fb = songState.fallbackAudios[k];
+      if (!fb) return;
+      try {
+        fb.pause();
+        if (resetOffset) fb.currentTime = 0;
+      } catch (e) {}
+    });
+    songState.playing = false;
+    songState.offsetSec = cur;
+    if (songState.engineKey !== 'song.engineError') {
+      if (songState.buffers[songState.track]) songState.engineKey = 'song.engineWebAudio';
+      else if (songState.useFallback) songState.engineKey = 'song.engineFallback';
+      else songState.engineKey = 'song.engineReady';
+    }
+    updateSongControlsUI();
+    if (resetOffset) syncSongVisualsAt(0, true);
+  }
+
+  function initSongFallbackAudio(trackKey) {
+    var existing = songState.fallbackAudios[trackKey];
+    if (existing) return existing;
+    var el = new Audio(SONG_TRACK_URLS[trackKey]);
+    el.preload = 'auto';
+    el.loop = songState.loop;
+    el.volume = songState.muted ? 0 : songState.volume;
+    el.addEventListener('loadedmetadata', function () {
+      if (isFinite(el.duration) && el.duration > 0) songState.duration = el.duration;
+    });
+    el.addEventListener('ended', function () {
+      if (!songState.useFallback || songState.track !== trackKey || songState.loop) return;
+      stopSong(false);
+      songState.offsetSec = songState.duration || SONG_DURATION;
+      syncSongVisualsAt(songState.offsetSec, true);
+    });
+    songState.fallbackAudios[trackKey] = el;
+    return el;
+  }
+
+  function loadSongBuffer(trackKey) {
+    if (songState.buffers[trackKey]) return Promise.resolve('webaudio');
+    if (songState.useFallback) {
+      initSongFallbackAudio(trackKey);
+      return Promise.resolve('fallback');
+    }
+    if (songState.loadingPromises[trackKey]) return songState.loadingPromises[trackKey];
+    if (typeof fetch !== 'function' || !audioCtx) {
+      songState.useFallback = true;
+      initSongFallbackAudio(trackKey);
+      return Promise.resolve('fallback');
+    }
+    var p = fetch(SONG_TRACK_URLS[trackKey])
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.arrayBuffer();
+      })
+      .then(function (buf) {
+        return audioCtx.decodeAudioData(buf);
+      })
+      .then(function (decoded) {
+        songState.buffers[trackKey] = decoded;
+        songState.duration = decoded.duration || SONG_DURATION;
+        songState.loadingPromises[trackKey] = null;
+        return 'webaudio';
+      })
+      .catch(function () {
+        songState.loadingPromises[trackKey] = null;
+        songState.useFallback = true;
+        initSongFallbackAudio(trackKey);
+        return 'fallback';
+      });
+    songState.loadingPromises[trackKey] = p;
+    return p;
+  }
+
+  function preloadOtherSongTrack(currentTrack) {
+    if (songState.useFallback || !audioCtx) return;
+    var other = currentTrack === 'vocal' ? 'inst' : 'vocal';
+    if (!songState.buffers[other] && !songState.loadingPromises[other]) {
+      loadSongBuffer(other);
+    }
+  }
+
+  function startWebAudioSongNode(trackKey, pos, activeDur) {
+    var buf = songState.buffers[trackKey];
+    if (!buf || !audioCtx) return;
+    stopSongSourceNode();
+    var src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.loop = songState.loop;
+    src.loopStart = 0;
+    src.loopEnd = buf.duration;
+    src.connect(songState.gainNode);
+    src.onended = function () {
+      if (songState.source !== src || songState.loop) return;
+      stopSong(false);
+      songState.offsetSec = activeDur;
+      syncSongVisualsAt(activeDur, true);
+    };
+    songState.source = src;
+    songState.anchorOffset = pos;
+    songState.anchorCtxTime = audioCtx.currentTime;
+    songState.playing = true;
+    songState.engineKey = 'song.engineWebAudio';
+    applySongVolume();
+    src.start(0, pos);
+  }
+
+  function formatSongTime(sec) {
+    var total = Math.max(0, Math.floor(sec || 0));
+    var mins = Math.floor(total / 60);
+    var secs = total % 60;
+    return mins + ':' + (secs < 10 ? '0' + secs : secs);
+  }
+
+  function renderSongSectionTabs() {
+    var wrap = document.getElementById('song-sec-tabs');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    SONG_SECTIONS.forEach(function (sec, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(idx === Math.max(0, songState.secIndex)));
+      btn.className = 'monera-song-sec-btn' +
+        (sec.isMicro ? ' is-micro' : '') +
+        (idx === Math.max(0, songState.secIndex) ? ' is-active' : '');
+      btn.innerHTML =
+        '<span class="monera-song-sec-num">' + sec.code + ' &middot; ' + sec.timeRange + '</span>' +
+        '<strong>' + sec.keyMonera + ' (' + sec.keyStd + ')</strong>' +
+        '<span class="monera-song-sec-meta">' + sec.centsDelta + ' &middot; ' + sec.meta[state.lang] + '</span>';
+      btn.addEventListener('click', function () {
+        seekSongToSec(idx * SONG_SEC_SEC, songState.playing);
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function syncSongSectionTabHighlight(secIdx) {
+    var btns = document.querySelectorAll('#song-sec-tabs .monera-song-sec-btn');
+    btns.forEach(function (btn, idx) {
+      var on = idx === secIdx;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+  }
+
+  function renderSongTimeline() {
+    var wrap = document.getElementById('song-timeline-segs');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    SONG_SECTIONS.forEach(function (sec, idx) {
+      var seg = document.createElement('button');
+      seg.type = 'button';
+      seg.className = 'monera-guide-seg';
+      seg.title = sec.code + ' · ' + sec.title[state.lang] + ' (' + sec.timeRange + ')';
+      seg.setAttribute('aria-label', seg.title);
+      var fill = document.createElement('span');
+      fill.className = 'monera-guide-seg-fill';
+      seg.appendChild(fill);
+      seg.addEventListener('click', function (e) {
+        var rect = seg.getBoundingClientRect();
+        var frac = rect.width > 0 ? Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width)) : 0;
+        seekSongToSec(idx * SONG_SEC_SEC + frac * SONG_SEC_SEC, songState.playing);
+      });
+      wrap.appendChild(seg);
+    });
+    updateSongTimelineVisuals(getSongCurrentTime());
+  }
+
+  function updateSongTimelineVisuals(timeSec) {
+    var dur = songState.duration || SONG_DURATION;
+    var segs = document.querySelectorAll('#song-timeline-segs .monera-guide-seg');
+    segs.forEach(function (seg, idx) {
+      var sStart = idx * SONG_SEC_SEC;
+      var sEnd = sStart + SONG_SEC_SEC;
+      var done = timeSec >= sEnd;
+      var active = !done && timeSec >= sStart;
+      seg.classList.toggle('is-active', active);
+      seg.classList.toggle('is-done', done);
+      var fill = seg.querySelector('.monera-guide-seg-fill');
+      if (!fill) return;
+      var ratio = 0;
+      if (done) ratio = 1;
+      else if (timeSec > sStart) ratio = Math.min(1, (timeSec - sStart) / SONG_SEC_SEC);
+      fill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    });
+    var counter = document.getElementById('song-counter');
+    if (counter) {
+      counter.textContent = formatSongTime(timeSec) + ' / ' + formatSongTime(dur);
+    }
+  }
+
+  function renderSongMiniKb() {
+    var kb = document.getElementById('song-mini-kb');
+    if (!kb) return;
+    kb.innerHTML = '';
+    songState.keyMap.clear();
+
+    var totalWhites = 11;
+    var u = 100 / totalWhites;
+    var bw = (0.64 * 100) / totalWhites;
+
+    SONG_MANUALS.forEach(function (m) {
+      var row = document.createElement('div');
+      row.className = 'monera-guide-kb-row';
+
+      var badge = document.createElement('div');
+      badge.className = 'monera-guide-kb-badge ' + (m.isUpper ? 'is-upper' : 'is-lower');
+      badge.innerHTML = m.isUpper ? '<span>+50¢</span><span>#</span>' : '<span>BASE</span><span>Monera</span>';
+      row.appendChild(badge);
+
+      var keys = document.createElement('div');
+      keys.className = 'monera-guide-kb-keys ' + (m.isUpper ? 'is-upper' : 'is-lower');
+
+      function addSongKey(absStep, cls, left, width) {
+        var n = NOTES[absStep % 24];
+        var oct = 4 + Math.floor(absStep / 24);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'monera-gpk ' + cls;
+        btn.style.left = left + '%';
+        btn.style.width = width + '%';
+        btn.title = n.monera + oct + ' (' + n.std + oct + ', ' + n.cents + '¢)';
+        var label = (n.index === 0 || n.index === 1) ? n.monera + oct : n.monera;
+        btn.innerHTML = '<span class="monera-gpk-sym">' + label + '</span>';
+        btn.addEventListener('click', function () {
+          playNote(n.index, oct, 0.72);
+          if (!songState.playing) {
+            songState.keyMap.forEach(function (el) { el.classList.remove('is-current'); });
+            btn.classList.add('is-current');
+            applySongSpotlight(absStep, n.index === SONG_SECTIONS[Math.max(0, songState.secIndex)].tonicPc);
+          }
+        });
+        songState.keyMap.set(absStep, btn);
+        keys.appendChild(btn);
+      }
+
+      m.whites.forEach(function (step, idx) {
+        addSongKey(step, m.isUpper ? 'monera-gpk-u-white' : 'monera-gpk-l-white', idx * u, u);
+      });
+      m.blacks.forEach(function (pair) {
+        addSongKey(pair[0], m.isUpper ? 'monera-gpk-u-black' : 'monera-gpk-l-black', pair[1] * u - bw / 2, bw);
+      });
+
+      row.appendChild(keys);
+      kb.appendChild(row);
+    });
+  }
+
+  function applySongSpotlight(absStep, isTonic) {
+    var spot = document.getElementById('song-spotlight');
+    var noteEl = document.getElementById('song-spot-note');
+    var metaEl = document.getElementById('song-spot-meta');
+    var calloutEl = document.getElementById('song-spot-callout');
+    var hudPitch = document.getElementById('song-hud-pitch');
+    if (!spot || !noteEl || !metaEl || !calloutEl) return;
+
+    var n = NOTES[absStep % 24];
+    var oct = 4 + Math.floor(absStep / 24);
+    var freq = noteFreq(n.index, oct);
+    var totalCents = n.cents + Math.floor(absStep / 24) * 1200;
+
+    spot.className = 'monera-guide-spotlight ' + ((isTonic || n.isMicro) ? 'is-hit-micro' : 'is-hit');
+    if (n.isMicro) calloutEl.textContent = t('guide.calloutMicro');
+    else if (isTonic) calloutEl.textContent = t('guide.calloutAnchor');
+    else calloutEl.textContent = t('guide.calloutBase');
+
+    noteEl.textContent = n.monera + oct;
+    metaEl.textContent = n.std + oct + ' · ' + totalCents + '¢ · ' + freq.toFixed(1) + ' Hz';
+    if (hudPitch) hudPitch.textContent = n.monera + oct + ' · ' + freq.toFixed(1) + ' Hz';
+  }
+
+  function syncSongVisualsAt(timeSec, force) {
+    var dur = songState.duration || SONG_DURATION;
+    var wrapped = timeSec;
+    if (wrapped >= SONG_DURATION) {
+      wrapped = songState.loop ? (wrapped % SONG_DURATION) : (SONG_DURATION - 0.001);
+    }
+    if (wrapped < 0) wrapped = 0;
+
+    var secIdx = Math.min(3, Math.floor(wrapped / SONG_SEC_SEC));
+    var tInSec = wrapped - secIdx * SONG_SEC_SEC;
+    var barInSec = Math.min(7, Math.floor(tInSec / SONG_BAR_SEC));
+    var tInBar = tInSec - barInSec * SONG_BAR_SEC;
+    var noteIdx = tInBar >= 1.5 ? 6 : Math.floor(tInBar / 0.25);
+    var absBar = secIdx * 8 + barInSec;
+    var sec = SONG_SECTIONS[secIdx];
+    var barNotes = SONG_BASE_BARS[barInSec];
+    var absStep = barNotes[noteIdx] + sec.shift;
+
+    if (force || secIdx !== songState.secIndex) {
+      songState.secIndex = secIdx;
+      syncSongSectionTabHighlight(secIdx);
+
+      var hudBadge = document.getElementById('song-hud-badge');
+      if (hudBadge) {
+        hudBadge.textContent = sec.keyMonera + ' · ' + sec.keyStd + ' · ' + sec.centsDelta;
+        hudBadge.className = 'monera-guide-badge' + (sec.isMicro ? ' is-micro' : '');
+      }
+
+      var titleEl = document.getElementById('song-sec-title');
+      if (titleEl) titleEl.textContent = sec.title[state.lang];
+
+      var scaleEl = document.getElementById('song-sec-scale');
+      if (scaleEl) {
+        scaleEl.textContent = sec.scalePcs.map(function (pc) { return NOTES[pc].monera; }).join(' · ');
+      }
+
+      var subEl = document.getElementById('song-subtitle');
+      if (subEl) {
+        subEl.textContent = (songState.playing || wrapped > 0.01) ? sec.sub[state.lang] : t('song.readySub');
+      }
+
+      var scaleSet = new Set(sec.scalePcs);
+      songState.keyMap.forEach(function (el, keyStep) {
+        var pc = keyStep % 24;
+        el.classList.toggle('is-in-scale', scaleSet.has(pc));
+        el.classList.toggle('is-feature', pc === sec.tonicPc);
+      });
+    }
+
+    var barKey = secIdx + ':' + barInSec;
+    if (force || barKey !== songState.renderedBarKey) {
+      songState.renderedBarKey = barKey;
+      songState.barInSec = barInSec;
+
+      var barLabel = document.getElementById('song-bar-label');
+      if (barLabel) {
+        barLabel.textContent = 'BAR ' + pad2(barInSec + 1) + ' / 08 · ♪ ♪ ♪ ♪ ♪ ♪ ♩';
+      }
+
+      var nextPreview = document.getElementById('song-next-preview');
+      if (nextPreview) {
+        var nextAbsBar = (absBar + 1) % 32;
+        var nextSecIdx = Math.floor(nextAbsBar / 8);
+        var nextBarInSec = nextAbsBar % 8;
+        var nextSec = SONG_SECTIONS[nextSecIdx];
+        var nextNames = SONG_BASE_BARS[nextBarInSec].map(function (b) {
+          var s = b + nextSec.shift;
+          return NOTES[s % 24].monera + (4 + Math.floor(s / 24));
+        }).join(' ');
+        nextPreview.textContent = t(nextAbsBar === 0 ? 'song.nextLoop' : 'song.nextBar') + nextNames;
+      }
+
+      var strip = document.getElementById('song-note-strip');
+      if (strip) {
+        strip.innerHTML = '';
+        barNotes.forEach(function (baseStep, idx) {
+          var stepAbs = baseStep + sec.shift;
+          var n = NOTES[stepAbs % 24];
+          var oct = 4 + Math.floor(stepAbs / 24);
+          var isTonic = n.index === sec.tonicPc;
+          var pill = document.createElement('button');
+          pill.type = 'button';
+          pill.dataset.sidx = String(idx);
+          pill.className = 'monera-guide-pill' + (isTonic ? ' is-highlight' : '');
+          pill.innerHTML = '<strong>' + n.monera + oct + '</strong><small>' + (idx === 6 ? '♩' : '♪') + '</small>';
+          pill.addEventListener('click', function () {
+            playNote(n.index, oct, idx === 6 ? 0.8 : 0.45);
+            if (!songState.playing) {
+              seekSongToSec(secIdx * SONG_SEC_SEC + barInSec * SONG_BAR_SEC + idx * 0.25, false);
+            }
+          });
+          strip.appendChild(pill);
+        });
+      }
+    }
+
+    var noteKey = secIdx + ':' + barInSec + ':' + noteIdx;
+    if (force || noteKey !== songState.activeNoteKey) {
+      songState.activeNoteKey = noteKey;
+      songState.noteIdx = noteIdx;
+
+      var hudPos = document.getElementById('song-hud-pos');
+      if (hudPos) {
+        hudPos.textContent = sec.code + ' / 04 · BAR ' + pad2(absBar + 1) + ' / 32';
+      }
+
+      var pills = document.querySelectorAll('#song-note-strip .monera-guide-pill');
+      pills.forEach(function (pill, idx) {
+        pill.classList.toggle('is-visited', idx < noteIdx);
+        pill.classList.toggle('is-current', idx === noteIdx);
+      });
+
+      songState.keyMap.forEach(function (el, keyStep) {
+        el.classList.toggle('is-current', keyStep === absStep);
+      });
+
+      applySongSpotlight(absStep, (absStep % 24) === sec.tonicPc);
+      var spotNoteEl = document.getElementById('song-spot-note');
+      if (spotNoteEl && songState.playing) {
+        spotNoteEl.classList.remove('is-rehit');
+        void spotNoteEl.offsetWidth;
+        spotNoteEl.classList.add('is-rehit');
+      }
+    }
+
+    updateSongTimelineVisuals(Math.min(dur, timeSec));
+  }
+
+  function tickSongFrame() {
+    if (!songState.playing) return;
+    var cur = getSongCurrentTime();
+    if (!songState.loop && cur >= (songState.duration || SONG_DURATION) - 0.01) {
+      stopSong(false);
+      songState.offsetSec = songState.duration || SONG_DURATION;
+      syncSongVisualsAt(songState.offsetSec, true);
+      return;
+    }
+    syncSongVisualsAt(cur, false);
+    songState.rafId = requestAnimationFrame(tickSongFrame);
+  }
+
+  function startSong(seekSec) {
+    stopGuide(false);
+    stopNonGuidePlayback();
+    var myToken = ++songState.loadToken;
+    var dur = songState.duration || SONG_DURATION;
+    var startPos = (typeof seekSec === 'number') ? seekSec : songState.offsetSec;
+    if (startPos >= dur - 0.05) startPos = 0;
+    startPos = Math.max(0, startPos);
+
+    var ctx = ensureAudio();
+    if (ctx && !songState.gainNode) {
+      songState.gainNode = ctx.createGain();
+      songState.gainNode.gain.setValueAtTime(songState.muted ? 0 : songState.volume, ctx.currentTime);
+      songState.gainNode.connect(ctx.destination);
+    }
+
+    var trackKey = songState.track;
+    songState.loading = !songState.buffers[trackKey] && !songState.useFallback;
+    if (songState.loading) {
+      songState.engineKey = 'song.engineLoading';
+      updateSongControlsUI();
+    }
+
+    loadSongBuffer(trackKey).then(function (mode) {
+      if (myToken !== songState.loadToken) return;
+      songState.loading = false;
+      var activeDur = songState.duration || SONG_DURATION;
+      var pos = Math.max(0, Math.min(activeDur - 0.01, startPos));
+
+      if (mode === 'webaudio' && songState.buffers[trackKey] && audioCtx) {
+        startWebAudioSongNode(trackKey, pos, activeDur);
+        preloadOtherSongTrack(trackKey);
+      } else {
+        var otherKey = trackKey === 'vocal' ? 'inst' : 'vocal';
+        if (songState.fallbackAudios[otherKey]) {
+          try { songState.fallbackAudios[otherKey].pause(); } catch (e) {}
+        }
+        var el = initSongFallbackAudio(trackKey);
+        el.loop = songState.loop;
+        applySongVolume();
+        try { el.currentTime = pos; } catch (e) {}
+        songState.playing = true;
+        songState.engineKey = 'song.engineFallback';
+        var p = el.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            if (myToken !== songState.loadToken) return;
+            songState.playing = false;
+            songState.engineKey = 'song.engineError';
+            updateSongControlsUI();
+            showToast('Guide song playback failed.');
+          });
+        }
+      }
+
+      updateSongControlsUI();
+      syncSongVisualsAt(pos, true);
+      if (songState.rafId !== null) cancelAnimationFrame(songState.rafId);
+      songState.rafId = requestAnimationFrame(tickSongFrame);
+    });
+  }
+
+  function switchSongTrack(nextTrack) {
+    if (nextTrack !== 'vocal' && nextTrack !== 'inst') return;
+    if (nextTrack === songState.track) return;
+    songState.track = nextTrack;
+    updateSongControlsUI();
+
+    if (!songState.playing && !songState.loading) return;
+    if (songState.loading && !songState.playing) {
+      startSong(songState.offsetSec);
+      return;
+    }
+
+    var activeDur = songState.duration || SONG_DURATION;
+    if (!songState.useFallback && audioCtx) {
+      if (songState.buffers[nextTrack]) {
+        var livePos = Math.max(0, Math.min(activeDur - 0.01, getSongCurrentTime()));
+        startWebAudioSongNode(nextTrack, livePos, activeDur);
+        updateSongControlsUI();
+        return;
+      }
+      var myToken = ++songState.loadToken;
+      loadSongBuffer(nextTrack).then(function (mode) {
+        if (myToken !== songState.loadToken || !songState.playing || songState.track !== nextTrack) return;
+        var swapPos = Math.max(0, Math.min(activeDur - 0.01, getSongCurrentTime()));
+        if (mode === 'webaudio' && songState.buffers[nextTrack] && audioCtx) {
+          startWebAudioSongNode(nextTrack, swapPos, activeDur);
+          updateSongControlsUI();
+        } else {
+          stopSongSourceNode();
+          var fb = initSongFallbackAudio(nextTrack);
+          fb.loop = songState.loop;
+          applySongVolume();
+          try { fb.currentTime = swapPos; } catch (e) {}
+          songState.engineKey = 'song.engineFallback';
+          fb.play().catch(function () {});
+          updateSongControlsUI();
+        }
+      });
+      return;
+    }
+
+    var curPos = Math.max(0, Math.min(activeDur - 0.01, getSongCurrentTime()));
+    var prevKey = nextTrack === 'vocal' ? 'inst' : 'vocal';
+    if (songState.fallbackAudios[prevKey]) {
+      try { songState.fallbackAudios[prevKey].pause(); } catch (e) {}
+    }
+    var nextEl = initSongFallbackAudio(nextTrack);
+    nextEl.loop = songState.loop;
+    applySongVolume();
+    try { nextEl.currentTime = curPos; } catch (e) {}
+    var np = nextEl.play();
+    if (np && typeof np.catch === 'function') {
+      np.catch(function () {
+        songState.playing = false;
+        songState.engineKey = 'song.engineError';
+        updateSongControlsUI();
+        showToast('Guide song playback failed.');
+      });
+    }
+    updateSongControlsUI();
+  }
+
+  function toggleSongPlay() {
+    if (songState.playing || songState.loading) stopSong(false);
+    else startSong();
+  }
+
+  function seekSongToSec(targetSec, keepPlaying) {
+    var dur = songState.duration || SONG_DURATION;
+    var clamped = Math.max(0, Math.min(dur - 0.01, targetSec));
+    songState.offsetSec = clamped;
+    if (songState.playing || keepPlaying) {
+      startSong(clamped);
+    } else {
+      syncSongVisualsAt(clamped, true);
+    }
+  }
+
+  function stepSongSection(delta) {
+    var curSec = Math.max(0, songState.secIndex);
+    var nextSec = (curSec + delta + SONG_SECTIONS.length) % SONG_SECTIONS.length;
+    seekSongToSec(nextSec * SONG_SEC_SEC, songState.playing);
   }
 
   /* --------------------------------------------------------------------------
@@ -2149,6 +2971,10 @@
     renderGuideChapters();
     renderGuideTimeline();
     renderGuideChapterView(false);
+    renderSongSectionTabs();
+    renderSongTimeline();
+    updateSongControlsUI();
+    syncSongVisualsAt(getSongCurrentTime(), true);
     renderKeyboard(true);
     renderRefTable();
     renderPresets();
@@ -2158,6 +2984,7 @@
   function init() {
     renderHeroStrip();
     renderGuideMiniKb();
+    renderSongMiniKb();
     renderMastery();
     updateTrainerStats();
     applyLang(state.lang);
@@ -2180,6 +3007,40 @@
           b.classList.toggle('is-active', b === btn);
         });
       });
+    });
+
+    document.getElementById('song-play').addEventListener('click', toggleSongPlay);
+    document.getElementById('song-prev').addEventListener('click', function () { stepSongSection(-1); });
+    document.getElementById('song-next').addEventListener('click', function () { stepSongSection(1); });
+    document.getElementById('song-restart').addEventListener('click', function () { seekSongToSec(0, true); });
+    document.querySelectorAll('[data-song-track]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchSongTrack(btn.dataset.songTrack);
+      });
+    });
+    document.getElementById('song-loop-btn').addEventListener('click', function () {
+      songState.loop = !songState.loop;
+      if (songState.playing && !songState.useFallback && audioCtx && songState.source) {
+        var cur = getSongCurrentTime();
+        songState.anchorOffset = cur;
+        songState.anchorCtxTime = audioCtx.currentTime;
+        songState.source.loop = songState.loop;
+      }
+      ['vocal', 'inst'].forEach(function (k) {
+        if (songState.fallbackAudios[k]) songState.fallbackAudios[k].loop = songState.loop;
+      });
+      updateSongControlsUI();
+    });
+    document.getElementById('song-mute-btn').addEventListener('click', function () {
+      songState.muted = !songState.muted;
+      applySongVolume();
+      updateSongControlsUI();
+    });
+    document.getElementById('song-vol-slider').addEventListener('input', function (e) {
+      songState.volume = Math.max(0, Math.min(1, Number(e.target.value) || 0));
+      if (songState.volume > 0 && songState.muted) songState.muted = false;
+      applySongVolume();
+      updateSongControlsUI();
     });
 
     document.getElementById('monera-oct-down').addEventListener('click', function () {
